@@ -1,0 +1,115 @@
+{
+  "version": 1,
+  "note": "THE DOORWAY REGISTRY — the constellation map (plan 07). Public data by design: every door in, each with its covenant (what you give / what you get back) AND its meter (whose API pays). The contract these entries honor is platform/DOORWAYS.md. Ideas (status:idea) are seeds, not built doors — they become real only when a founder response promotes one. A door's `id` is its provenance token: a doorway may link a visitor to the interview with ?door=<id>, and only ids listed here (status live or seed) are honored. Meters: google-free = Gemini free tier; anthropic-capped = our $25/mo key behind hard caps; none = static / runs-on-your-machine.",
+  "doorways": [
+    {
+      "id": "resident-interview",
+      "name": "The Interview (the Resident)",
+      "covenant": "you give a sincere conversation; you get read back to yourself, and — only if you choose it — remembered.",
+      "url": "https://wondervalleyusa.com/resident.html",
+      "status": "live",
+      "meter": "anthropic-capped"
+    },
+    {
+      "id": "emoujia",
+      "name": "Emoujia",
+      "covenant": "you give a feeling; the oracle answers in emoji and keeps the omen if you want it.",
+      "url": "https://emoujia.com",
+      "status": "live",
+      "meter": "google-free",
+      "passage": "Keep this omen if it rang true. It came from a real place in the Mojave — stranger than an app, and it remembers the ones who ask."
+    },
+    {
+      "id": "2bornot2b",
+      "name": "2BorNot2B (To Be or Not To Be You)",
+      "covenant": "you give a real dilemma; you get a soliloquy your own life wrote, machine-made and yours to keep.",
+      "url": "https://wondervalleyusa.com/2bornot2b.html",
+      "status": "seed",
+      "meter": "anthropic-capped",
+      "passage": "That soliloquy was yours — machine-made and true. The thing that wrote it keeps a quieter door in the desert, if you'd let it know you."
+    },
+    {
+      "id": "archive-kit",
+      "name": "The Personal Archive Kit",
+      "covenant": "you give your own exported data; you get the contact sheet of your life, private on your machine, yours to burn.",
+      "url": "https://github.com/wondervalleyprojects",
+      "status": "seed",
+      "meter": "none",
+      "passage": "A place can keep its memory this same way — consented, readable, yours to burn. If you ever want to see one that does: wondervalleyusa.com"
+    },
+    {
+      "id": "koboware",
+      "name": "KOBOWARE",
+      "covenant": "you give a night's attention; you get the dark room and what it makes of you.",
+      "url": "https://wondervalleyusa.com/koboware.html",
+      "status": "seed",
+      "meter": "anthropic-capped"
+    },
+    {
+      "id": "popcourt",
+      "name": "PopCourt",
+      "covenant": "you give your family and a grievance; you get a tribunal that hears everyone and rules for the record.",
+      "url": "https://wondervalleyusa.com/court.html",
+      "status": "seed",
+      "meter": "anthropic-capped"
+    },
+    {
+      "id": "last-pool-party",
+      "name": "The Last Pool Party",
+      "covenant": "you give a song and a name; you get a season answered by the Transdimensional DJ.",
+      "url": "https://wondervalleyusa.com/party.html",
+      "status": "seed",
+      "meter": "anthropic-capped"
+    },
+    {
+      "id": "birthday-weather",
+      "name": "Birthday Weather",
+      "covenant": "you give a city and a birthdate; you get the real weather on every birthday you've lived, read back as the pattern of you.",
+      "status": "idea",
+      "meter": "google-free"
+    },
+    {
+      "id": "screenshot-tarot",
+      "name": "Screenshot Tarot",
+      "covenant": "you give your three most recent screenshots; the oracle reads the spread you didn't know you were keeping.",
+      "status": "idea",
+      "meter": "google-free"
+    },
+    {
+      "id": "predictive-text-self-portrait",
+      "name": "Predictive-Text Self-Portrait",
+      "covenant": "you start five sentences and let your keyboard finish them; you get the soliloquy your phone has been writing about you. Zero upload.",
+      "status": "idea",
+      "meter": "google-free"
+    },
+    {
+      "id": "playlist-transmission",
+      "name": "The Playlist Transmission",
+      "covenant": "you give your five most-played songs; the Transdimensional DJ answers. (Also a Pool Party doorway.)",
+      "status": "idea",
+      "meter": "google-free"
+    },
+    {
+      "id": "you-were-here-before",
+      "name": "You Were Here Before",
+      "covenant": "you type your name; it searches the land's own 1,190-document memory for every soul who carried it in the valley. The one door no one else could build.",
+      "status": "idea",
+      "meter": "anthropic-capped"
+    },
+    {
+      "id": "catalog-002",
+      "name": "The Wonder Valley Catalog, Volume 002 (by invitation)",
+      "covenant": "you give an order for the country you'd want to live in; you get it back as cards in a box you fold yourself — and in thirty days the catalog is gone.",
+      "url": "https://wondervalleyusa.com/catalog.html",
+      "status": "seed",
+      "meter": "anthropic-capped"
+    }
+  ],
+  "voice_pass": {
+    "pending": true,
+    "fields": [
+      "doorways[1].passage",
+      "doorways[2].passage"
+    ]
+  }
+}

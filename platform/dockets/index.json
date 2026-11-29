@@ -1,0 +1,1009 @@
+{
+  "ai-dating-profile": {
+    "id": "ai-dating-profile",
+    "slug": "ai-dating-profile",
+    "title": "The AI Dating Profile",
+    "subtitle": "Helpful tool or polished proxy?",
+    "category": "Tech / intimacy / ethics",
+    "premise": "Someone uses AI to heavily polish their dating bio and opening messages, then reveals this after matching.",
+    "coreQuestion": "Is AI-written dating copy efficient self-expression or romantic fraud?",
+    "valuesInTension": [
+      "self-presentation vs authenticity",
+      "polish vs deception"
+    ],
+    "tags": [
+      "ai",
+      "dating",
+      "ethics"
+    ],
+    "evidence": [
+      {
+        "id": "e1",
+        "side": "prosecution",
+        "title": "Exhibit A",
+        "body": "The profile is unusually elegant and emotionally articulate."
+      },
+      {
+        "id": "e2",
+        "side": "prosecution",
+        "title": "Timeline",
+        "body": "Real chat tone is notably less luminous."
+      },
+      {
+        "id": "e3",
+        "side": "defense",
+        "title": "Defense Filing",
+        "body": "The defendant says AI helped express what they truly meant."
+      },
+      {
+        "id": "e4",
+        "side": "neutral",
+        "title": "Witness Statement",
+        "body": "The match says they wanted a person, not a polished proxy."
+      },
+      {
+        "id": "e5",
+        "side": "neutral",
+        "title": "Public Reaction",
+        "body": "Debate breaks out between “everyone edits” and “soul catfishing.”"
+      }
+    ],
+    "outcomes": [
+      {
+        "id": "publicly-wrong-privately-understandable",
+        "label": "Publicly Wrong, Privately Understandable"
+      },
+      {
+        "id": "harmless-assistive-editing",
+        "label": "Harmless Assistive Editing"
+      },
+      {
+        "id": "romantic-fraud",
+        "label": "Romantic Misrepresentation"
+      }
+    ],
+    "draftedArguments": {
+      "prosecutor": [
+        "Editing is fine; impersonation by polish is not.",
+        "If your bio is authored by another mind, disclose early."
+      ],
+      "defense": [
+        "AI can translate intention, not replace identity.",
+        "People have always used tools to present themselves better."
+      ]
+    },
+    "spectatorReactions": [
+      "🤖 Assistance yes, disguise no",
+      "💬 The tone gap is the tell",
+      "⚖️ Disclose early, stay human"
+    ],
+    "canonicalVerdictId": "publicly-wrong-privately-understandable",
+    "canonicalVerdictClass": "Publicly Wrong, Privately Understandable",
+    "canonicalVerdictHeadline": "Assisted writing is not the crime. Misrepresentation is.",
+    "canonicalVerdictRationale": "Tools are permitted, but if the profile can hold a better conversation than the person, the gap becomes material.",
+    "sentence": "Released under condition of immediate human revision."
+  },
+  "birthday-dinner-disaster": {
+    "id": "birthday-dinner-disaster",
+    "slug": "birthday-dinner-disaster",
+    "title": "The Birthday Dinner Disaster",
+    "subtitle": "Low-key invite, high-key invoice",
+    "category": "Friendship / etiquette",
+    "premise": "A “low-key birthday dinner” becomes an expensive outing where the host orders freely and expects an even split, including their own portion.",
+    "coreQuestion": "Who was wrong when a casual birthday dinner became a luxury group expense trap?",
+    "valuesInTension": [
+      "celebration vs coercion",
+      "generosity vs entitlement"
+    ],
+    "tags": [
+      "friendship",
+      "money",
+      "etiquette"
+    ],
+    "evidence": [
+      {
+        "id": "e1",
+        "side": "prosecution",
+        "title": "Exhibit A",
+        "body": "The invite described the event as “nothing crazy, just vibes.”"
+      },
+      {
+        "id": "e2",
+        "side": "prosecution",
+        "title": "Receipts",
+        "body": "Shared items were ordered without table-wide consent."
+      },
+      {
+        "id": "e3",
+        "side": "neutral",
+        "title": "Witness Statement",
+        "body": "One guest had tea and still owed an absurd amount."
+      },
+      {
+        "id": "e4",
+        "side": "defense",
+        "title": "Defense Filing",
+        "body": "The birthday host says covering the birthday person is normal."
+      },
+      {
+        "id": "e5",
+        "side": "neutral",
+        "title": "Public Reaction",
+        "body": "The group chat survives, but with visible spiritual damage."
+      }
+    ],
+    "outcomes": [
+      {
+        "id": "guilty-ambush-hospitality",
+        "label": "Guilty of Ambush Hospitality"
+      },
+      {
+        "id": "shared-miscommunication",
+        "label": "Mutual Planning Failure"
+      },
+      {
+        "id": "birthday-immunity",
+        "label": "Birthday Privilege Prevails"
+      }
+    ],
+    "draftedArguments": {
+      "prosecutor": [
+        "You cannot call it low-key then serve a financial ambush.",
+        "Consent applies to both emotions and appetizers."
+      ],
+      "defense": [
+        "Birthday customs vary; nobody was forced to come.",
+        "Celebration sometimes means generosity without spreadsheets."
+      ]
+    },
+    "spectatorReactions": [
+      "💸 Split checks, not friendships",
+      "🧾 Justice for tea-only guests",
+      "🎂 Birthday is not a tax bracket"
+    ],
+    "canonicalVerdictId": "guilty-ambush-hospitality",
+    "canonicalVerdictClass": "Guilty of Ambush Hospitality",
+    "canonicalVerdictHeadline": "The birthday crown does not suspend economic reality.",
+    "canonicalVerdictRationale": "Birthday privilege is real. Surprise-fee monarchy is not.",
+    "sentence": "Sentenced to one year of itemized transparency."
+  },
+  "destination-birthday-ultimatum": {
+    "id": "destination-birthday-ultimatum",
+    "slug": "destination-birthday-ultimatum",
+    "title": "The Destination Birthday Ultimatum",
+    "subtitle": "Optional in theory, mandatory in emotion",
+    "category": "Friendship / money / status",
+    "premise": "A birthday trip is framed as optional but includes flights, matching outfits, prepaid dinners, and fallout when friends decline.",
+    "coreQuestion": "When does a birthday trip become a soft-hostage situation?",
+    "valuesInTension": [
+      "celebration vs obligation",
+      "friendship vs budget reality"
+    ],
+    "tags": [
+      "friendship",
+      "travel",
+      "money"
+    ],
+    "evidence": [
+      {
+        "id": "e1",
+        "side": "prosecution",
+        "title": "Exhibit A",
+        "body": "“No pressure” is followed by a highly specific itinerary."
+      },
+      {
+        "id": "e2",
+        "side": "prosecution",
+        "title": "Timeline",
+        "body": "The trip is announced with limited lead time."
+      },
+      {
+        "id": "e3",
+        "side": "neutral",
+        "title": "Witness Statement",
+        "body": "One friend says love does not cancel rent."
+      },
+      {
+        "id": "e4",
+        "side": "defense",
+        "title": "Defense Filing",
+        "body": "The planner says real friends make effort."
+      },
+      {
+        "id": "e5",
+        "side": "neutral",
+        "title": "Public Reaction",
+        "body": "Everyone gets evasive to avoid being cast as the villain."
+      }
+    ],
+    "outcomes": [
+      {
+        "id": "emotional-surge-pricing",
+        "label": "Guilty of Emotional Surge Pricing"
+      },
+      {
+        "id": "reasonable-group-expectation",
+        "label": "Reasonable Group Expectation"
+      },
+      {
+        "id": "collective-overreaction",
+        "label": "Collective Overreaction"
+      }
+    ],
+    "draftedArguments": {
+      "prosecutor": [
+        "Emotional leverage is still leverage.",
+        "“Optional” means no social penalty for no."
+      ],
+      "defense": [
+        "Big milestones reasonably ask for effort.",
+        "Expectation is not coercion by default."
+      ]
+    },
+    "spectatorReactions": [
+      "✈️ Optional should mean optional",
+      "💳 Love doesn’t cover airfare",
+      "⚖️ Celebration ≠ obligation"
+    ],
+    "canonicalVerdictId": "emotional-surge-pricing",
+    "canonicalVerdictClass": "Guilty of Emotional Surge Pricing",
+    "canonicalVerdictHeadline": "Chosen family is not a payment plan.",
+    "canonicalVerdictRationale": "Celebration is legitimate; moral pressure tied to financial refusal is not.",
+    "sentence": "Ordered to have one local birthday and reflect."
+  },
+  "dinner-content-spiral": {
+    "id": "dinner-content-spiral",
+    "slug": "dinner-content-spiral",
+    "title": "The Dinner Content Spiral",
+    "subtitle": "A table is not a production set",
+    "category": "Modern etiquette / vanity / friendship",
+    "premise": "At an anticipated dinner, one guest repeatedly rearranges plates, delays the meal, and turns the table into a content shoot.",
+    "coreQuestion": "At what point does documenting the meal become disrespecting the meal?",
+    "valuesInTension": [
+      "memory-making vs presence",
+      "aesthetics vs consideration"
+    ],
+    "tags": [
+      "etiquette",
+      "content",
+      "friendship"
+    ],
+    "evidence": [
+      {
+        "id": "e1",
+        "side": "prosecution",
+        "title": "Exhibit A",
+        "body": "Multiple relighting attempts happen before anyone can eat."
+      },
+      {
+        "id": "e2",
+        "side": "neutral",
+        "title": "Witness Statement",
+        "body": "A diner came for food, not production design."
+      },
+      {
+        "id": "e3",
+        "side": "defense",
+        "title": "Defense Filing",
+        "body": "The defendant says documenting beauty is part of the fun."
+      },
+      {
+        "id": "e4",
+        "side": "neutral",
+        "title": "Cross Examination",
+        "body": "The court accepts that principle and rejects it in excess."
+      },
+      {
+        "id": "e5",
+        "side": "neutral",
+        "title": "Public Reaction",
+        "body": "The photos are excellent. Morale is not."
+      }
+    ],
+    "outcomes": [
+      {
+        "id": "unforced-theatrics",
+        "label": "Liable for Unforced Theatrics"
+      },
+      {
+        "id": "harmless-documentation",
+        "label": "Harmless Documentation"
+      },
+      {
+        "id": "group-overreaction",
+        "label": "Group Overreaction"
+      }
+    ],
+    "draftedArguments": {
+      "prosecutor": [
+        "You documented dinner until there was no dinner left.",
+        "Presence is also part of the aesthetic."
+      ],
+      "defense": [
+        "Shared memories matter and visuals are part of the culture.",
+        "No one was forced to participate in every shot."
+      ]
+    },
+    "spectatorReactions": [
+      "📱 The food is getting cold",
+      "🍝 Content should not delay carbs",
+      "⚖️ Great shots, bad vibes"
+    ],
+    "canonicalVerdictId": "unforced-theatrics",
+    "canonicalVerdictClass": "Liable for Unforced Theatrics",
+    "canonicalVerdictHeadline": "A table is not a soundstage.",
+    "canonicalVerdictRationale": "Aesthetic participation is fine; subordinating shared experience to personal output is not.",
+    "sentence": "Sentenced to one phone-stack dinner."
+  },
+  "group-chat-exile": {
+    "id": "group-chat-exile",
+    "slug": "group-chat-exile",
+    "title": "The Group Chat Exile",
+    "subtitle": "Necessary boundary, messy execution",
+    "category": "Friendship / digital behavior",
+    "premise": "A chaotic friend is removed from the group chat without direct notice and discovers the exile through brunch photos.",
+    "coreQuestion": "Was removal accountability, avoidance, or cowardice?",
+    "valuesInTension": [
+      "peacekeeping vs exclusion",
+      "honesty vs convenience"
+    ],
+    "tags": [
+      "group-chat",
+      "conflict",
+      "boundaries"
+    ],
+    "evidence": [
+      {
+        "id": "e1",
+        "side": "defense",
+        "title": "Timeline",
+        "body": "The removed friend repeatedly derailed plans and turned small issues into emotional trials."
+      },
+      {
+        "id": "e2",
+        "side": "prosecution",
+        "title": "Exhibit A",
+        "body": "Nobody informed them directly of the removal."
+      },
+      {
+        "id": "e3",
+        "side": "neutral",
+        "title": "Witness Statement",
+        "body": "One friend says they were exhausted, not malicious."
+      },
+      {
+        "id": "e4",
+        "side": "defense",
+        "title": "Defense Filing",
+        "body": "Another argues the exile was necessary for group survival."
+      },
+      {
+        "id": "e5",
+        "side": "neutral",
+        "title": "Public Reaction",
+        "body": "The removed friend begins posting about betrayal and closure."
+      }
+    ],
+    "outcomes": [
+      {
+        "id": "mixed-responsibility",
+        "label": "Mixed Responsibility"
+      },
+      {
+        "id": "exile-fully-justified",
+        "label": "Exile Fully Justified"
+      },
+      {
+        "id": "cowardly-group-conduct",
+        "label": "Cowardly Group Conduct"
+      }
+    ],
+    "draftedArguments": {
+      "prosecutor": [
+        "You wanted peace but chose secrecy over honesty.",
+        "Accountability without direct communication is just theater."
+      ],
+      "defense": [
+        "Boundaries are valid even when imperfectly executed.",
+        "The group chose survival over another spiral."
+      ]
+    },
+    "spectatorReactions": [
+      "📵 Silent removal is still a message",
+      "🥴 Everyone needs mediation",
+      "⚖️ Necessary but messy"
+    ],
+    "canonicalVerdictId": "mixed-responsibility",
+    "canonicalVerdictClass": "Mixed Responsibility",
+    "canonicalVerdictHeadline": "The defendant was difficult. The method was worse.",
+    "canonicalVerdictRationale": "The boundary was understandable; the process was procedurally shabby.",
+    "sentence": "Remanded for one brutally honest but respectful conversation."
+  },
+  "networking-extraction": {
+    "id": "networking-extraction",
+    "slug": "networking-extraction",
+    "title": "The Networking Extraction",
+    "subtitle": "Mentorship or boundary-blind taking?",
+    "category": "Work / ambition / boundaries",
+    "premise": "A junior creative repeatedly asks for “quick advice,” but each meeting becomes unpaid consulting and contact extraction.",
+    "coreQuestion": "Was this networking, or disguised labor theft?",
+    "valuesInTension": [
+      "mentorship vs extraction",
+      "ambition vs reciprocity"
+    ],
+    "tags": [
+      "work",
+      "networking",
+      "boundaries"
+    ],
+    "evidence": [
+      {
+        "id": "e1",
+        "side": "prosecution",
+        "title": "Timeline",
+        "body": "“Can I pick your brain?” appears repeatedly over months."
+      },
+      {
+        "id": "e2",
+        "side": "prosecution",
+        "title": "Exhibit A",
+        "body": "“Quick coffee” runs far longer than promised."
+      },
+      {
+        "id": "e3",
+        "side": "defense",
+        "title": "Defense Filing",
+        "body": "The defendant argues networking is how the industry works."
+      },
+      {
+        "id": "e4",
+        "side": "neutral",
+        "title": "Witness Statement",
+        "body": "The mentor says they wanted to help, not become unpaid infrastructure."
+      },
+      {
+        "id": "e5",
+        "side": "neutral",
+        "title": "Public Reaction",
+        "body": "Everyone agrees networking is strange; fewer agree where the line is."
+      }
+    ],
+    "outcomes": [
+      {
+        "id": "professional-parasitism",
+        "label": "Guilty of Professional Parasitism"
+      },
+      {
+        "id": "awkward-but-normal-networking",
+        "label": "Awkward but Normal Networking"
+      },
+      {
+        "id": "mentor-boundary-failure",
+        "label": "Mentor Boundary Failure"
+      }
+    ],
+    "draftedArguments": {
+      "prosecutor": [
+        "Repeated “quick asks” became unpaid labor by pattern.",
+        "Reciprocity is the line between mentoring and mining."
+      ],
+      "defense": [
+        "Early-career people often lack script and access.",
+        "Awkward asking is not automatically exploitation."
+      ]
+    },
+    "spectatorReactions": [
+      "☕ Quick coffee is never quick",
+      "🧠 Stop picking brains like fruit",
+      "⚖️ Offer value, don’t just extract"
+    ],
+    "canonicalVerdictId": "professional-parasitism",
+    "canonicalVerdictClass": "Guilty of Professional Parasitism",
+    "canonicalVerdictHeadline": "Aspiration is lawful. Extraction is not.",
+    "canonicalVerdictRationale": "The court recognizes hustle but finds repeated boundary-blind taking masked as admiration.",
+    "sentence": "Ordered to ask less and offer more."
+  },
+  "notes-app-apology": {
+    "id": "notes-app-apology",
+    "slug": "notes-app-apology",
+    "title": "The Notes App Apology",
+    "subtitle": "Accountability language, zero nouns",
+    "category": "Public image / social performance",
+    "premise": "After public bad behavior, a minor influencer posts a long Notes app apology with accountability language but no concrete specifics.",
+    "coreQuestion": "Was the apology sincere, or merely formatted to appear sincere?",
+    "valuesInTension": [
+      "accountability vs image repair",
+      "remorse vs PR instinct"
+    ],
+    "tags": [
+      "influencer",
+      "accountability",
+      "reputation"
+    ],
+    "evidence": [
+      {
+        "id": "e1",
+        "side": "prosecution",
+        "title": "Exhibit A",
+        "body": "The apology contains values language and almost no specifics."
+      },
+      {
+        "id": "e2",
+        "side": "prosecution",
+        "title": "Timeline",
+        "body": "It appears after reputational consequences begin."
+      },
+      {
+        "id": "e3",
+        "side": "neutral",
+        "title": "Witness Statement",
+        "body": "A harmed party learned about the apology from strangers."
+      },
+      {
+        "id": "e4",
+        "side": "defense",
+        "title": "Defense Filing",
+        "body": "The influencer says specificity could retraumatize people."
+      },
+      {
+        "id": "e5",
+        "side": "neutral",
+        "title": "Public Reaction",
+        "body": "Comments split between “growth” and “font-based evasion.”"
+      }
+    ],
+    "outcomes": [
+      {
+        "id": "performative-innocence",
+        "label": "Convicted of Performative Innocence"
+      },
+      {
+        "id": "imperfect-but-sincere",
+        "label": "Imperfect but Sincere Attempt"
+      },
+      {
+        "id": "strategic-legal-caution",
+        "label": "Strategic Caution, Not Deception"
+      }
+    ],
+    "draftedArguments": {
+      "prosecutor": [
+        "This reads like risk management, not remorse.",
+        "If nothing is named, nothing is owned."
+      ],
+      "defense": [
+        "Precision can cause harm; careful language is sometimes responsible.",
+        "Public apologies are imperfect by design."
+      ]
+    },
+    "spectatorReactions": [
+      "📝 Accountability needs specifics",
+      "😬 This is PR-scented remorse",
+      "⚖️ Gesture noted, details missing"
+    ],
+    "canonicalVerdictId": "performative-innocence",
+    "canonicalVerdictClass": "Convicted of Performative Innocence",
+    "canonicalVerdictHeadline": "Accountability requires at least one noun.",
+    "canonicalVerdictRationale": "The gesture is noted, but remorse that stays abstract can function as weather, not accountability.",
+    "sentence": "Ordered to apologize like a person, not a media kit."
+  },
+  "prestige-movie-baby": {
+    "id": "prestige-movie-baby",
+    "slug": "prestige-movie-baby",
+    "title": "The Prestige Movie Baby",
+    "subtitle": "Shared space, shared consequences",
+    "category": "Public etiquette / absurd modern life",
+    "premise": "A couple brings a crying baby to a three-hour adult evening film and reacts defensively when others show frustration.",
+    "coreQuestion": "Is it acceptable to bring a crying baby to a serious adult evening film?",
+    "valuesInTension": [
+      "public inclusion vs shared experience",
+      "empathy vs disruption"
+    ],
+    "tags": [
+      "etiquette",
+      "public-space",
+      "parenting"
+    ],
+    "evidence": [
+      {
+        "id": "e1",
+        "side": "prosecution",
+        "title": "Exhibit A",
+        "body": "The runtime and showtime made the disruption risk obvious."
+      },
+      {
+        "id": "e2",
+        "side": "neutral",
+        "title": "Witness Statement",
+        "body": "A viewer missed a major plot turn during the crying."
+      },
+      {
+        "id": "e3",
+        "side": "defense",
+        "title": "Defense Filing",
+        "body": "The couple argues parents are unfairly excluded from public life."
+      },
+      {
+        "id": "e4",
+        "side": "neutral",
+        "title": "Cross Examination",
+        "body": "The court agrees in principle, but not in this circumstance."
+      },
+      {
+        "id": "e5",
+        "side": "neutral",
+        "title": "Public Reaction",
+        "body": "Theater discourse becomes a referendum on civilization."
+      }
+    ],
+    "outcomes": [
+      {
+        "id": "reckless-communal-disregard",
+        "label": "Guilty of Reckless Communal Disregard"
+      },
+      {
+        "id": "shared-tolerance-required",
+        "label": "Shared Tolerance Required"
+      },
+      {
+        "id": "theater-overreaction",
+        "label": "Theater Overreaction"
+      }
+    ],
+    "draftedArguments": {
+      "prosecutor": [
+        "Inclusion is not license for foreseeable disruption.",
+        "Shared experiences require reciprocal consideration."
+      ],
+      "defense": [
+        "Parents should not be exiled from culture.",
+        "Public spaces include imperfect humans and imperfect moments."
+      ]
+    },
+    "spectatorReactions": [
+      "🎬 Not every screening is baby-compatible",
+      "🍼 Inclusion yes, mismatch no",
+      "⚖️ Empathy needs context"
+    ],
+    "canonicalVerdictId": "reckless-communal-disregard",
+    "canonicalVerdictClass": "Guilty of Reckless Communal Disregard",
+    "canonicalVerdictHeadline": "Parenthood is not a diplomatic immunity card.",
+    "canonicalVerdictRationale": "Family inclusion matters, but not at the cost of predictably ruining a collective experience.",
+    "sentence": "Sentenced to matinees and discernment."
+  },
+  "soft-launch-situation": {
+    "id": "soft-launch-situation",
+    "slug": "soft-launch-situation",
+    "title": "The Soft Launch Situation",
+    "subtitle": "Private boundary or curated ambiguity?",
+    "category": "Dating / internet culture",
+    "premise": "After three months of serious dating, someone posts cropped vacation photos with a mystery hand while still flirting publicly and saying they are “just private.”",
+    "coreQuestion": "Is a soft launch harmless boundary-setting, or strategic emotional misrepresentation?",
+    "valuesInTension": [
+      "privacy vs signaling",
+      "sincerity vs image control"
+    ],
+    "tags": [
+      "dating",
+      "internet-culture",
+      "ambiguity"
+    ],
+    "evidence": [
+      {
+        "id": "e1",
+        "side": "prosecution",
+        "title": "Exhibit A",
+        "body": "The mystery hand appears in multiple vacation photos framed to invite speculation."
+      },
+      {
+        "id": "e2",
+        "side": "neutral",
+        "title": "Timeline",
+        "body": "Friends know the partner exists, but the feed does not."
+      },
+      {
+        "id": "e3",
+        "side": "defense",
+        "title": "Witness Statement",
+        "body": "The partner says they do not need a hard launch, but would like to not feel fictional."
+      },
+      {
+        "id": "e4",
+        "side": "defense",
+        "title": "Defense Filing",
+        "body": "The defendant argues public visibility creates pressure and interference."
+      },
+      {
+        "id": "e5",
+        "side": "neutral",
+        "title": "Public Reaction",
+        "body": "Followers identify the partner almost immediately."
+      }
+    ],
+    "outcomes": [
+      {
+        "id": "technically-innocent-socially-liable",
+        "label": "Technically Innocent, Socially Liable"
+      },
+      {
+        "id": "clean-privacy-boundary",
+        "label": "Legitimate Privacy Boundary"
+      },
+      {
+        "id": "intentional-misrepresentation",
+        "label": "Intentional Emotional Misrepresentation"
+      }
+    ],
+    "draftedArguments": {
+      "prosecutor": [
+        "This is privacy cosplay with plausible deniability.",
+        "You can be private without turning your partner into an Easter egg."
+      ],
+      "defense": [
+        "Boundaries are not crimes.",
+        "Privacy is not deception just because people gossip."
+      ]
+    },
+    "spectatorReactions": [
+      "🫣 Soft-launch theater",
+      "📸 This is brand strategy",
+      "⚖️ Ambiguity is still a message"
+    ],
+    "canonicalVerdictId": "technically-innocent-socially-liable",
+    "canonicalVerdictClass": "Technically Innocent, Socially Liable",
+    "canonicalVerdictHeadline": "Technically private. Socially suspicious.",
+    "canonicalVerdictRationale": "No one is obligated to post a relationship, but strategic ambiguity is still communication with consequences.",
+    "sentence": "Ordered to either stop breadcrumbing or admit this is branding."
+  },
+  "spoiler-emergency": {
+    "id": "spoiler-emergency",
+    "slug": "spoiler-emergency",
+    "title": "The Spoiler Emergency",
+    "subtitle": "Your schedule is not universal law",
+    "category": "Fandom / modern etiquette",
+    "premise": "Someone posts a major finale spoiler less than a day after release and says anyone who cared should have watched immediately.",
+    "coreQuestion": "How long should spoiler protections last in the streaming era?",
+    "valuesInTension": [
+      "communal excitement vs courtesy",
+      "timeliness vs entitlement"
+    ],
+    "tags": [
+      "fandom",
+      "spoilers",
+      "etiquette"
+    ],
+    "evidence": [
+      {
+        "id": "e1",
+        "side": "prosecution",
+        "title": "Exhibit A",
+        "body": "The spoiler is explicit, unblurred, and unavoidable."
+      },
+      {
+        "id": "e2",
+        "side": "defense",
+        "title": "Defense Filing",
+        "body": "The poster says culture moves too fast for silence."
+      },
+      {
+        "id": "e3",
+        "side": "neutral",
+        "title": "Witness Statement",
+        "body": "A person with work obligations says they cared, but had a life."
+      },
+      {
+        "id": "e4",
+        "side": "neutral",
+        "title": "Cross Examination",
+        "body": "The court notes urgency is not a universal virtue."
+      },
+      {
+        "id": "e5",
+        "side": "neutral",
+        "title": "Public Reaction",
+        "body": "Comments become a war over schedule privilege."
+      }
+    ],
+    "outcomes": [
+      {
+        "id": "premature-revelation",
+        "label": "Guilty of Premature Revelation"
+      },
+      {
+        "id": "acceptable-timing",
+        "label": "Acceptable Posting Window"
+      },
+      {
+        "id": "shared-fault-no-rules",
+        "label": "Shared Fault, No Common Rules"
+      }
+    ],
+    "draftedArguments": {
+      "prosecutor": [
+        "Courtesy lag is basic social hygiene.",
+        "A spoiler tag costs less than someone else’s finale."
+      ],
+      "defense": [
+        "Conversation has momentum; silence has limits.",
+        "Public culture cannot pause for every schedule."
+      ]
+    },
+    "spectatorReactions": [
+      "🚨 Tag your spoilers",
+      "📺 Not everyone watches at midnight",
+      "⚖️ Excitement needs manners"
+    ],
+    "canonicalVerdictId": "premature-revelation",
+    "canonicalVerdictClass": "Guilty of Premature Revelation",
+    "canonicalVerdictHeadline": "The finale aired. Civilization did not end.",
+    "canonicalVerdictRationale": "The defendant mistook personal immediacy for universal readiness.",
+    "sentence": "Sentenced to 30 days of spoiler tags."
+  },
+  "vague-post-ambush": {
+    "id": "vague-post-ambush",
+    "slug": "vague-post-ambush",
+    "title": "The Vague-Post Ambush",
+    "subtitle": "Deniability with a target audience",
+    "category": "Social media / conflict / attention",
+    "premise": "After a falling out, someone posts pointed non-naming messages clearly aimed at another person, then denies it is about anyone specific.",
+    "coreQuestion": "Is vague-posting a release valve or manipulative public pressure?",
+    "valuesInTension": [
+      "expression vs indirect aggression",
+      "privacy vs audience weaponization"
+    ],
+    "tags": [
+      "social-media",
+      "conflict",
+      "ambiguity"
+    ],
+    "evidence": [
+      {
+        "id": "e1",
+        "side": "prosecution",
+        "title": "Exhibit A",
+        "body": "The timing follows a known conflict."
+      },
+      {
+        "id": "e2",
+        "side": "neutral",
+        "title": "Witness Statement",
+        "body": "Mutual friends feel drafted into an invisible war."
+      },
+      {
+        "id": "e3",
+        "side": "defense",
+        "title": "Defense Filing",
+        "body": "The poster says they are allowed to process publicly."
+      },
+      {
+        "id": "e4",
+        "side": "neutral",
+        "title": "Cross Examination",
+        "body": "Public processing ceases to be private when crafted as implication."
+      },
+      {
+        "id": "e5",
+        "side": "neutral",
+        "title": "Public Reaction",
+        "body": "Everyone knows. Nobody wants to say they know."
+      }
+    ],
+    "outcomes": [
+      {
+        "id": "audience-manipulation",
+        "label": "Guilty of Audience Manipulation"
+      },
+      {
+        "id": "legitimate-public-processing",
+        "label": "Legitimate Public Processing"
+      },
+      {
+        "id": "mutual-escalation",
+        "label": "Mutual Escalation"
+      }
+    ],
+    "draftedArguments": {
+      "prosecutor": [
+        "You wanted consequences without accountability for naming.",
+        "Deniability does not cancel impact."
+      ],
+      "defense": [
+        "People deserve expressive space after conflict.",
+        "Not every post is a legal brief with citations."
+      ]
+    },
+    "spectatorReactions": [
+      "🫠 We all know who it’s about",
+      "📣 Indirect can still be aggressive",
+      "⚖️ Journal first, post later"
+    ],
+    "canonicalVerdictId": "audience-manipulation",
+    "canonicalVerdictClass": "Guilty of Audience Manipulation",
+    "canonicalVerdictHeadline": "Indirect does not mean harmless.",
+    "canonicalVerdictRationale": "The court finds weaponized ambiguity paired with deniability and collateral pressure on bystanders.",
+    "sentence": "Ordered to either speak directly or journal like the rest of us."
+  },
+  "wellness-evangelist-meltdown": {
+    "id": "wellness-evangelist-meltdown",
+    "slug": "wellness-evangelist-meltdown",
+    "title": "The Wellness Evangelist Meltdown",
+    "subtitle": "Monetized calm, public contradiction",
+    "category": "Persona / hypocrisy / social media",
+    "premise": "A creator branded around calm and regulation is seen berating a barista over a drink issue.",
+    "coreQuestion": "How harshly should we judge a wellness guru who behaves terribly offline?",
+    "valuesInTension": [
+      "private imperfection vs public hypocrisy"
+    ],
+    "tags": [
+      "influencer",
+      "hypocrisy",
+      "public-persona"
+    ],
+    "evidence": [
+      {
+        "id": "e1",
+        "side": "prosecution",
+        "title": "Exhibit A",
+        "body": "Their public persona centers peace and regulation."
+      },
+      {
+        "id": "e2",
+        "side": "neutral",
+        "title": "Witness Statement",
+        "body": "The barista describes the incident as shockingly misaligned."
+      },
+      {
+        "id": "e3",
+        "side": "defense",
+        "title": "Defense Filing",
+        "body": "Friends argue everyone has bad days."
+      },
+      {
+        "id": "e4",
+        "side": "neutral",
+        "title": "Cross Examination",
+        "body": "The court agrees, while noting the higher standard created by the brand."
+      },
+      {
+        "id": "e5",
+        "side": "neutral",
+        "title": "Public Reaction",
+        "body": "Audience splits between mercy and delight."
+      }
+    ],
+    "outcomes": [
+      {
+        "id": "brand-hypocrisy-first-degree",
+        "label": "Convicted of Brand Hypocrisy (First Degree)"
+      },
+      {
+        "id": "human-failure-allowed",
+        "label": "Human Failure, No Additional Liability"
+      },
+      {
+        "id": "context-insufficient",
+        "label": "Context Insufficient for Conviction"
+      }
+    ],
+    "draftedArguments": {
+      "prosecutor": [
+        "If calm is your product, public cruelty is material breach.",
+        "Brand ethics are still ethics."
+      ],
+      "defense": [
+        "Monetized identity is still attached to a fallible person.",
+        "One bad day is not a full character trial."
+      ]
+    },
+    "spectatorReactions": [
+      "🧘 Brand mismatch detected",
+      "☕ Be kind to service workers",
+      "⚖️ Human, yes. Hypocrisy, also yes"
+    ],
+    "canonicalVerdictId": "brand-hypocrisy-first-degree",
+    "canonicalVerdictClass": "Convicted of Brand Hypocrisy in the First Degree",
+    "canonicalVerdictHeadline": "The nervous system has entered contradictory evidence.",
+    "canonicalVerdictRationale": "Human failure is permitted, but liability rises when virtue has been monetized as identity.",
+    "sentence": "Ordered to post less and apologize more."
+  }
+}

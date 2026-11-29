@@ -1,0 +1,59 @@
+/* THE LAST POOL PARTY — TEXTURE RECIPES. Pure CSS, no images, no filters that
+   print white. Every recipe is a class you add; none change layout. */
+:root{
+  --grain-size:3px;      /* photocopy grain cell */
+  --halftone-size:4px;   /* standard dot pitch — survives one copy generation */
+  --halftone-coarse:7px; /* newsprint pitch — survives three */
+}
+
+/* 1. PHOTOCOPY GRAIN — warm paper + toner speckle. Put on the artifact root. */
+.tex-copy{position:relative;background-color:var(--surface)}
+.tex-copy::before{content:"";position:absolute;inset:0;z-index:var(--z-texture);pointer-events:none;opacity:.5;mix-blend-mode:multiply;background-image:radial-gradient(circle at 20% 30%,var(--ink-20) .5px,transparent .6px),radial-gradient(circle at 70% 60%,var(--ink-20) .5px,transparent .6px),radial-gradient(circle at 45% 85%,var(--ink-50) .4px,transparent .5px);background-size:var(--grain-size) var(--grain-size),5px 5px,11px 11px}
+
+/* 2. DEGRADATION — the third-generation copy. Blotch + edge burn. Add with .tex-copy. */
+.tex-degrade{position:relative}
+.tex-degrade::after{content:"";position:absolute;inset:0;z-index:var(--z-texture);pointer-events:none;mix-blend-mode:multiply;opacity:.45;background-image:radial-gradient(120% 60% at 8% 0%,rgba(11,11,11,.35),transparent 55%),radial-gradient(90% 50% at 100% 96%,rgba(11,11,11,.3),transparent 60%),radial-gradient(40% 30% at 62% 40%,rgba(11,11,11,.12),transparent 70%)}
+
+/* 3. HALFTONE FIELDS — a grey that is actually dots. */
+.tex-halftone{background-image:radial-gradient(var(--ink) 32%,transparent 33%);background-size:var(--halftone-size) var(--halftone-size)}
+.tex-halftone-coarse{background-image:radial-gradient(var(--ink) 38%,transparent 39%);background-size:var(--halftone-coarse) var(--halftone-coarse)}
+.tex-halftone-light{background-image:radial-gradient(var(--ink) 18%,transparent 19%);background-size:var(--halftone-size) var(--halftone-size)}
+/* Gradient halftone: dots grow toward the bottom. The one gradient we permit. */
+.tex-halftone-fade{background-image:radial-gradient(var(--ink) 34%,transparent 35%);background-size:var(--halftone-size) var(--halftone-size);-webkit-mask-image:linear-gradient(to bottom,transparent,#000);mask-image:linear-gradient(to bottom,transparent,#000)}
+/* Diagonal ink lines — for tape, bands, danger edges. */
+.tex-hatch{background-image:repeating-linear-gradient(45deg,var(--ink) 0 3px,transparent 3px 7px)}
+
+/* 4. PHOTO TREATMENTS — B&W first, always. */
+.photo-copy{filter:grayscale(1) contrast(275%) brightness(112%);mix-blend-mode:multiply}
+.photo-blowout{filter:grayscale(1) contrast(650%) brightness(120%)} /* 2-tone, no midtones */
+.photo-halftone{position:relative;isolation:isolate}
+.photo-halftone>img{display:block;width:100%;height:100%;object-fit:cover;filter:grayscale(1) contrast(240%) brightness(108%)}
+.photo-halftone::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;background-image:radial-gradient(#fff 30%,transparent 31%);background-size:var(--halftone-size) var(--halftone-size)}
+/* One permitted colour photo treatment, THE NIGHT mode only: duotone pool wash. */
+.photo-pool{filter:grayscale(1) contrast(190%) brightness(108%) sepia(1) hue-rotate(155deg) saturate(320%)}
+
+/* 5. STAPLES, TAPE, STAINS — the artifact's history. */
+.mark-staple{position:relative}
+.mark-staple::before,.mark-staple::after{content:"";position:absolute;top:6px;width:14px;height:4px;background:var(--ink-80);box-shadow:0 3px 0 -1px rgba(11,11,11,.35)}
+.mark-staple::before{left:12%;transform:rotate(-4deg)}
+.mark-staple::after{right:12%;transform:rotate(3deg)}
+.mark-tape{position:absolute;width:120px;height:34px;background:var(--tape);opacity:.85;border-left:1px dashed rgba(11,11,11,.35);border-right:1px dashed rgba(11,11,11,.35);box-shadow:inset 0 0 0 1px rgba(11,11,11,.12);mix-blend-mode:multiply}
+.mark-tape--tl{top:-12px;left:-26px;transform:rotate(var(--rot-slam))}
+.mark-tape--tr{top:-12px;right:-26px;transform:rotate(var(--rot-slam-r))}
+.mark-tape--bl{bottom:-12px;left:-26px;transform:rotate(var(--rot-tilt_r,5deg))}
+.mark-stain{position:absolute;width:90px;height:90px;border-radius:var(--radius-blob);background:radial-gradient(circle,transparent 52%,rgba(11,11,11,.22) 53%,rgba(11,11,11,.1) 60%,transparent 68%);mix-blend-mode:multiply;pointer-events:none}
+.mark-fold{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply;opacity:.35;background-image:linear-gradient(to right,transparent calc(50% - 1px),rgba(11,11,11,.5) 50%,transparent calc(50% + 1px))}
+
+/* 6. VHS TRACKING — the ONE permitted motion in this system. */
+@keyframes lpp-vhs{0%,92%,100%{transform:translate3d(0,0,0);opacity:1}93%{transform:translate3d(-2px,1px,0)}94%{transform:translate3d(3px,-1px,0);opacity:.92}96%{transform:translate3d(-1px,0,0)}}
+@keyframes lpp-track{0%{transform:translateY(-100%)}100%{transform:translateY(200%)}}
+.fx-vhs{animation:lpp-vhs 6s steps(1,end) infinite;position:relative}
+.fx-vhs::after{content:"";position:absolute;left:0;right:0;height:14%;pointer-events:none;background:linear-gradient(transparent,rgba(244,241,232,.55),transparent);mix-blend-mode:overlay;animation:lpp-track 6s linear infinite}
+@media (prefers-reduced-motion:reduce){.fx-vhs,.fx-vhs::after{animation:none}.fx-vhs::after{display:none}}
+
+/* 7. BURST / BADGE SHAPES — clip-path only, no SVG. */
+.shape-burst{clip-path:polygon(50% 0,58% 13%,71% 4%,73% 20%,88% 16%,84% 31%,99% 34%,89% 46%,100% 57%,85% 63%,93% 77%,77% 76%,79% 92%,64% 84%,58% 99%,50% 87%,42% 99%,36% 84%,21% 92%,23% 76%,7% 77%,15% 63%,0 57%,11% 46%,1% 34%,16% 31%,12% 16%,27% 20%,29% 4%,42% 13%)}
+.shape-seal{clip-path:polygon(50% 0,62% 8%,76% 5%,83% 17%,96% 24%,95% 38%,100% 50%,95% 62%,96% 76%,83% 83%,76% 95%,62% 92%,50% 100%,38% 92%,24% 95%,17% 83%,4% 76%,5% 62%,0 50%,5% 38%,4% 24%,17% 17%,24% 5%,38% 8%)}
+.shape-flag{clip-path:polygon(0 0,100% 0,100% 72%,50% 100%,0 72%)} /* drink flag / bunting */
+.shape-tear{-webkit-mask-image:radial-gradient(circle at 6px 100%,transparent 5px,#000 5.5px);mask-image:radial-gradient(circle at 6px 100%,transparent 5px,#000 5.5px)}
+.rule-perf{border-top:2px dashed var(--ink)}

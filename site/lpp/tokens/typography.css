@@ -1,0 +1,40 @@
+/* THE LAST POOL PARTY — type.
+   Two voices only: a SCREAM (display) and a WORKHORSE (everything you must read).
+   Never a third. Never a script, never a serif. */
+:root{
+  --font-scream:"Magical Horror",Impact,"Haettenschweiler",sans-serif;      /* primary scream face */
+  --font-scream-alt:"Horror Theater","Magical Horror",Impact,sans-serif;   /* shred accent — NEVER type ( ) in this face, the glyphs are a foundry watermark */
+  --font-poster:"Coolvetica Comp","Coolvetica Cond","Helvetica Neue Condensed",Impact,sans-serif;
+  --font-cond:"Coolvetica Cond","Coolvetica",Helvetica,Arial,sans-serif;
+  --font-body:"Coolvetica",Helvetica,"Helvetica Neue",Arial,sans-serif;
+  --font-cram:"Coolvetica Cram","Coolvetica Cond",Helvetica,Arial,sans-serif;
+  --font-fine:Helvetica,"Helvetica Neue",Arial,sans-serif; /* legal / 8pt credits block */
+
+  /* Poster scale — clamped so a flyer works at 375px and at letter size. */
+  --fs-scream:clamp(56px,13vw,168px);
+  --fs-scream-2:clamp(40px,9vw,112px);
+  --fs-shout:clamp(28px,6vw,64px);
+  --fs-bark:clamp(22px,4vw,40px);
+  --fs-lead:clamp(18px,2.4vw,26px);
+  --fs-body:17px;
+  --fs-body-print:12pt;   /* never smaller in print */
+  --fs-label:14px;
+  --fs-fine:11px;         /* credits block only, never a sentence you must read */
+
+  --lh-scream:0.82;
+  --lh-shout:0.9;
+  --lh-body:1.42;
+  --lh-tight:1.12;
+
+  --ls-scream:-0.02em;
+  --ls-poster:0.01em;
+  --ls-label:0.14em;   /* all-caps labels, tape, badges */
+  --ls-wide:0.28em;    /* DO NOT CROSS tape only */
+
+  --stroke-hair:1.5px;   /* fine rule; survives one copy generation */
+  --stroke-poster:3px;   /* standard box rule */
+  --stroke-slab:6px;     /* headline box / tape edge */
+  --shadow-hard:6px 6px 0 var(--ink);
+  --shadow-hard-sm:3px 3px 0 var(--ink);
+  --shadow-ghost:4px 4px 0 var(--ink-20); /* misregistered second pass */
+}

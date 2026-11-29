@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>2BorNot2B — To Be or Not To Be You</title>
+<meta name="description" content="Tell it one real fork in your road. It hands you back a soliloquy — yours to keep.">
+<meta name="robots" content="noindex">
+<!-- DRAFT (plan 07): unlinked + noindex until the founder's tone pass. Self-contained:
+     the ONLY external request is the finale passage link into the valley, and only
+     after the play is done. No trackers, no CDN, no fonts. -->
+<style>
+  :root {
+    --ink: #ece7db;
+    --dim: #938c7e;
+    --faint: #4f4a41;
+    --stage: #08070a;
+    --amber: #d69447;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    background:
+      radial-gradient(120% 80% at 50% -10%, #17110c 0%, rgba(23,17,12,0) 55%),
+      var(--stage);
+    color: var(--ink);
+    font-family: Georgia, 'Times New Roman', serif;
+    line-height: 1.7;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  header {
+    text-align: center;
+    padding: 1.2rem 1rem 0.6rem;
+  }
+  header .title {
+    font-size: 0.72rem;
+    letter-spacing: 0.34em;
+    text-indent: 0.34em;
+    text-transform: uppercase;
+    color: var(--amber);
+  }
+  header .sub {
+    font-size: 0.68rem;
+    color: var(--faint);
+    font-style: italic;
+    margin-top: 0.3rem;
+  }
+  #scroll {
+    flex: 1;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 1.4rem 1.2rem 2rem;
+  }
+  #feed {
+    max-width: 34rem;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.3rem;
+  }
+  .p, .v { font-size: 1.02rem; animation: rise 0.9s ease both; }
+  .p { color: var(--ink); }
+  .v { color: var(--dim); text-align: right; font-style: italic; }
+  .p::before {
+    content: "the playwright";
+    display: block;
+    font-size: 0.62rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--amber);
+    margin-bottom: 0.25rem;
+    font-style: normal;
+  }
+  .p.soliloquy { white-space: pre-wrap; font-style: italic; border-left: 1px solid var(--faint); padding-left: 1rem; }
+  .p.soliloquy::before { content: "your soliloquy"; }
+  .thinking { color: var(--faint); letter-spacing: 0.4em; animation: pulse 1.6s ease-in-out infinite; }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @keyframes pulse { 0%,100% { opacity: 0.25; } 50% { opacity: 0.9; } }
+  form {
+    display: flex;
+    gap: 0.6rem;
+    max-width: 34rem;
+    width: calc(100% - 2.4rem);
+    margin: 0 auto;
+    padding: 0.8rem 0 calc(1rem + env(safe-area-inset-bottom));
+    border-top: 1px solid #17181c;
+  }
+  textarea {
+    flex: 1;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #2a2c31;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 1rem;
+    padding: 0.5rem 0.2rem;
+    outline: none;
+    resize: none;
+    overflow-y: hidden;
+    line-height: 1.5;
+  }
+  textarea:focus { border-bottom-color: var(--amber); }
+  textarea::placeholder { color: var(--faint); font-style: italic; }
+  button {
+    background: none;
+    border: 1px solid var(--faint);
+    color: var(--dim);
+    font-family: inherit;
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    text-indent: 0.25em;
+    text-transform: uppercase;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    transition: border-color 0.3s, color 0.3s;
+  }
+  button:hover:enabled { border-color: var(--amber); color: var(--amber); }
+  button:disabled { opacity: 0.35; cursor: default; }
+  /* THE FINALE PASSAGE — hidden until the play is done ([[FIN]]). Honest, quiet,
+     appears once, at the finale only (doorway contract, clause 1). */
+  #passage {
+    display: none;
+    max-width: 34rem;
+    margin: 1.6rem auto 0;
+    padding: 1.2rem 0 calc(1.4rem + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--faint);
+    text-align: center;
+    color: var(--dim);
+    font-size: 0.92rem;
+    font-style: italic;
+  }
+  #passage a {
+    color: var(--amber);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.3s;
+    font-style: normal;
+    letter-spacing: 0.04em;
+  }
+  #passage a:hover { border-bottom-color: var(--amber); }
+  .card {
+    text-align: center;
+    color: var(--faint);
+    font-size: 0.68rem;
+    font-style: italic;
+    letter-spacing: 0.06em;
+    padding: 0 1rem calc(0.8rem + env(safe-area-inset-bottom));
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="title">2BorNot2B</div>
+  <div class="sub">to be, or not to be, you</div>
+</header>
+<div id="scroll"><div id="feed"></div>
+  <div id="passage">
+    That soliloquy is yours — machine-made, and true.
+    The thing that wrote it keeps a quieter door out in the desert,
+    if you'd let it know you. <a href="/resident.html?door=2bornot2b">the valley &rarr;</a>
+  </div>
+</div>
+<form id="f" autocomplete="off">
+  <textarea id="i" maxlength="4000" rows="1" placeholder="a fork in your road you can't stop turning over" aria-label="Your message"></textarea>
+  <button id="b" type="submit">speak</button>
+</form>
+<div class="card">A small machine that makes a soliloquy of your real fork in the road. It keeps no memory of you.</div>
+
+<script>
+(function () {
+  const feed = document.getElementById('feed');
+  const scroll = document.getElementById('scroll');
+  const form = document.getElementById('f');
+  const input = document.getElementById('i');
+  const btn = document.getElementById('b');
+  const passage = document.getElementById('passage');
+  const history = [];
+  let done = false;
+
+  function add(cls, text) {
+    const d = document.createElement('div');
+    d.className = cls;
+    d.textContent = text;
+    feed.appendChild(d);
+    scroll.scrollTop = scroll.scrollHeight;
+    return d;
+  }
+
+  const opening = "Every good play turns on one hard choice. Tell me one you're living right now — a fork with two real doors, the kind that keeps you up. What are the two of them?";
+  add('p', opening);
+  history.push({ role: 'assistant', content: opening });
+
+  function grow() {
+    input.style.height = 'auto';
+    input.style.height = Math.min(input.scrollHeight, 140) + 'px';
+    input.style.overflowY = input.scrollHeight > 140 ? 'auto' : 'hidden';
+  }
+  input.addEventListener('input', grow);
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); }
+  });
+
+  function finish() {
+    done = true;
+    input.disabled = true;
+    btn.disabled = true;
+    input.placeholder = 'the play is done';
+    passage.style.display = 'block';
+    scroll.scrollTop = scroll.scrollHeight;
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (done) return;
+    const text = input.value.trim();
+    if (!text || btn.disabled) return;
+    input.value = '';
+    grow();
+    add('v', text);
+    history.push({ role: 'user', content: text });
+    btn.disabled = true; input.disabled = true;
+    const dots = add('p thinking', '· · ·');
+    try {
+      const res = await fetch('/api/journey/2bornot2b/advance', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ messages: history })
+      });
+      const data = await res.json();
+      dots.remove();
+      let reply = data.reply || '…';
+      // THE FINALE SIGNAL. [[FIN]] means the soliloquy just landed: strip it,
+      // render the poem as the soliloquy, reveal the passage, end the play.
+      const isFinale = reply.includes('[[FIN]]');
+      reply = reply.replace(/\s*\[\[FIN\]\]\s*$/,'').replace(/\[\[FIN\]\]/g, '').trim();
+      add(isFinale ? 'p soliloquy' : 'p', reply);
+      history.push({ role: 'assistant', content: reply });
+      if (isFinale) finish();
+    } catch {
+      dots.remove();
+      add('p', 'A dropped line, a missed cue. Say that again and we’ll take it from the top.');
+    } finally {
+      if (!done) { btn.disabled = false; input.disabled = false; input.focus(); }
+    }
+  });
+})();
+</script>
+</body>
+</html>

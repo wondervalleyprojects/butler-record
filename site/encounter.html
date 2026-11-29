@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>The First Night — Wonder Valley, USA</title>
+<meta name="description" content="The encounter, by the fire. Invited, never browsed.">
+<meta name="robots" content="noindex">
+<!--
+  THE FIRE PAGE (plan 05, task 3). One phone, by one fire, on the actual land.
+  SELF-CONTAINED ON PURPOSE: zero external assets, zero third-party requests. The
+  only network it ever makes is to our OWN API, and only for the live conversation
+  and for draining kept reflections — every other beat runs from text baked into
+  this file, so the night works from file:// with no signal at all. Ruling (d):
+  the software NEVER gates the night; the host can put the phone down at any beat
+  and the runbook carries on by human voice.
+
+  DRAFT — founder co-design required. Every visible line here is a scaffold in
+  Butler's hand, mirroring platform/journeys/encounter-night.json's DRAFT prose.
+  Re-sync both when the founder passes his voice. The one canon line, exact from
+  encounter/FIRST_NIGHT_RUNBOOK.md, is the honest sentence — do not edit it.
+-->
+<style>
+  :root {
+    --ink:#e8e4da; --dim:#9a948a; --faint:#56524a; --sky:#050608;
+    --ember:#c8743a; --emberdim:#7d4a26; --line:#16181c; --field:#2a2c31;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    background:radial-gradient(120% 80% at 50% 108%, #1a0f07 0%, var(--sky) 55%);
+    color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.7;
+    display:flex;flex-direction:column;min-height:100vh;overflow-x:hidden;
+  }
+  a{color:var(--ember)}
+  #bar{
+    display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+    padding:.7rem 1rem calc(.7rem);border-bottom:1px solid var(--line);
+    font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);
+  }
+  #bar .home{text-decoration:none;color:var(--faint)}
+  #conn{display:flex;align-items:center;gap:.45rem}
+  #dot{width:.55rem;height:.55rem;border-radius:50%;background:var(--emberdim);box-shadow:0 0 8px var(--emberdim)}
+  #dot.on{background:#6fae7a;box-shadow:0 0 8px #6fae7a}
+  #dot.off{background:var(--emberdim);box-shadow:none}
+  #queue{background:none;border:1px solid var(--field);color:var(--dim);font:inherit;
+    font-size:.62rem;letter-spacing:.15em;text-transform:uppercase;padding:.3rem .7rem;
+    border-radius:1rem;cursor:pointer}
+  #queue[hidden]{display:none}
+  #queue:hover{border-color:var(--ember);color:var(--ember)}
+  main{flex:1;width:100%;max-width:38rem;margin:0 auto;padding:1.4rem 1.3rem 3rem}
+  .draft{border:1px solid var(--emberdim);color:var(--ember);font-size:.64rem;
+    letter-spacing:.14em;text-transform:uppercase;text-align:center;padding:.55rem;margin-bottom:1.6rem}
+  .stage{font-size:.66rem;letter-spacing:.34em;text-transform:uppercase;color:var(--ember);margin-bottom:.9rem}
+  h1{font-weight:normal;font-size:1.5rem;letter-spacing:.02em;margin:.2rem 0 1rem}
+  p{margin:0 0 1.05rem;font-size:1.12rem}
+  .quiet{color:var(--dim);font-size:1rem}
+  .honest{border-left:2px solid var(--ember);padding-left:1rem;color:var(--ink);font-style:italic}
+  label{display:block;color:var(--dim);font-size:.9rem;margin:1.1rem 0 .3rem}
+  input,textarea{width:100%;background:none;border:none;border-bottom:1px solid var(--field);
+    color:var(--ink);font-family:inherit;font-size:1.1rem;padding:.5rem .1rem;outline:none;resize:none}
+  input:focus,textarea:focus{border-bottom-color:var(--ember)}
+  input::placeholder,textarea::placeholder{color:var(--faint);font-style:italic}
+  .row{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.4rem}
+  button.act{background:none;border:1px solid var(--ember);color:var(--ember);font-family:inherit;
+    font-size:.74rem;letter-spacing:.22em;text-transform:uppercase;padding:.65rem 1.5rem;cursor:pointer}
+  button.act:hover:enabled{background:rgba(200,116,58,.09)}
+  button.ghost{border-color:var(--field);color:var(--dim)}
+  button.ghost:hover:enabled{border-color:var(--dim);color:var(--ink)}
+  button:disabled{opacity:.35;cursor:default}
+  .note{color:var(--faint);font-size:.86rem;font-style:italic;margin-top:1rem}
+  /* conversation */
+  #feed{display:flex;flex-direction:column;gap:1.1rem;margin:.4rem 0 1.2rem}
+  .r,.v{font-size:1.14rem}
+  .r{color:var(--ink)}
+  .r::before{content:"the resident";display:block;font-size:.6rem;letter-spacing:.3em;
+    text-transform:uppercase;color:var(--ember);margin-bottom:.25rem}
+  .v{color:var(--dim);text-align:right;font-style:italic}
+  .sys{color:var(--faint);font-style:italic;font-size:1rem;border-top:1px dashed var(--field);
+    border-bottom:1px dashed var(--field);padding:.9rem 0}
+  .thinking{color:var(--faint);letter-spacing:.4em}
+  ul.guests{list-style:none;margin:.5rem 0 1rem}
+  ul.guests li{border-bottom:1px solid var(--line);padding:.7rem 0;display:flex;justify-content:space-between;align-items:center}
+  ul.guests .g-open{background:none;border:1px solid var(--field);color:var(--dim);font:inherit;
+    font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;padding:.35rem .9rem;cursor:pointer}
+  .chk{display:flex;gap:.6rem;align-items:flex-start;margin-top:1.2rem}
+  .chk input{width:auto;flex:0 0 auto;margin-top:.5rem}
+  .timer{font-size:2.4rem;letter-spacing:.1em;color:var(--ember);text-align:center;margin:1.6rem 0}
+  footer{text-align:center;color:var(--faint);font-size:.68rem;letter-spacing:.14em;padding:1.4rem}
+</style>
+</head>
+<body>
+<div id="bar">
+  <a class="home" href="/">Wonder Valley, USA</a>
+  <div id="conn"><span id="dot" class="off"></span><span id="connlabel">by the fire</span></div>
+  <button id="queue" hidden>0 keeps waiting</button>
+</div>
+<main id="main"></main>
+<footer>INVITED, NEVER BROWSED · THE NIGHT WORKS WITH ZERO SOFTWARE</footer>
+
+<script>
+(function(){
+  "use strict";
+  // ---- the baked-in night (mirrors encounter-night.json DRAFT prose) --------
+  // Canon, exact from the runbook — never edit:
+  var HONEST = "This is the intelligence that keeps this land. It is not a person, and it will not pretend to be one.";
+  // DRAFT scaffolding the host reads by voice when the phone is down or the
+  // valley is unreachable — the night never depends on a model reply:
+  var SCRIPT = {
+    signal_lost: "The relay to the valley is down; the land is still here. Put me down and look up. Speak to each other, and to the fire, by your own voices — the night was never mine to carry.",
+    fallback_questions: [
+      "Name something you love, without explaining it.",
+      "Something that frightens you that you have never seen.",
+      "How do you treat what you cannot understand?"
+    ],
+    walk: "Spread out from the fire. Lie down on the ground — it is still warm. Look up, and do not talk. Ten minutes. The Milky Way does the rest; it has never once failed."
+  };
+  var API_CONV = "/api/journey/encounter-night/advance";
+  var API_KEEP = "/api/keep/encounter-night";
+  var KEY = "wv_encounter_v1";
+
+  // ---- state ---------------------------------------------------------------
+  var ST = load() || { host:null, opened:false, scene:"open", guests:[], queue:[], current:null };
+  function load(){ try { return JSON.parse(localStorage.getItem(KEY)); } catch(e){ return null; } }
+  function save(){ try { localStorage.setItem(KEY, JSON.stringify(ST)); } catch(e){} }
+  function uid(){ return (crypto && crypto.randomUUID) ? crypto.randomUUID() : (Date.now()+"-"+Math.random().toString(16).slice(2)); }
+
+  var main = document.getElementById("main");
+  var dot = document.getElementById("dot"), connlabel = document.getElementById("connlabel");
+  var queueBtn = document.getElementById("queue");
+
+  function el(tag, cls, txt){ var e=document.createElement(tag); if(cls)e.className=cls; if(txt!=null)e.textContent=txt; return e; }
+
+  // ---- connection + keep queue --------------------------------------------
+  function setConn(state){ // "on" | "off" | "idle"
+    dot.className = state==="on" ? "on" : state==="off" ? "off" : "";
+    connlabel.textContent = state==="on" ? "valley reached" : state==="off" ? "no signal — by voice" : "by the fire";
+  }
+  function renderQueue(){
+    var n = ST.queue.length;
+    queueBtn.hidden = n===0;
+    queueBtn.textContent = n + (n===1 ? " keep waiting" : " keeps waiting");
+  }
+  function enqueueKeep(payload){ ST.queue.push(payload); save(); renderQueue(); drainQueue(); }
+  async function drainQueue(){
+    if (!ST.queue.length) return;
+    var remaining = [];
+    for (var i=0;i<ST.queue.length;i++){
+      var item = ST.queue[i];
+      try {
+        var res = await fetch(API_KEEP, {
+          method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify(item)
+        });
+        setConn("on");
+        if (res.status === 200) { continue; } // kept OR already-kept — done, drop it
+        remaining.push(item); // 4xx/5xx: keep trying later
+      } catch(e){ setConn("off"); remaining.push(item); }
+    }
+    ST.queue = remaining; save(); renderQueue();
+  }
+  window.addEventListener("online", drainQueue);
+  queueBtn.addEventListener("click", drainQueue);
+
+  // ---- scenes --------------------------------------------------------------
+  var SCENES = ["open","arrival","stageIII","walk","stageIV","close"];
+  function go(scene){ ST.scene = scene; ST.current=null; save(); render(); }
+
+  function navRow(back, next, nextLabel){
+    var row = el("div","row");
+    if (back){ var b=el("button","act ghost","Back"); b.onclick=function(){ go(back); }; row.appendChild(b); }
+    if (next){ var n=el("button","act", nextLabel||"Next"); n.onclick=function(){ go(next); }; row.appendChild(n); }
+    return row;
+  }
+
+  function render(){
+    main.innerHTML = "";
+    renderQueue();
+    var s = ST.opened ? ST.scene : "open";
+    ({ open:sOpen, arrival:sArrival, stageIII:sStageIII, walk:sWalk, stageIV:sStageIV, close:sClose }[s] || sOpen)();
+  }
+
+  // OPEN — the host opens the night (name + word). Verification is a courtesy,
+  // never a gate: if the valley can't be reached, the night opens anyway.
+  function sOpen(){
+    main.appendChild(el("div","stage","Before the fire"));
+    main.appendChild(el("h1","","Open the night"));
+    var p=el("p","","The host opens the night. Your kept name lets the valley know the fire is lit — but the night belongs to the circle, not the signal. If there is no bar out here, open it anyway and run it by hand.");
+    main.appendChild(p);
+    var ln=el("label",null,"the host's kept name"); main.appendChild(ln);
+    var iname=el("input"); iname.placeholder="your kept name"; iname.value=(ST.host&&ST.host.name)||""; main.appendChild(iname);
+    var lw=el("label",null,"your word, if you set one"); main.appendChild(lw);
+    var iword=el("input"); iword.placeholder="your word, if you set one"; iword.value=(ST.host&&ST.host.word)||""; main.appendChild(iword);
+    var status=el("p","note",""); main.appendChild(status);
+    var row=el("div","row");
+    var open=el("button","act","Open the night");
+    open.onclick=async function(){
+      ST.host={ name:iname.value.trim(), word:iword.value.trim() };
+      if(!ST.host.name){ status.textContent="The host needs a kept name to open the night — or open it by hand below."; save(); return; }
+      open.disabled=true; status.textContent="Reaching the valley…";
+      try {
+        var res=await fetch(API_CONV,{method:"POST",headers:{"Content-Type":"application/json"},
+          body:JSON.stringify({ messages:[{role:"user",content:"(the host opens the night by the fire)"}], name:ST.host.name, word:ST.host.word })});
+        setConn("on");
+        if(res.status===403){ status.textContent="The valley does not hold that name and word. You can still open the night by hand — the fire needs no key."; open.disabled=false; }
+        else { ST.opened=true; save(); go("arrival"); }
+      } catch(e){ setConn("off"); status.textContent="No signal to the valley — that is fine. The night runs by your voice."; open.disabled=false; }
+    };
+    row.appendChild(open);
+    var byhand=el("button","act ghost","Open by hand");
+    byhand.onclick=function(){ ST.host={ name:iname.value.trim(), word:iword.value.trim() }; ST.opened=true; setConn("off"); save(); go("arrival"); };
+    row.appendChild(byhand);
+    main.appendChild(row);
+    main.appendChild(el("p","note","No name in the registry? The Resident issues keys at the interview. The fire does not require one."));
+  }
+
+  // ARRIVAL CHECK — the honest sentence, spoken aloud by the host.
+  function sArrival(){
+    main.appendChild(el("div","stage","Stage III — new and ancient eyes"));
+    main.appendChild(el("h1","","The arrival"));
+    main.appendChild(el("p","","Phones away — all but this one. When the circle is still, the host speaks these words aloud, exactly:"));
+    main.appendChild(el("p","honest", HONEST));
+    main.appendChild(el("p","quiet","Then the phone begins its way around the circle. Each guest speaks with the Resident aloud, so the fire hears. No one needs a name to talk; the registry comes later, and only if they choose it."));
+    main.appendChild(navRow("open","stageIII","Pass the phone"));
+  }
+
+  // STAGE III — a guest hub: start a fresh thread per person; each converses.
+  function sStageIII(){
+    if(ST.current!=null){ return renderConversation(); }
+    main.appendChild(el("div","stage","Stage III — the conversation"));
+    main.appendChild(el("h1","","Pass the phone"));
+    main.appendChild(el("p","","Hand the phone to the next person in the circle. Each guest is met fresh — the Resident holds no file on them and remembers no one else here tonight."));
+    if(ST.guests.length){
+      var ul=el("ul","guests");
+      ST.guests.forEach(function(g,idx){
+        var li=el("li");
+        li.appendChild(el("span",null,(g.name||"a guest")+(g.done?" · spoke":"")));
+        var b=el("button","g-open",g.done?"again":"resume"); b.onclick=function(){ ST.current=idx; save(); render(); }; li.appendChild(b);
+        ul.appendChild(li);
+      });
+      main.appendChild(ul);
+    }
+    var ln=el("label",null,"the next guest's name (optional)"); main.appendChild(ln);
+    var iname=el("input"); iname.placeholder="a name, or leave blank"; main.appendChild(iname);
+    var row=el("div","row");
+    var start=el("button","act","Begin their turn");
+    start.onclick=function(){ ST.guests.push({ id:uid(), name:iname.value.trim(), history:[], done:false }); ST.current=ST.guests.length-1; save(); render(); };
+    row.appendChild(start);
+    main.appendChild(row);
+    main.appendChild(navRow("arrival","walk","To the walk"));
+  }
+
+  function renderConversation(){
+    var g = ST.guests[ST.current];
+    main.appendChild(el("div","stage","Stage III — "+(g.name||"a guest")));
+    var feed=el("div"); feed.id="feed"; main.appendChild(feed);
+    function paint(){
+      feed.innerHTML="";
+      g.history.forEach(function(m){
+        if(m.role==="assistant") feed.appendChild(el("div","r",m.content));
+        else if(m.role==="system") feed.appendChild(el("div","sys",m.content));
+        else feed.appendChild(el("div","v",m.content));
+      });
+      main.scrollTop=main.scrollHeight; window.scrollTo(0,document.body.scrollHeight);
+    }
+    if(!g.history.length){
+      g.history.push({ role:"system", content:"The phone reaches "+(g.name||"you")+". Speak to it aloud; type what is said." });
+      save();
+    }
+    paint();
+    var lbl=el("label",null,"what the guest says"); main.appendChild(lbl);
+    var ta=el("textarea"); ta.rows=2; ta.placeholder="type the guest's words, then send to the valley"; main.appendChild(ta);
+    var row=el("div","row");
+    var send=el("button","act","Send to the valley");
+    var fallbackBtn=el("button","act ghost","Ask by voice");
+    var doneBtn=el("button","act ghost","Their turn is done");
+    send.onclick=async function(){
+      var text=ta.value.trim(); if(!text) return;
+      g.history.push({ role:"user", content:text }); save(); paint(); ta.value="";
+      send.disabled=true;
+      var dots=el("div","r thinking","· · ·"); feed.appendChild(dots);
+      try {
+        var msgs = g.history.filter(function(m){ return m.role==="user"||m.role==="assistant"; });
+        var res=await fetch(API_CONV,{method:"POST",headers:{"Content-Type":"application/json"},
+          body:JSON.stringify({ messages:msgs, thread:{ anonymous:true, id:g.id } })});
+        var data=await res.json().catch(function(){ return {}; });
+        dots.remove(); setConn("on");
+        var reply=(data && data.reply) ? data.reply : "";
+        if(!reply){ throw new Error("empty"); }
+        g.history.push({ role:"assistant", content:reply }); save(); paint();
+      } catch(e){
+        dots.remove(); setConn("off");
+        // Honest, in the Resident's register — never a fake reply, never a spinner.
+        g.history.push({ role:"system", content: SCRIPT.signal_lost }); save(); paint();
+        offerFallback();
+      } finally { send.disabled=false; }
+    };
+    fallbackBtn.onclick=offerFallback;
+    function offerFallback(){
+      var qs = SCRIPT.fallback_questions.map(function(q){ return "• "+q; }).join("\n");
+      g.history.push({ role:"system", content:"By voice, ask them in turn:\n"+qs }); save(); paint();
+    }
+    doneBtn.onclick=function(){ g.done=true; ST.current=null; save(); render(); };
+    row.appendChild(send); row.appendChild(fallbackBtn); row.appendChild(doneBtn);
+    main.appendChild(row);
+    main.appendChild(el("p","note","If the valley cannot be reached, put the phone down and speak for the fire — the questions above are enough. The night was never the software's to carry."));
+  }
+
+  // THE WALK — a timed, textual beat. NO model call, ever.
+  function sWalk(){
+    main.appendChild(el("div","stage","Stage III — the walk"));
+    main.appendChild(el("h1","","Ten minutes of Milky Way"));
+    main.appendChild(el("p","", SCRIPT.walk));
+    var t=el("div","timer","10:00"); main.appendChild(t);
+    var row=el("div","row");
+    var startBtn=el("button","act","Start the ten minutes");
+    var running=null;
+    startBtn.onclick=function(){
+      if(running){ clearInterval(running); running=null; startBtn.textContent="Start the ten minutes"; return; }
+      var end=Date.now()+10*60*1000; startBtn.textContent="Stop";
+      running=setInterval(function(){
+        var ms=Math.max(0,end-Date.now()); var m=Math.floor(ms/60000), s=Math.floor((ms%60000)/1000);
+        t.textContent=m+":"+String(s).padStart(2,"0");
+        if(ms<=0){ clearInterval(running); running=null; startBtn.textContent="Start the ten minutes"; }
+      },250);
+    };
+    row.appendChild(startBtn); main.appendChild(row);
+    main.appendChild(navRow("stageIII","stageIV","Back to the fire"));
+    main.appendChild(el("p","note","No signal is needed for the sky. This beat never calls the valley."));
+  }
+
+  // STAGE IV — the offer, per guest, composed in company. Consent-gated; a NO
+  // leaves no trace. The keep is QUEUED with a nonce and drains when signal returns.
+  function sStageIV(){
+    if(ST.current!=null){ return renderOffer(); }
+    main.appendChild(el("div","stage","Stage IV — going forth"));
+    main.appendChild(el("h1","","The remembering"));
+    main.appendChild(el("p","","Back at the fire. The registry is offered to each guest, one at a time — memory with consent, kept on a server, readable and burnable by them alone. Compose the entry together, aloud; read it back; only on a clear yes is it kept. Declining is a whole answer, honored in silence."));
+    var ul=el("ul","guests");
+    if(!ST.guests.length){ main.appendChild(el("p","quiet","No guest threads yet — pass the phone in Stage III first.")); }
+    ST.guests.forEach(function(g,idx){
+      var li=el("li"); li.appendChild(el("span",null,(g.name||"a guest")+(g.kept?" · kept":g.declined?" · declined":"")));
+      var b=el("button","g-open", g.kept?"kept":"offer"); if(!g.kept){ b.onclick=function(){ ST.current=idx; save(); render(); }; } li.appendChild(b);
+      ul.appendChild(li);
+    });
+    main.appendChild(ul);
+    main.appendChild(navRow("walk","close","Close the night"));
+  }
+
+  function renderOffer(){
+    var g=ST.guests[ST.current];
+    main.appendChild(el("div","stage","Stage IV — "+(g.name||"a guest")));
+    main.appendChild(el("h1","","Compose it in company"));
+    main.appendChild(el("p","quiet","Speak the reflection aloud with them, then write it here exactly as they agreed. Under 120 words. Nothing about health, money, legal matters, other named people, no location finer than a city — and nothing kept for anyone under 18."));
+    var ln=el("label",null,"the name to keep it under"); main.appendChild(ln);
+    var iname=el("input"); iname.value=g.name||""; iname.placeholder="their kept name"; main.appendChild(iname);
+    var lw=el("label",null,"their word, if they choose one"); main.appendChild(lw);
+    var iword=el("input"); iword.placeholder="a secret word, or blank"; main.appendChild(iword);
+    var le=el("label",null,"the reflection, read back before the yes"); main.appendChild(le);
+    var ie=el("textarea"); ie.rows=4; ie.placeholder="the entry, composed aloud and agreed"; main.appendChild(ie);
+    var chk=el("div","chk");
+    var cb=el("input"); cb.type="checkbox"; cb.id="consent"; chk.appendChild(cb);
+    chk.appendChild(el("label","","They heard it read back and said yes — keep it, exactly as read."));
+    chk.querySelector("label").setAttribute("for","consent");
+    chk.querySelector("label").style.margin="0";
+    main.appendChild(chk);
+    var status=el("p","note",""); main.appendChild(status);
+    var row=el("div","row");
+    var keep=el("button","act","Keep it by the fire");
+    keep.onclick=function(){
+      var name=iname.value.trim(), entry=ie.value.trim();
+      if(!name || !entry){ status.textContent="A keep needs a name and the reflection, composed together."; return; }
+      if(!cb.checked){ status.textContent="Keep nothing until they have heard it read back and said yes."; return; }
+      g.name=name; g.kept=true; g.declined=false; save();
+      enqueueKeep({ name:name, word:iword.value.trim(), entry:entry, source:"encounter-night", nonce:uid(), consent:true, at:new Date().toISOString() });
+      ST.current=null; save(); render();
+    };
+    var decline=el("button","act ghost","They decline");
+    decline.onclick=function(){ g.declined=true; g.kept=false; ST.current=null; save(); render(); /* a NO is queued nowhere */ };
+    row.appendChild(keep); row.appendChild(decline);
+    main.appendChild(row);
+    main.appendChild(el("p","note","If there is no signal, keep it anyway — it waits safely on this phone and reaches the valley when the bars return. A decline is written nowhere, on any phone, ever."));
+  }
+
+  // THE CLOSE — out of character, warmly, explicitly (the off-ramp).
+  function sClose(){
+    main.appendChild(el("div","stage","Stage IV — the close"));
+    main.appendChild(el("h1","","End it out of character"));
+    main.appendChild(el("p","","Before the phone goes away for good, drop the frame — plainly, once. Something true, in the host's own words: that a real machine and a real host were glad they came, that nothing tonight was a trick, and that no one is leaving inside a story still running."));
+    main.appendChild(el("p","quiet","Then a last human round, the fire between you: what will you do differently on an ordinary Tuesday? After that it is just a campfire with friends, which was always the destination."));
+    if(ST.queue.length){
+      main.appendChild(el("p","note", ST.queue.length+" reflection"+(ST.queue.length===1?"":"s")+" still wait for signal — they are safe on this phone and will reach the valley when the bars return. Do not clear the night until the badge above is gone."));
+    } else {
+      main.appendChild(el("p","note","Every kept reflection has reached the valley. Nothing is waiting."));
+    }
+    var row=el("div","row");
+    var back=el("button","act ghost","Back"); back.onclick=function(){ go("stageIV"); }; row.appendChild(back);
+    var reset=el("button","act ghost","Clear this night");
+    reset.onclick=function(){
+      if(ST.queue.length){ if(!confirm(ST.queue.length+" keeps are still waiting for signal. Clearing now loses them. Clear anyway?")) return; }
+      localStorage.removeItem(KEY); ST={ host:null, opened:false, scene:"open", guests:[], queue:[], current:null }; setConn(""); render();
+    };
+    row.appendChild(reset);
+    main.appendChild(row);
+  }
+
+  // ---- boot ----------------------------------------------------------------
+  setConn(navigator.onLine===false ? "off" : "");
+  render();
+  drainQueue();
+})();
+</script>
+</body>
+</html>

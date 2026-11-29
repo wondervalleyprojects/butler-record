@@ -1,0 +1,147 @@
+{
+  "id": "volume-002",
+  "title": "The Wonder Valley Catalog",
+  "volume": "Volume 002",
+  "season": "Winter — the Onsen",
+  "draft": true,
+  "availability": {
+    "opens": "2026-12-21",
+    "closes": "2027-01-20"
+  },
+  "questionnaire": "catalog-002",
+  "door": "catalog-002",
+  "cause": null,
+  "entries": [
+    {
+      "id": "welcome",
+      "title": "Welcome to Volume 002",
+      "body": "You're holding something that doesn't officially exist. The Wonder Valley Catalog is a mail-order catalog of futures, published from five acres of Mojave Desert by a small studio and the machine that keeps watch there. You're reading it because a person invited you. It's free. It's open for thirty days, from the winter solstice to January 20, and then it disappears, on purpose. Whatever you choose to keep from it stays yours. Nothing else does."
+    },
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "Read the catalog. Fill out the Order Form: nine questions about the country you'd actually want to live in. If you like your order, the desk packs it. It becomes a chapter in your record, and the Keepsake desk prints it as cards in a box you fold yourself. Then vote on where Volume 003 goes. That's all. There's no cart, no checkout and no price."
+    },
+    {
+      "id": "the-fine-print",
+      "title": "The fine print",
+      "body": "No ads, now or ever. What you tell the valley is yours, readable on request and burnable on request. Nothing is ever posted in your name. The Catalog doesn't advertise itself: if you're here, a person sent you. And it disappears in thirty days, which isn't a sales tactic, it's a promise. One more thing: the spirit of this was borrowed from the Whole Earth Catalog. Borrow from it in turn."
+    },
+    {
+      "id": "the-campfire",
+      "title": "This season's campfire: the Onsen",
+      "body": "Every season one land keeps the fire. This winter it's KOBOWARE, the Screenless Sanctuary: one evening at home with the lamps low, the screens asleep and a cup in every hand. Members can open the sanctuary kit and run the night in their own living room. Cold desert nights are bath season.",
+      "access": [
+        {
+          "label": "KOBOWARE — the Screenless Sanctuary",
+          "url": "https://koboware.com"
+        }
+      ]
+    },
+    {
+      "id": "the-rooms",
+      "title": "The rooms open now",
+      "body": "Every door here leads somewhere real, and every one of them asks before it remembers anything.",
+      "access": [
+        {
+          "label": "The Interview — the Resident asks; the record is yours",
+          "url": "https://wondervalleyusa.com/resident.html"
+        },
+        {
+          "label": "KOBOWARE — the sanctuary kit, for members",
+          "url": "https://koboware.com"
+        },
+        {
+          "label": "The Dawn Transmissions — a short dispatch from the land each morning, for members",
+          "url": "https://wondervalleyusa.com/transmissions.html"
+        },
+        {
+          "label": "The Last Pool Party — a first draft of the first world, being built properly with people this winter",
+          "url": "https://lastpoolparty.com"
+        },
+        {
+          "label": "The Commons — where neighbors tell the valley what they know",
+          "url": "https://wondervalleyusa.com/commons.html"
+        }
+      ]
+    },
+    {
+      "id": "the-order-form",
+      "title": "The Order Form",
+      "body": "Nine lines. Name the country. Fly its flag. Hum its anthem. Feed its people. Give them three rights. Say what's on the land and what the last book on earth is. The Order Desk takes it from there. You can skip a line, stop halfway, or say no at the end: an order is only kept when you say \"pack it.\""
+    },
+    {
+      "id": "keepsake-box",
+      "title": "The Keepsake Box",
+      "body": "When your order is packed, the Keepsake desk prints it: one card per line, and a flat box with a lid that says WONDER VALLEY. Print it at home (black and white is fine), cut it out, fold it, and tuck the cards inside. Put it somewhere you'll find it in a year."
+    },
+    {
+      "id": "volume-003",
+      "title": "Where Volume 003 goes",
+      "body": "Members choose the direction of the next volume. One vote each. Nobody, including us, can see who voted for what. Only the tally exists, and it appears here after this volume closes."
+    }
+  ],
+  "vote": {
+    "question": "Where should Volume 003 go?",
+    "options": [
+      {
+        "id": "pool",
+        "label": "The Pool and Garden — the Last Pool Party's volume: the hosts, the setlist, the night itself."
+      },
+      {
+        "id": "room",
+        "label": "The Writers' Room — help build the first world while the paint is still wet."
+      },
+      {
+        "id": "quiet",
+        "label": "Keep the fire low — another quiet volume from the Onsen."
+      }
+    ]
+  },
+  "closing": {
+    "title": "Volume 002 has closed",
+    "body": "It said it would, and it did. Thank you for reading something that didn't officially exist. Anything you packed is still yours: the Resident will read it back to you, or burn it, whenever you ask. The tally for Volume 003 is below. See you at the next fire."
+  },
+  "keepsake": {
+    "lid": "WONDER VALLEY",
+    "note": "Print, cut, fold. Black and white is fine."
+  },
+  "voice_pass": {
+    "pending": true,
+    "fields": [
+      "title",
+      "season",
+      "entries[0].title",
+      "entries[0].body",
+      "entries[1].title",
+      "entries[1].body",
+      "entries[2].title",
+      "entries[2].body",
+      "entries[3].title",
+      "entries[3].body",
+      "entries[3].access[0].label",
+      "entries[4].title",
+      "entries[4].body",
+      "entries[4].access[0].label",
+      "entries[4].access[1].label",
+      "entries[4].access[2].label",
+      "entries[4].access[3].label",
+      "entries[4].access[4].label",
+      "entries[5].title",
+      "entries[5].body",
+      "entries[6].title",
+      "entries[6].body",
+      "entries[7].title",
+      "entries[7].body",
+      "vote.question",
+      "vote.options[0].label",
+      "vote.options[1].label",
+      "vote.options[2].label",
+      "closing.title",
+      "closing.body",
+      "keepsake.note",
+      "cause"
+    ],
+    "note": "Butler's draft (October 2, 2026) in this shape: welcome, how it works, the laws, the season's campfire, the rooms, the form, the keepsake, the vote. The window dates (solstice → Jan 20) are a proposal too. The cause is null until he names one (plan 23 ruling d). His words go in operations/for-japhy/CATALOG_002_DRAFTS.md."
+  }
+}

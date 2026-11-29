@@ -1,0 +1,84 @@
+{
+  "id": "vague-post-ambush",
+  "slug": "vague-post-ambush",
+  "title": "The Vague-Post Ambush",
+  "subtitle": "Deniability with a target audience",
+  "category": "Social media / conflict / attention",
+  "premise": "After a falling out, someone posts pointed non-naming messages clearly aimed at another person, then denies it is about anyone specific.",
+  "coreQuestion": "Is vague-posting a release valve or manipulative public pressure?",
+  "valuesInTension": [
+    "expression vs indirect aggression",
+    "privacy vs audience weaponization"
+  ],
+  "tags": [
+    "social-media",
+    "conflict",
+    "ambiguity"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "side": "prosecution",
+      "title": "Exhibit A",
+      "body": "The timing follows a known conflict."
+    },
+    {
+      "id": "e2",
+      "side": "neutral",
+      "title": "Witness Statement",
+      "body": "Mutual friends feel drafted into an invisible war."
+    },
+    {
+      "id": "e3",
+      "side": "defense",
+      "title": "Defense Filing",
+      "body": "The poster says they are allowed to process publicly."
+    },
+    {
+      "id": "e4",
+      "side": "neutral",
+      "title": "Cross Examination",
+      "body": "Public processing ceases to be private when crafted as implication."
+    },
+    {
+      "id": "e5",
+      "side": "neutral",
+      "title": "Public Reaction",
+      "body": "Everyone knows. Nobody wants to say they know."
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "audience-manipulation",
+      "label": "Guilty of Audience Manipulation"
+    },
+    {
+      "id": "legitimate-public-processing",
+      "label": "Legitimate Public Processing"
+    },
+    {
+      "id": "mutual-escalation",
+      "label": "Mutual Escalation"
+    }
+  ],
+  "draftedArguments": {
+    "prosecutor": [
+      "You wanted consequences without accountability for naming.",
+      "Deniability does not cancel impact."
+    ],
+    "defense": [
+      "People deserve expressive space after conflict.",
+      "Not every post is a legal brief with citations."
+    ]
+  },
+  "spectatorReactions": [
+    "🫠 We all know who it’s about",
+    "📣 Indirect can still be aggressive",
+    "⚖️ Journal first, post later"
+  ],
+  "canonicalVerdictId": "audience-manipulation",
+  "canonicalVerdictClass": "Guilty of Audience Manipulation",
+  "canonicalVerdictHeadline": "Indirect does not mean harmless.",
+  "canonicalVerdictRationale": "The court finds weaponized ambiguity paired with deniability and collateral pressure on bystanders.",
+  "sentence": "Ordered to either speak directly or journal like the rest of us."
+}

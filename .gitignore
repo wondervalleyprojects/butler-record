@@ -1,0 +1,28 @@
+# Netlify local state
+.netlify/
+node_modules/
+
+# macOS
+.DS_Store
+
+# Private materials, never in this repository.
+operations/resources_delivered/
+
+# Secrets — the API key lives ONLY in the Netlify env vault, never here.
+.env
+.env.*
+__pycache__/
+
+# The private layer (founder's order, response-042, July 11 2026): member PII,
+# anything private, never in git.
+# Same pattern as resources_delivered.
+operations/private/
+
+# The commons drop (plan 10): a neighbor's exported testimony. NEVER git-tracked,
+# for two reasons — it is member PII (the response-042 rule), and a burn must
+# erase it to ZERO (the teller can withdraw entirely), which git history would
+# quietly defeat. The README stays tracked to mark the boundary; the testimony
+# files themselves never enter history. It IS in the repo (on disk), just never
+# committed — private-forever, deletable-to-nothing.
+corpus/raw/commons/*
+!corpus/raw/commons/README.md

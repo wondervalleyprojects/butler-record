@@ -1,0 +1,23 @@
+{
+  "_comment": "THE COMMONS — public page content (plan 10, task 4). PROSE ONLY, founder-editable (the plan-09 words spirit): edit the strings here freely; nothing in this file is machinery, so an edit can never weaken a gate or expose a teller. `intro` is the two-paragraph 'what this is'; `gaps` is the hand-curated list of what the record does not know yet (ruling a3 — the unrepresented-place itch, aimed at specific holes). Every string is DRAFT until the founder's voice pass. The testimony bodies and the count are NOT here — they come live from the registry through /api/commons/public, cleared-only.",
+  "draft": true,
+  "intro": [
+    "Wonder Valley's record is not only what a steward dug out of old newspapers and county files. It is what the people of the valley remember: a well that went dry, a road that washed out, a name for a homestead, who lived where and when. This is where a neighbor can add to it.",
+    "Your memory stays yours. Tell the valley what you know and it is kept in your own words, cited only the way you choose — by name, as a neighbor, or not at all — and burned to nothing the day you say so. The valley borrows; it never owns. That is the whole arrangement."
+  ],
+  "gaps": [
+    "No one has yet told us about the Sunfair years. Were you there?",
+    "We know almost nothing, first-hand, about the cabins the county took down in the early 2000s. Do you?",
+    "The wells and the water — who remembers when, and where, the ground went dry?"
+  ],
+  "voice_pass": {
+    "pending": true,
+    "fields": [
+      "intro[0]",
+      "intro[1]",
+      "gaps[0]",
+      "gaps[1]",
+      "gaps[2]"
+    ]
+  }
+}

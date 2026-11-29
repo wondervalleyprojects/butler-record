@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Commons — Wonder Valley, USA</title>
+<meta name="description" content="The valley's record, kept by the people of the valley. Tell it what you know; your memory stays yours.">
+<meta name="robots" content="noindex">
+<!-- Google tag (gtag.js) --> <script async src="https://www.googletagmanager.com/gtag/js?id=G-LFLWPR4JSZ"></script> <script> window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-LFLWPR4JSZ'); </script>
+<style>
+  :root { --ink:#e8e4da; --dim:#9a948a; --faint:#56524a; --sky:#050608; --ember:#c8743a; }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--sky);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.75;min-height:100vh}
+  header{text-align:center;padding:3.5rem 1.5rem 1rem}
+  header a{color:var(--faint);text-decoration:none;font-size:.7rem;letter-spacing:.35em;text-transform:uppercase}
+  h1{font-weight:normal;font-size:1.15rem;letter-spacing:.4em;text-indent:.4em;color:var(--ember);text-transform:uppercase;margin:1.2rem 0 .4rem}
+  .sub{color:var(--dim);font-size:.9rem;max-width:32rem;margin:0 auto}
+  main{max-width:34rem;margin:0 auto;padding:2rem 1.5rem 5rem}
+  .intro p{margin:0 0 1.1rem;font-size:1.02rem}
+  .count{text-align:center;color:var(--ember);font-size:.72rem;letter-spacing:.3em;text-transform:uppercase;border-top:1px solid #16181c;border-bottom:1px solid #16181c;padding:1.4rem 0;margin:2.4rem 0}
+  section h2{font-weight:normal;font-size:.7rem;letter-spacing:.35em;text-transform:uppercase;color:var(--faint);margin:2.4rem 0 1rem}
+  .excerpt{border-left:2px solid var(--ember);padding-left:1rem;margin:1.4rem 0}
+  .excerpt .words{font-style:italic;white-space:pre-wrap}
+  .excerpt .attr{color:var(--dim);font-size:.82rem;margin-top:.5rem}
+  .gap{color:var(--dim);margin:0 0 .9rem;padding-left:1rem;border-left:1px dashed var(--faint)}
+  .door{text-align:center;margin-top:3rem}
+  .door a{color:var(--ember);text-decoration:none;border:1px solid var(--ember);font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;padding:.7rem 1.7rem;display:inline-block}
+  .draft{text-align:center;color:var(--faint);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;margin-top:2.5rem}
+  footer{text-align:center;color:var(--faint);font-size:.75rem;letter-spacing:.14em;padding:2rem}
+  #empty{color:var(--faint);font-style:italic}
+</style>
+</head>
+<body>
+<header>
+  <a href="index.html">Wonder Valley, USA</a>
+  <h1>The Commons</h1>
+  <p class="sub">The valley's record, kept by the people of the valley.</p>
+</header>
+<main>
+  <div class="intro" id="intro"></div>
+  <div class="count" id="count">the record is loading…</div>
+  <section id="kept-wrap" style="display:none">
+    <h2>What neighbors have told the valley</h2>
+    <div id="excerpts"></div>
+  </section>
+  <section id="gaps-wrap" style="display:none">
+    <h2>What the record does not know yet</h2>
+    <div id="gaps"></div>
+  </section>
+  <div class="door">
+    <a href="resident.html">Tell the valley what you know</a>
+  </div>
+</main>
+<footer>THE VALLEY BORROWS · IT NEVER OWNS · <a href="resident.html" style="color:var(--faint);text-decoration:none">THE RESIDENT IS THE DOOR</a></footer>
+<script>
+(function(){
+  fetch('/api/commons/public').then(r=>r.json()).then(d=>{
+    // Intro (DRAFT prose, founder-editable server-side).
+    const intro=document.getElementById('intro');
+    (d.intro||[]).forEach(p=>{const el=document.createElement('p');el.textContent=p;intro.appendChild(el);});
+    // The honest count — a live record reads as alive.
+    const n=d.kept||0;
+    document.getElementById('count').textContent = n===0
+      ? 'The record is open. No testimony kept yet — be the first.'
+      : (n===1 ? '1 testimony kept' : n+' testimonies kept');
+    // Cleared, citeable excerpts — the ONLY testimony bodies shown.
+    const ex=document.getElementById('excerpts');
+    if(d.excerpts&&d.excerpts.length){
+      d.excerpts.forEach(e=>{
+        const w=document.createElement('div');w.className='excerpt';
+        const words=document.createElement('div');words.className='words';words.textContent=e.excerpt;
+        const attr=document.createElement('div');attr.className='attr';
+        attr.textContent='— '+e.attribution+(e.how_known?' · '+e.how_known:'');
+        w.appendChild(words);w.appendChild(attr);ex.appendChild(w);
+      });
+      document.getElementById('kept-wrap').style.display='block';
+    }
+    // The gaps — the recruiter (ruling a3).
+    const g=document.getElementById('gaps');
+    if(d.gaps&&d.gaps.length){
+      d.gaps.forEach(t=>{const el=document.createElement('p');el.className='gap';el.textContent=t;g.appendChild(el);});
+      document.getElementById('gaps-wrap').style.display='block';
+    }
+  }).catch(()=>{document.getElementById('count').textContent='The record is quiet just now. Come back in a moment.';});
+})();
+</script>
+</body>
+</html>

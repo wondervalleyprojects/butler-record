@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Last Pool Party — The Night — Wonder Valley, USA</title>
+<meta name="description" content="The finished setlist and the sunset toast that travels around the planet. For registry members.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="lpp/styles.css">
+<link rel="stylesheet" href="lpp/web.css">
+<!-- Google tag (gtag.js) --> <script async src="https://www.googletagmanager.com/gtag/js?id=G-LFLWPR4JSZ"></script> <script> window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-LFLWPR4JSZ'); </script>
+</head>
+<body data-mode="night">
+<div class="pole">
+
+  <div class="bar fx-vhs"><span>The water is warm &middot; The toast travels with the sun &middot; Every backyard plays the same setlist &middot; The water is warm &middot; The toast travels with the sun &middot; Every backyard plays the same setlist &middot; </span></div>
+
+  <div class="wrap wrap--narrow">
+    <div class="sheet sheet--tilt">
+      <span class="tape a"></span><span class="tape b"></span>
+
+      <div class="eyebrow">
+        <a class="chip" href="/" style="text-decoration:none">Wonder Valley, USA</a>
+        <span class="chip chip--spot">The night</span>
+        <a class="chip chip--open" href="party.html" style="text-decoration:none">The season</a>
+      </div>
+
+
+      <h1 class="scream scream--sm">The Night</h1>
+      <div class="slab">Celebrate the End Times!</div>
+      <p class="lede">The finished setlist and the toast that travels with the sun. For the registry.</p>
+
+      <div id="gate" class="band gate">
+        <h2>Your kept name opens this</h2>
+        <div class="field"><label for="gname">Your kept name</label><input id="gname" placeholder="the name the valley keeps"></div>
+        <div class="field"><label for="gword">Your word, if you set one</label><input id="gword" placeholder="optional"></div>
+        <div class="cta"><button class="btn" id="gbtn">Open the night</button></div>
+        <p class="lede">No name yet? <a href="resident.html">The Resident issues keys.</a></p>
+      </div>
+
+      <div id="night" hidden>
+        <div class="band">
+          <h2>The Toast &mdash; read aloud at your sunset</h2>
+          <p class="toast" id="toast"></p>
+          <div class="clock clock--single"><div><b id="cd">&mdash;</b><span>until the sun reaches your backyard</span></div></div>
+          <div class="meta"><span id="where">&nbsp;</span></div>
+          <div class="cta"><button class="btn btn--alt" id="geobtn">Use my location</button></div>
+          <div class="field"><label for="citysel">Or pick a place</label><select id="citysel"><option value="">&mdash; pick a place &mdash;</option></select></div>
+        </div>
+
+        <div class="band">
+          <h2>The Setlist &mdash; every backyard plays this</h2>
+          <ol class="setlist" id="tracks"></ol>
+          <p class="lede" id="vibe"></p>
+        </div>
+
+        <div class="band" id="bulletins-sec" style="display:none">
+          <h2>The DJ's Bulletins</h2>
+          <div id="bulletins"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="credits">The same sunset &middot; every backyard &middot; <a href="party.html">the season</a> &middot; A Wonder Valley Projects presentation</div>
+</div>
+
+<script>
+(function(){
+  var SEASON="dinosaur-zombies";
+  // A handful of anchor places (rough lat/lon) so a member can pick without any
+  // geolocation. Wonder Valley is the default — the anchor leg of the wave.
+  var PLACES=[
+    ["Wonder Valley, CA",34.166,-115.904],["Los Angeles",34.05,-118.24],["Joshua Tree",34.13,-116.31],
+    ["New York",40.71,-74.01],["London",51.51,-0.13],["Berlin",52.52,13.40],["Tokyo",35.68,139.69],
+    ["Sydney",-33.87,151.21],["Mexico City",19.43,-99.13],["São Paulo",-23.55,-46.63]
+  ];
+  var loc={name:"Wonder Valley, CA",lat:34.166,lon:-115.904};
+  var nightDate=null, timer=null;
+  function esc(s){var d=document.createElement('div');d.textContent=s==null?'':String(s);return d.innerHTML;}
+  function $(id){return document.getElementById(id);}
+
+  // Sunset, mirrored from netlify/functions/lib/sunset.mts (NOAA sunrise
+  // equation, sunset branch). Kept in sync by hand; the lib version is tested.
+  var rad=Math.PI/180;
+  function toJulian(d){return d.getTime()/86400000+2440587.5;}
+  function fromJulian(j){return new Date((j-2440587.5)*86400000);}
+  function sunsetUTC(lat,lon,dateStr){
+    var d=new Date(dateStr+'T12:00:00Z');
+    var n=Math.round(toJulian(d)-2451545.0+0.0008);
+    var Jstar=n-lon/360;
+    var M=(357.5291+0.98560028*Jstar)%360;
+    var C=1.9148*Math.sin(M*rad)+0.02*Math.sin(2*M*rad)+0.0003*Math.sin(3*M*rad);
+    var lambda=(M+C+180+102.9372)%360;
+    var Jtransit=2451545.0+Jstar+0.0053*Math.sin(M*rad)-0.0069*Math.sin(2*lambda*rad);
+    var delta=Math.asin(Math.sin(lambda*rad)*Math.sin(23.44*rad))/rad;
+    var cosH=(Math.sin(-0.833*rad)-Math.sin(lat*rad)*Math.sin(delta*rad))/(Math.cos(lat*rad)*Math.cos(delta*rad));
+    if(cosH>1||cosH<-1)return null;
+    var H=Math.acos(cosH)/rad;
+    return fromJulian(Jtransit+H/360);
+  }
+
+  function tick(){
+    if(!nightDate)return;
+    var set=sunsetUTC(loc.lat,loc.lon,nightDate);
+    if(!set){$('cd').textContent='—';$('where').textContent='The sun does not set where you are that day.';return;}
+    var diff=set-new Date();
+    if(diff<=0){$('cd').textContent='NOW';$('where').innerHTML='The sun is going down on '+esc(loc.name)+'. Raise your glass.';return;}
+    var d=Math.floor(diff/86400000),h=Math.floor((diff%86400000)/3600000),m=Math.floor((diff%3600000)/60000),s=Math.floor((diff%60000)/1000);
+    $('cd').textContent=(d>0?d+'d ':'')+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+    $('where').innerHTML='Sunset in '+esc(loc.name)+' · '+esc(set.toLocaleString(undefined,{hour:'numeric',minute:'2-digit',month:'short',day:'numeric'}));
+  }
+
+  function render(d){
+    $('gate').hidden=true;
+    $('night').hidden=false;
+    nightDate=d.night_date||null;
+    var toast=(typeof d.toast==='string')?d.toast:(d.toast&&d.toast.body)||'';
+    $('toast').textContent=toast;
+    $('vibe').textContent=d.setlist_vibe||'';
+
+    var sel=$('citysel');
+    PLACES.forEach(function(p){var o=document.createElement('option');o.value=p[0];o.textContent=p[0];sel.appendChild(o);});
+    sel.value="Wonder Valley, CA";
+
+    var tl=$('tracks');tl.innerHTML='';
+    (d.seed_tracks||[]).forEach(function(t){var li=document.createElement('li');li.className='seed';li.innerHTML='<b>'+esc(t.title)+'</b> &mdash; '+esc(t.artist)+' <span class="label label--quiet" style="display:inline">seed</span>';tl.appendChild(li);});
+    (d.setlist||[]).forEach(function(t){var li=document.createElement('li');li.innerHTML='<b>'+esc(t.title)+'</b> &mdash; '+esc(t.artist)+(t.link?' · <a href="'+esc(t.link)+'">Listen</a>':'');tl.appendChild(li);});
+    if(!(d.seed_tracks||[]).length && !(d.setlist||[]).length){tl.innerHTML='<li>The setlist fills during PREPARE. Contribute a track from the kit.</li>';}
+
+    if((d.bulletins||[]).length){
+      $('bulletins-sec').style.display='block';
+      var bw=$('bulletins');bw.innerHTML='';
+      d.bulletins.slice().reverse().forEach(function(b){var el=document.createElement('div');el.className='bulletin';el.innerHTML='<span class="beat">'+esc(b.beat)+'</span>'+esc(b.body);bw.appendChild(el);});
+    }
+    if(timer)clearInterval(timer);tick();timer=setInterval(tick,1000);
+  }
+
+  $('geobtn').addEventListener('click',function(){
+    if(!navigator.geolocation){$('where').textContent='Your browser will not share a location. Pick a place instead.';return;}
+    navigator.geolocation.getCurrentPosition(function(pos){
+      loc={name:'your location',lat:pos.coords.latitude,lon:pos.coords.longitude};tick();
+    },function(){$('where').textContent='Location declined. Pick a place instead.';});
+  });
+  $('citysel').addEventListener('change',function(){
+    var p=PLACES.filter(function(x){return x[0]===this.value;}.bind(this))[0];
+    if(p){loc={name:p[0],lat:p[1],lon:p[2]};tick();}
+  });
+
+  function open(name,word){
+    fetch('/api/season/'+SEASON+'/setlist?name='+encodeURIComponent(name)+'&word='+encodeURIComponent(word)).then(function(r){
+      if(r.status===403){$('gbtn').textContent='Not in the registry — see the Resident';return null;}
+      return r.json();
+    }).then(function(d){
+      if(!d||d.error)return;
+      localStorage.setItem('wv_name',name);localStorage.setItem('wv_word',word);
+      render(d);
+    }).catch(function(){});
+  }
+  $('gbtn').addEventListener('click',function(){open($('gname').value,$('gword').value);});
+  var sn=localStorage.getItem('wv_name');if(sn){$('gname').value=sn;$('gword').value=localStorage.getItem('wv_word')||'';open(sn,localStorage.getItem('wv_word')||'');}
+})();
+</script>
+</body>
+</html>

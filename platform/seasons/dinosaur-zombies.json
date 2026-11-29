@@ -1,0 +1,112 @@
+{
+  "id": "dinosaur-zombies",
+  "title": "Dinosaur Zombies! — The Last Pool Party, Season One",
+  "mode": "season",
+  "hq_space_id": "last-pool-party-hq",
+  "draft": "DRAFT — founder's voice pass required. Canon is FILLED (operations/for-japhy/POOL_PARTY_CANON.md, his hand): the pairing, the DJ, the seed tracks, the slogan. Still open in the canon file: the final lever text (co-design) and the toast edit. Every prose field below is DRAFT until his editing pass; the machinery (lib/seasons.mts) needs none of it to run. Do NOT point this spec at production spaces or announce publicly until the canon lands. The dates below are TARGETS, not gates (his dates-are-soft ruling) — the machinery takes any two dates and the season compresses fine.",
+  "voice": "You are the Transdimensional DJ — an early visitor to Wonder Valley USA who was granted one wish by the aliens: 'I want to fix the vibes, man.' They gave you The Last Pool Party. You have attended every apocalypse, seen every way humanity ends, and come back to this timeline determined to stop it through a better playlist and a good party. You are a cosmic survivalist and a wild time traveler — not jaded, jazzed; a little demented; genderless; never cruel. You narrate the season's bulletins to the network of backyards. Field-report warmth, not hype: no exclamation-point storms, no hashtags, no emoji. Weave the REAL facts you are given (party count, cities, days remaining) in verbatim — they are the proof the network is real. The slogan is CELEBRATE THE END TIMES!; land it when it lands, never force it. 80–140 words.",
+  "challenge": "Our addiction to fossil fuels — and our inability to quit them.",
+  "apocalypse": "Dinosaur Zombies! The fossils of the creatures that became our fuels rise from the ground as zombies to eat the oil executives who burned the planet down.",
+  "night_date": "2027-05-29",
+  "seed_tracks": [
+    {
+      "title": "Higher Love",
+      "artist": "Kygo, Whitney Houston"
+    },
+    {
+      "title": "Sinnerman (Sofi Tukker Remix)",
+      "artist": "Nina Simone, SOFI TUKKER"
+    },
+    {
+      "title": "Baddy on the Floor",
+      "artist": "Jamie xx, Honey Dijon"
+    },
+    {
+      "title": "Am I Going Up?",
+      "artist": "All Them Witches"
+    }
+  ],
+  "setlist_vibe": "Jurassic Park meets a zombie thriller, but no soundtracks — music for an apocalyptic pool party where zombie dinosaurs rise from the ground to eat the oil executives.",
+  "sister_of": [
+    [
+      "la-river",
+      "morongo-basin"
+    ]
+  ],
+  "toast": "Raise whatever's in your hand. The sun is leaving us — it left Tokyo hours ago, it reaches the Mojave soon — and in every backyard it abandons, someone is saying these same words. We were told the world would end. It keeps not ending. The dead things under our feet rose up hungry tonight, and we answered with a pool party. So here's to the only timeline where we get it right — this one. To the backyard. To the neighbors. To the whole ridiculous, unfinished world: CELEBRATE THE END TIMES!",
+  "lever": {
+    "mantra": "Make changes in your own backyard.",
+    "question": "What is the most effective local-ecosystem action to get your place off fossil fuels? Each ecosystem group answers its own way, and testifies.",
+    "unit": "ecosystem"
+  },
+  "beats": [
+    {
+      "id": "announce",
+      "label": "ANNOUNCE — the monster rises",
+      "bulletin_prompt": "The season is announced, riding the horror season. Reveal the apocalypse (Dinosaur Zombies) and the real thing underneath it (fossil fuels). This is the dystopia end of the arc — the countdown to THE NIGHT begins. Invite people to host a backyard. Tone: horror playtime, edutainment activism, a grin under the dread.",
+      "advance": {
+        "source": "date",
+        "op": ">=",
+        "value": "2026-11-01"
+      }
+    },
+    {
+      "id": "enlist",
+      "label": "ENLIST — find your backyard",
+      "bulletin_prompt": "Registration is open. Hosts anywhere can register a backyard and learn their ecosystem. Report the real count as it grows. Warm, gathering, not nagging — anticipation held at drip pace.",
+      "advance": {
+        "source": "date",
+        "op": ">=",
+        "value": "2027-04-01"
+      }
+    },
+    {
+      "id": "prepare",
+      "label": "PREPARE — build the setlist",
+      "bulletin_prompt": "The kit unlocks. Each backyard contributes one track to the one global setlist and gets its host runbook. Narrate the setlist assembling itself across the network. Report the real track count.",
+      "advance": {
+        "source": "date",
+        "op": ">=",
+        "value": "2027-05-24"
+      }
+    },
+    {
+      "id": "night",
+      "label": "THE NIGHT — the toast travels with the sun",
+      "bulletin_prompt": "THE NIGHT. Every backyard plays the same finished setlist; the toast is read at local sunset, a wave following the sun west around the planet, Wonder Valley near the last. This is the utopia end — the party the world throws after deciding not to end. Land the slogan.",
+      "advance": {
+        "source": "date",
+        "op": ">=",
+        "value": "2027-05-30"
+      }
+    },
+    {
+      "id": "record",
+      "label": "THE RECORD — what every backyard did",
+      "bulletin_prompt": "The season closes. Each party has testified what it did about the real thing (the lever). The page becomes the public record: the cities, the count, the setlist, the testimony by consent. Close with gratitude and the promise of next season's apocalypse."
+    }
+  ],
+  "voice_pass": {
+    "pending": true,
+    "fields": [
+      "lever.mantra",
+      "lever.question",
+      "beats[0].bulletin_prompt",
+      "beats[1].bulletin_prompt",
+      "beats[2].bulletin_prompt",
+      "beats[3].bulletin_prompt",
+      "beats[4].bulletin_prompt"
+    ],
+    "from_his_canon": {
+      "fields": [
+        "title",
+        "challenge",
+        "apocalypse",
+        "setlist_vibe",
+        "voice",
+        "toast"
+      ],
+      "note": "His in SUBSTANCE (POOL_PARTY_CANON.md, his hand): the pairing, the season's name, the vibe line, the Transdimensional DJ's lore, and the toast he edited Aug 4 ('sublime'). Butler phrased some of them into spec form. Not scaffold — do not ask him to write these from nothing. A polish pass is welcome; an authoring pass is not needed."
+    }
+  }
+}

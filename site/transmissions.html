@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transmissions — Wonder Valley, USA</title>
+<meta name="description" content="Daily transmissions from five acres of the Mojave. The weather is real. The quakes are real. The rest is the desert's business.">
+<!-- Google tag (gtag.js) --> <script async src="https://www.googletagmanager.com/gtag/js?id=G-LFLWPR4JSZ"></script> <script> window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-LFLWPR4JSZ'); </script>
+<link rel="stylesheet" href="valley/tokens.css">
+<link rel="stylesheet" href="valley/valley.css">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  
+  header{text-align:center;padding:3.5rem 1.5rem 1rem;position:relative;z-index:1}
+  header a{color:var(--faint);text-decoration:none;font-size:.7rem;letter-spacing:.35em;text-transform:uppercase}
+  h1{font-weight:normal;font-size:1.15rem;letter-spacing:.4em;text-indent:.4em;color:var(--ember);text-transform:uppercase;margin:1.2rem 0 .4rem}
+  .sub{color:var(--dim);font-size:.9rem;max-width:30rem;margin:0 auto}
+  main{max-width:34rem;margin:0 auto;padding:2rem 1.5rem 5rem;position:relative;z-index:1}
+  article{border-top:1px solid #16181c;padding:2rem 0}
+  .tno{color:var(--ember);font-size:.68rem;letter-spacing:.4em;text-transform:uppercase;margin-bottom:.8rem}
+  .body{white-space:pre-wrap;font-size:1.02rem}
+  .testimony{white-space:pre-wrap;font-size:.98rem;font-style:italic;color:var(--dim,#9aa4b2);border-left:2px solid var(--ember);padding-left:1rem;margin-top:1.4rem}
+  .verify{color:var(--faint);font-size:.72rem;margin-top:1rem;letter-spacing:.06em}
+  .verify a{color:var(--faint)}
+  #status{color:var(--faint);text-align:center;padding:3rem 0;font-style:italic}
+  footer{text-align:center;color:var(--faint);font-size:.75rem;letter-spacing:.14em;padding:2rem;position:relative;z-index:1}
+  #sky{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.5}
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<header>
+  <a href="/">Wonder Valley, USA</a>
+  <h1>Transmissions</h1>
+  <p class="sub">One per day, composed by the land from its own conditions. The weather is real — check it. The quakes are real — check them. The rest is the desert's business.</p>
+</header>
+<main>
+<div id="gate" style="text-align:center;padding:2rem 0">
+  <p class="sub" style="margin-bottom:1.4rem">This channel is for the registry. If the valley keeps your name, it opens.</p>
+  <input id="gname" placeholder="your kept name" style="background:none;border:none;border-bottom:1px solid #2a2c31;color:var(--ink);font-family:inherit;font-size:1rem;padding:.4rem;outline:none;margin:.3rem;text-align:center">
+  <input id="gword" placeholder="your word, if you set one" style="background:none;border:none;border-bottom:1px solid #2a2c31;color:var(--ink);font-family:inherit;font-size:1rem;padding:.4rem;outline:none;margin:.3rem;text-align:center"><br>
+  <button id="gbtn" style="background:none;border:1px solid var(--ember);color:var(--ember);font-family:inherit;font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;padding:.6rem 1.6rem;cursor:pointer;margin-top:1rem">Open the channel</button>
+  <p class="sub" style="margin-top:1.6rem;font-size:.8rem">No name in the registry? <a href="resident.html" style="color:var(--ember)">The Resident issues keys.</a></p>
+</div>
+<div id="feed" style="display:none"></div>
+</main>
+<footer>THE CHANNEL STAYS OPEN · <a href="resident.html" style="color:var(--dim)">THE RESIDENT IS TAKING INTERVIEWS</a></footer>
+<script>
+(function(){
+  const c=document.getElementById('sky'),x=c.getContext('2d');let W,H,S=[];
+  function b(){W=c.width=innerWidth*devicePixelRatio;H=c.height=innerHeight*devicePixelRatio;c.style.width=innerWidth+'px';c.style.height=innerHeight+'px';S=Array.from({length:Math.floor(innerWidth*innerHeight/9000)},()=>({x:Math.random()*W,y:Math.random()*H,r:(Math.random()*.8+.2)*devicePixelRatio,p:Math.random()*6.28,s:.3+Math.random()}));}
+  function f(t){x.clearRect(0,0,W,H);for(const s of S){x.globalAlpha=(0.5+0.5*Math.sin(s.p+t*.001*s.s))*.7;x.fillStyle='#cfd6e4';x.beginPath();x.arc(s.x,s.y,s.r,0,7);x.fill();}x.globalAlpha=1;requestAnimationFrame(f);}
+  addEventListener('resize',b);b();requestAnimationFrame(f);
+  function open(name,word){
+    fetch('/api/transmissions?name='+encodeURIComponent(name)+'&word='+encodeURIComponent(word)).then(r=>{
+      if(r.status===403){document.getElementById('gbtn').textContent='NOT IN THE REGISTRY — SEE THE RESIDENT';return null;}
+      return r.json();
+    }).then(d=>{
+    if(!d)return;
+    localStorage.setItem('wv_name',name);localStorage.setItem('wv_word',word);
+    document.getElementById('gate').style.display='none';
+    const feed=document.getElementById('feed');feed.style.display='block';
+    if(!d.items||!d.items.length){feed.innerHTML='<p id="status">The channel is open; the land speaks at dawn.</p>';return;}
+    feed.innerHTML='';
+    for(const t of d.items){
+      const a=document.createElement('article');
+      const v=t.data?`Verified inputs — NWS: ${t.data.weather? 'live forecast':'—'} · alerts: ${t.data.alerts} · USGS 50km: ${t.data.quakes} · interviews yesterday: ${t.data.interviews}`:'';
+      a.innerHTML='<div class="tno">Transmission '+t.date+'</div><div class="body"></div><div class="testimony" style="display:none"></div><div class="verify">'+v+' · <a href="https://forecast.weather.gov/MapClick.php?lat=34.1660&lon=-115.9036" rel="noopener">check the weather yourself</a></div>';
+      a.querySelector('.body').textContent=t.body;
+      // A NEIGHBOR'S MEMORY, kept apart from the checkable report on purpose
+      // (plan 10, ruling b): it is testimony, framed as testimony, never blended
+      // into the land's own verified voice.
+      if(t.testimony){const tn=a.querySelector('.testimony');tn.textContent=t.testimony;tn.style.display='block';}
+      feed.appendChild(a);
+    }
+  }).catch(()=>{});
+  }
+  document.getElementById('gbtn').addEventListener('click',()=>open(document.getElementById('gname').value,document.getElementById('gword').value));
+  const sn=localStorage.getItem('wv_name');if(sn)open(sn,localStorage.getItem('wv_word')||'');
+})();
+</script>
+</body>
+</html>

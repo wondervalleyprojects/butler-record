@@ -1,0 +1,13 @@
+# tools/release/reviewed.txt — hits a human-shaped read has passed, on the record.
+# category | file-regex | match-regex        (read 2026-11-25, Butler; his eyes still owed)
+#
+# Test fixtures and placeholders: invented words and names in unit tests, never
+# a member's.
+secret | \.test\.mjs$ | .*
+secret | ^netlify/functions/lib/(memory|respond|respond-group)\.mts$ | .*
+secret | ^site/court\.html$ | encodeURIComponent
+secret | ^tools/spaces/pilot-pair\.json$ | REPLACE|their word
+# Citations of the Desert Trail newspaper ("p. 197 Desert Trail"), not addresses.
+address | .* | ^\d+ Desert Trail$
+# Public or dummy addresses: the commit trailer, a county office in a test, a placeholder.
+email | .* | ^(noreply@anthropic\.com|county@sbcounty\.gov|j@x\.com)$

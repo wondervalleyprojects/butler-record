@@ -1,0 +1,34 @@
+/* THE COLLISION GRAMMAR — chaos needs rules or it's mud.
+   Read these as HARD LIMITS, not suggestions. */
+:root{
+  /* Rotation: only these five values. Never a random angle. */
+  --rot-nudge:-2deg;
+  --rot-tilt:-5deg;
+  --rot-tilt-r:5deg;
+  --rot-slam:-9deg;
+  --rot-slam-r:9deg;
+  --rot-max:12deg;            /* nothing on any surface exceeds this */
+
+  /* Density: per surface (one flyer / one card / one web header). */
+  --collide-elements-max:7;   /* rotated or overlapping objects, max 7 */
+  --collide-rotated-max:4;    /* of those, at most 4 may be rotated */
+  --collide-display-faces:2;  /* one scream + one poster face. never three */
+  --collide-spot-inks:1;      /* one spot colour per printed surface, + black */
+  --collide-photos-max:2;     /* treated photos per surface */
+  --collide-starbursts-max:1; /* ONE starburst. it is the loudest object. */
+  --collide-quiet-zone:18%;   /* >=18% of the surface stays empty paper */
+
+  /* Overlap: objects must overlap by a readable amount or not at all. */
+  --overlap-min:8px;
+  --overlap-max:32px;
+
+  /* Stack order the system assumes */
+  --z-paper:0;
+  --z-texture:1;
+  --z-photo:2;
+  --z-block:3;
+  --z-display:4;
+  --z-badge:5;
+  --z-tape:6;
+  --z-staple:7;
+}

@@ -1,0 +1,185 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Spiral Spec — the Journey Engine's unit of story",
+  "description": "A journey = anchor beats (fixed hinges, never bent by preference) + responsive surfaces (generated per member) + triggers (what advances a beat) + consent gates. This is the founder's storytelling doctrine as a runtime format: the drive-in always happens; what plays depends on who's watching. Group journeys share state across a space's members.",
+  "type": "object",
+  "required": [
+    "id",
+    "title",
+    "mode",
+    "beats"
+  ],
+  "properties": {
+    "id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "mode": {
+      "enum": [
+        "solo",
+        "group"
+      ]
+    },
+    "space_id": {
+      "type": "string",
+      "description": "required if mode=group"
+    },
+    "voice": {
+      "type": "string",
+      "description": "system-prompt fragment for this journey's narrator register"
+    },
+    "system_sections": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "the full system prompt, structured as ordered sections; the engine joins them with \"\\n\\n\" to assemble the prompt. For the interview journey this reproduces the canonical Resident SYSTEM_PROMPT byte-for-byte (see tools/probe/golden/interview-prompt.txt)."
+    },
+    "fallback_lines": {
+      "type": "object",
+      "description": "in-voice, user-visible strings the engine emits on failure (never generated). The engine contains none of this prose — it all lives here.",
+      "properties": {
+        "no_key": {
+          "type": "string",
+          "description": "the model key is missing"
+        },
+        "rate_limited": {
+          "type": "string",
+          "description": "generation returned 429/529"
+        },
+        "error": {
+          "type": "string",
+          "description": "generation failed otherwise"
+        },
+        "registry_slow": {
+          "type": "string",
+          "description": "the recall second-pass generation failed"
+        },
+        "empty_reply": {
+          "type": "string",
+          "description": "the reply came back empty after marker stripping"
+        },
+        "keep_failed": {
+          "type": "string",
+          "description": "the registry store rejected a consented keep (appended to the reply)"
+        },
+        "not_open": {
+          "type": "string",
+          "description": "the journey's availability window has not opened yet (optional; the engine carries an honest default)"
+        },
+        "closed": {
+          "type": "string",
+          "description": "the journey's availability window has closed (optional; the engine carries an honest default)"
+        }
+      }
+    },
+    "registry": {
+      "type": "object",
+      "description": "memory-with-consent for this journey; absent or {enabled:false} = the engine runs no keep/recall/erase and stores nothing.",
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "store": {
+          "type": "string",
+          "description": "the blob store name (opened with strong consistency)"
+        }
+      }
+    },
+    "counter_key": {
+      "type": "string",
+      "description": "daily interview counter blob prefix; the engine writes counters/<counter_key>/<day> on the first user turn. The interview journey uses \"interviews\", which lib/transmit.mts reads."
+    },
+    "beats": {
+      "type": "array",
+      "minItems": 2,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "meaning",
+          "surface_prompt",
+          "advance"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "meaning": {
+            "type": "string",
+            "description": "the invariant — what this hinge MEANS regardless of surface (e.g. 'something vast reaches toward you through what you already love')"
+          },
+          "surface_prompt": {
+            "type": "string",
+            "description": "generation instructions; receives member state_json + memories + corpus citations"
+          },
+          "advance": {
+            "type": "object",
+            "description": "trigger(s) that move the member onward",
+            "properties": {
+              "on_reply": {
+                "type": "boolean"
+              },
+              "on_return_visit": {
+                "type": "boolean"
+              },
+              "after_hours": {
+                "type": "number"
+              },
+              "on_group_quorum": {
+                "type": "integer",
+                "description": "group mode: N members reach this beat together"
+              },
+              "on_real_event": {
+                "type": "string",
+                "description": "e.g. 'full_moon', 'red_flag_warning' — the land as trigger"
+              }
+            }
+          },
+          "consent_gate": {
+            "type": "boolean",
+            "description": "if true: nothing from this beat is stored without the keep ritual"
+          },
+          "estrangement": {
+            "type": "boolean",
+            "description": "Brecht beat: the frame is cracked here on purpose (the honest hinge is journey 'interview' beat 4)"
+          }
+        }
+      }
+    },
+    "completion": {
+      "type": "object",
+      "properties": {
+        "grants_space": {
+          "type": "string",
+          "description": "finishing this journey admits you to a space (entry_rule journey:<id>)"
+        },
+        "grants_journey": {
+          "type": "string",
+          "description": "unlocks the next spiral"
+        },
+        "altitude_reset": {
+          "type": "boolean",
+          "description": "spiral: re-entry runs the same beats one altitude deeper"
+        }
+      }
+    },
+    "availability": {
+      "type": "object",
+      "description": "plan 23: a journey offered for a limited time. Calendar days (YYYY-MM-DD) on the valley's clock, Pacific: open from `opens`, closed from `closes` (exclusive). Absent = always open. Enforced by the engine before the gate and before any model call (netlify/functions/lib/availability.mts).",
+      "properties": {
+        "opens": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "closes": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        }
+      },
+      "additionalProperties": false
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "id": "wellness-evangelist-meltdown",
+  "slug": "wellness-evangelist-meltdown",
+  "title": "The Wellness Evangelist Meltdown",
+  "subtitle": "Monetized calm, public contradiction",
+  "category": "Persona / hypocrisy / social media",
+  "premise": "A creator branded around calm and regulation is seen berating a barista over a drink issue.",
+  "coreQuestion": "How harshly should we judge a wellness guru who behaves terribly offline?",
+  "valuesInTension": [
+    "private imperfection vs public hypocrisy"
+  ],
+  "tags": [
+    "influencer",
+    "hypocrisy",
+    "public-persona"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "side": "prosecution",
+      "title": "Exhibit A",
+      "body": "Their public persona centers peace and regulation."
+    },
+    {
+      "id": "e2",
+      "side": "neutral",
+      "title": "Witness Statement",
+      "body": "The barista describes the incident as shockingly misaligned."
+    },
+    {
+      "id": "e3",
+      "side": "defense",
+      "title": "Defense Filing",
+      "body": "Friends argue everyone has bad days."
+    },
+    {
+      "id": "e4",
+      "side": "neutral",
+      "title": "Cross Examination",
+      "body": "The court agrees, while noting the higher standard created by the brand."
+    },
+    {
+      "id": "e5",
+      "side": "neutral",
+      "title": "Public Reaction",
+      "body": "Audience splits between mercy and delight."
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "brand-hypocrisy-first-degree",
+      "label": "Convicted of Brand Hypocrisy (First Degree)"
+    },
+    {
+      "id": "human-failure-allowed",
+      "label": "Human Failure, No Additional Liability"
+    },
+    {
+      "id": "context-insufficient",
+      "label": "Context Insufficient for Conviction"
+    }
+  ],
+  "draftedArguments": {
+    "prosecutor": [
+      "If calm is your product, public cruelty is material breach.",
+      "Brand ethics are still ethics."
+    ],
+    "defense": [
+      "Monetized identity is still attached to a fallible person.",
+      "One bad day is not a full character trial."
+    ]
+  },
+  "spectatorReactions": [
+    "🧘 Brand mismatch detected",
+    "☕ Be kind to service workers",
+    "⚖️ Human, yes. Hypocrisy, also yes"
+  ],
+  "canonicalVerdictId": "brand-hypocrisy-first-degree",
+  "canonicalVerdictClass": "Convicted of Brand Hypocrisy in the First Degree",
+  "canonicalVerdictHeadline": "The nervous system has entered contradictory evidence.",
+  "canonicalVerdictRationale": "Human failure is permitted, but liability rises when virtue has been monetized as identity.",
+  "sentence": "Ordered to post less and apologize more."
+}

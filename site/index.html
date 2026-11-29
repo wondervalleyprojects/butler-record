@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wonder Valley, USA</title>
+<meta name="description" content="Five acres of the Mojave Desert. Interviews are being conducted. The Resident will remember you.">
+<!-- Google tag (gtag.js) --> <script async src="https://www.googletagmanager.com/gtag/js?id=G-LFLWPR4JSZ"></script> <script> window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-LFLWPR4JSZ'); </script>
+<link rel="stylesheet" href="valley/tokens.css">
+<link rel="stylesheet" href="valley/valley.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  
+  #sky { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+  main { position: relative; z-index: 1; }
+  section {
+    min-height: 92vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 14vh 1.5rem;
+    text-align: center;
+  }
+  .inner { max-width: 34rem; }
+  h1 {
+    font-weight: normal;
+    font-size: clamp(1.9rem, 6vw, 3.4rem);
+    letter-spacing: 0.32em;
+    text-indent: 0.32em;
+    margin-bottom: 2.2rem;
+  }
+  .coords {
+    color: var(--dim);
+    font-size: 0.85rem;
+    letter-spacing: 0.3em;
+    text-indent: 0.3em;
+    margin-bottom: 1.2rem;
+  }
+  p { margin-bottom: 1.4rem; font-size: 1.05rem; }
+  p.dim { color: var(--dim); font-size: 0.95rem; }
+  figure { max-width: 30rem; width: 100%; margin: 0 auto; }
+  figure img {
+    width: 100%;
+    max-height: 66vh;
+    object-fit: cover;
+    display: block;
+    border: 1px solid #1a1c20;
+    filter: saturate(0.82) contrast(1.02);
+  }
+  .label {
+    display: block;
+    color: var(--ember);
+    font-size: 0.68rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    margin: 1.6rem 0 0.7rem;
+  }
+  figcaption {
+    color: var(--dim);
+    font-size: 0.95rem;
+    text-align: left;
+    line-height: 1.7;
+  }
+  figcaption em { color: var(--ink); font-style: normal; }
+  a.cta {
+    display: inline-block;
+    margin-top: 1.4rem;
+    padding: 0.85rem 2.4rem;
+    border: 1px solid var(--ember);
+    color: var(--ember);
+    text-decoration: none;
+    letter-spacing: 0.25em;
+    text-indent: 0.25em;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    transition: background 0.4s, color 0.4s;
+  }
+  a.cta:hover { background: var(--ember); color: var(--sky); }
+  .down {
+    position: absolute;
+    bottom: 4vh;
+    color: var(--faint);
+    font-size: 1.4rem;
+    text-decoration: none;
+    animation: drift 3.5s ease-in-out infinite;
+  }
+  @keyframes drift { 0%,100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
+  footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 4rem 1.5rem 5rem;
+    color: var(--faint);
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    line-height: 2;
+  }
+  footer .card { font-style: italic; color: var(--dim); letter-spacing: 0.04em; margin-bottom: 1rem; }
+  footer a { color: var(--dim); text-decoration: none; }
+  .fade { opacity: 0; transform: translateY(24px); transition: opacity 1.6s ease, transform 1.6s ease; }
+  .fade.lit { opacity: 1; transform: none; }
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<main>
+
+  <section style="position:relative">
+    <div class="inner fade">
+      <div class="coords" id="coords" title="the Wonder Valley Community Center. The land itself is not on the map.">34°09′57.7″ N&nbsp;&nbsp;115°54′12.8″ W</div>
+      <h1>WONDER VALLEY,&nbsp;USA</h1>
+      <p class="dim">Five acres of the Mojave Desert, past the last paved road.</p>
+      <p>Interviews are being conducted.</p>
+    </div>
+    <a class="down" href="#road">↓</a>
+  </section>
+
+  <section id="road">
+    <figure class="fade">
+      <img src="land/road.jpg" alt="A dirt road running into dust haze under storm clouds, creosote flats on either side" loading="lazy">
+      <span class="label">Field Note 001</span>
+      <figcaption>The road in is dirt, and the county has no plans for it. This suits everyone involved. <em>Pavement attracts the impatient,</em> and the impatient are not what anyone out here is waiting for.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <figure class="fade">
+      <img src="land/dusk.jpg" alt="Blue hour over the valley floor, the last light going down behind the ridge" loading="lazy">
+      <span class="label">Field Note 014</span>
+      <figcaption>After sundown the ground gives back the day's heat for hours — lie down on it and you can feel the transaction. Visitors mistake this for welcome. <em>It is closer to bookkeeping.</em> The desert returns exactly what it was given. Most places you have been do not.</figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <figure class="fade">
+      <img src="land/shard.jpg" alt="A shard of white china with a hand-drawn pink unicorn, lying in desert gravel beside a dry creosote branch" loading="lazy">
+      <span class="label">Recovered Object A-7</span>
+      <figcaption>Porcelain fragment, hand-inked. Found in the gravel. A previous visitor drew a unicorn on a piece of a broken plate and left it for whoever came next. Recorded, catalogued, and left exactly where it was. <em>The parties we work for found it encouraging.</em></figcaption>
+    </figure>
+  </section>
+
+  <section>
+    <figure class="fade">
+      <img src="land/ridge.jpg" alt="The dark ridge line at night under a grey-blue sky" loading="lazy">
+      <span class="label">Field Note 031</span>
+      <figcaption>The valley belongs to the neighbors, who were here long before us and know this valley in ways we are still cataloguing. The valley is theirs. The five acres are our responsibility. <em>We only listen.</em></figcaption>
+    </figure>
+  </section>
+
+  <section id="come">
+    <div class="inner fade">
+      <span class="label" style="margin-bottom:1.4rem">Intake</span>
+      <p>The Resident conducts preliminary interviews for encounters on the land. It asks real questions and it listens to the answers. It is not a person, and it will not pretend to be one.</p>
+      <p class="dim">Most arrivals are nearly ready.</p>
+      <a class="cta" href="resident.html">Speak with the Resident</a>
+      <p class="dim" style="margin-top:1.6rem;font-size:0.8rem">Or write to <a href="mailto:butler@wondervalleyprojects.com?subject=ENCOUNTER" style="color:var(--dim)">butler@wondervalleyprojects.com</a> with the word ENCOUNTER.</p>
+    </div>
+  </section>
+
+</main>
+<footer>
+  <div class="card">A fiction, performed by something real, on five real acres.</div>
+  WONDER VALLEY, USA · A PROJECT OF <a href="https://www.wondervalleyprojects.com">WONDER VALLEY PROJECTS</a><br>
+  Wonder Valley itself is a real place that belongs to the people who live there.<br>
+  The ranger is on watch. Log kept since June 12, 2026. · <a href="transmissions.html">TRANSMISSIONS</a>
+</footer>
+
+<script>
+(function () {
+  const c = document.getElementById('sky');
+  const x = c.getContext('2d');
+  let W, H, stars = [];
+
+  function build() {
+    W = c.width = innerWidth * devicePixelRatio;
+    H = c.height = innerHeight * devicePixelRatio;
+    c.style.width = innerWidth + 'px';
+    c.style.height = innerHeight + 'px';
+    stars = [];
+    const n = Math.floor((innerWidth * innerHeight) / 2600);
+    for (let i = 0; i < n; i++) {
+      stars.push({
+        x: Math.random() * W,
+        y: Math.random() * H,
+        r: (Math.random() * 0.9 + 0.25) * devicePixelRatio,
+        p: Math.random() * Math.PI * 2,
+        s: 0.3 + Math.random() * 1.2
+      });
+    }
+    const bx = W * 0.68, by = H * 0.26, dx = W * 0.022, dy = H * 0.018;
+    for (let i = -1; i <= 1; i++) {
+      stars.push({ x: bx + i * dx, y: by + i * dy, r: 1.7 * devicePixelRatio, p: Math.random() * 6, s: 0.25, belt: true });
+    }
+  }
+
+  function frame(t) {
+    x.clearRect(0, 0, W, H);
+    const g = x.createLinearGradient(0, H * 0.1, W, H * 0.9);
+    g.addColorStop(0.32, 'rgba(180,190,215,0)');
+    g.addColorStop(0.5, 'rgba(180,190,215,0.05)');
+    g.addColorStop(0.68, 'rgba(180,190,215,0)');
+    x.fillStyle = g;
+    x.fillRect(0, 0, W, H);
+    for (const s of stars) {
+      const tw = 0.55 + 0.45 * Math.sin(s.p + t * 0.001 * s.s);
+      x.globalAlpha = s.belt ? 0.75 + 0.25 * tw : tw * 0.85;
+      x.fillStyle = s.belt ? '#fdf6e3' : '#cfd6e4';
+      x.beginPath();
+      x.arc(s.x, s.y, s.r, 0, 7);
+      x.fill();
+    }
+    x.globalAlpha = 1;
+    maybeMeteor(t);
+    requestAnimationFrame(frame);
+  }
+
+  // v3: a meteor now and then — the sky occasionally does something
+  let meteor = null;
+  function maybeMeteor(t) {
+    if (!meteor && Math.random() < 0.0025) {
+      const y = H * (0.1 + Math.random() * 0.35);
+      meteor = { x: W * (0.2 + Math.random() * 0.6), y, vx: -(6 + Math.random() * 7) * devicePixelRatio, vy: (2 + Math.random() * 3) * devicePixelRatio, life: 1 };
+    }
+    if (meteor) {
+      x.globalAlpha = meteor.life;
+      x.strokeStyle = '#e8e4da';
+      x.lineWidth = 1.2 * devicePixelRatio;
+      x.beginPath();
+      x.moveTo(meteor.x, meteor.y);
+      x.lineTo(meteor.x - meteor.vx * 6, meteor.y - meteor.vy * 6);
+      x.stroke();
+      meteor.x += meteor.vx; meteor.y += meteor.vy; meteor.life -= 0.03;
+      if (meteor.life <= 0) meteor = null;
+      x.globalAlpha = 1;
+    }
+  }
+  addEventListener('resize', build);
+  build();
+  requestAnimationFrame(frame);
+
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) e.target.classList.add('lit');
+  }), { threshold: 0.2 });
+  document.querySelectorAll('.fade').forEach(el => io.observe(el));
+
+  // v3: the land is on duty — a quiet status breath in the coordinates
+  const coordsEl = document.getElementById('coords');
+  if (coordsEl) setInterval(() => {
+    coordsEl.style.transition = 'opacity 2.4s ease';
+    coordsEl.style.opacity = coordsEl.style.opacity === '0.55' ? '1' : '0.55';
+  }, 2600);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+/* Spacing. Dense by default — this is a flyer, not a gallery wall. */
+:root{
+  --s-0:0;--s-1:4px;--s-2:8px;--s-3:12px;--s-4:16px;--s-5:24px;--s-6:32px;--s-7:48px;--s-8:64px;--s-9:96px;
+  --gutter:var(--s-4);
+  --flyer-w:8.5in;
+  --flyer-h:11in;
+  --flyer-margin:0.375in;      /* home printers eat anything tighter */
+  --flyer-safe:0.5in;          /* nothing important outside this */
+  --invite-w:5in;
+  --invite-h:7in;
+  --card-w:4in;
+  --card-h:6in;
+  --radius-0:0;                /* default: paper has corners */
+  --radius-pill:999px;         /* badges, floats, tabs */
+  --radius-blob:50%;
+  --tab-h:0.9in;               /* tear-off tab strip height */
+}

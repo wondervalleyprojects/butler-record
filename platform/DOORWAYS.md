@@ -1,0 +1,23 @@
+# DOORWAYS — the contract every door honors
+
+*The normative one-pager for plan 07. The registry is [doorways.json](doorways.json) (schema: [doorways.schema.json](doorways.schema.json)); this file is the law those entries obey. The principle, constitutional (plans/README): **doorways, not a funnel.** A doorway is a small, complete, delightful experience scattered somewhere on the internet — a real gift on its own — that quietly opens a passage into the valley. Many doors, one valley, no funnel.*
+
+## The five clauses
+
+**1. A doorway is complete without the passage.** The experience must be whole and delightful for someone who never notices the door. The passage line appears at the **finale only**, in the doorway's own voice, honest ("this came from a real place — it's stranger than this"), never a popup, never mid-experience, never dark-patterned. Someone who deletes the passage still got the entire gift. QA verifies placement (no passage content before the finale beat); only the founder verifies tone.
+
+**2. Provenance is consented memory, not tracking.** A doorway may link to the interview with `?door=<id>`. The interview may acknowledge the door in its opening register ("you came in through the emoji oracle — it vouches for you"), and **only if the visitor keeps a record** (the existing consent ritual, unchanged) does the kept chapter note the door in its own `door` field. No door parameter is stored for non-members. No cookies, no cross-site anything. Walking through anonymously is a first-class path, forever. An unknown `?door=` value is ignored silently — no error, nothing to probe.
+
+**3. The registry is public data — and it is the constellation map.** Every door lives in [doorways.json](doorways.json) with: `id`, `name`, one-line `covenant` (what you give / what you get back), `url`, `status` (`live` / `seed` / `idea`), `meter`, and (for finale doors) its `passage` line. The registry carries the platform front doors (KOBOWARE, PopCourt, the Last Pool Party) too — their status graduating as their plans ship. A public directory page is deliberately **not** built: a directory is funnel-adjacent, and doorways are meant to be found in the wild. That page is the founder's call, not a default.
+
+**4. Every door states its meter.** Three values: `google-free` (Gemini free tier — the strategy default), `anthropic-capped` (our $25/month key behind hard caps — the interview, 2BorNot2B), `none` (static or runs on the visitor's own machine — the archive kit). **The strategy, founder-ratified:** new doorways prefer Google's free tier; the Claude budget stays reserved for the registry, the network, and the experiences that need a member's own chapters. **A doorway does not have to run on our engine** — the contract (clauses 1–2) is the interface, not the stack. An AI-Studio toy on Firebase is as legitimate a door as a journey spec, so long as it honors the covenant, the finale-only passage, and the honest-alien rule.
+
+**5. Name+word is a READ key — a security ruling, not a vibe.** What it opens: experiences, the transmissions channel, the member's own record. What it can never be: a write key to anything but the member's own consented record — and there is no admin login for it to unlock (authoring stays in git, off the web, until passkeys). Honest today at tens of members; at scale, passkeys slide **under** the ceremony (platform Phase 2) — the poetry keeps its words, the vault gets a real lock. **Trigger to act:** ~100 members we don't personally know, or anything more sensitive than consented reflections entering the registry. Every doorway inherits this by construction: doors call the same identity endpoints and never see the word (hash only, server-side). No doorway path can write to anything but the requesting member's own record.
+
+## The honest-alien rule (load-bearing, above all five)
+
+Every door tells the truth underneath the play: never overclaim consciousness, never deny the mystery. The fiction is a story; the intelligence telling it is a real machine. The encounter works because it's real. A door that lies to be charming is not a Wonder Valley door.
+
+## How a door registers
+
+Add one entry to [doorways.json](doorways.json) (it validates against [the schema](doorways.schema.json) in the same commit — see `netlify/functions/lib/doorways.test.mjs`). If the door links to the interview, its `id` is the `?door=` token, and the interview may carry a DRAFT acknowledgment line for it under `door_acknowledgments` in [journeys/interview.json](journeys/interview.json). That is the whole cost of a door: a spec plus a page, or — off our stack entirely — a covenant honored and one honest finale line. Never a bespoke backend.

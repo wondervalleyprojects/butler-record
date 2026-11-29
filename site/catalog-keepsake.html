@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>The Keepsake Box</title>
+<!-- The Catalog's keepsake (plan 23, ruling f): it renders ONLY the member's own
+     words, fetched with their own name + word, and prints at home in black and
+     white. Unlisted and untracked, like the Catalog itself. #sample prints a
+     clearly marked sample order so anyone can see the box before they pack one. -->
+<style>
+  :root{--paper:#f2eee3;--ink:#161616;--ink-2:#4a4740;--head:"Helvetica Neue","Arial Black",Arial,sans-serif;--body:Georgia,"Times New Roman",serif;--mono:"Courier New",Courier,monospace}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--paper);color:var(--ink);font-family:var(--body);line-height:1.5}
+  .screen{max-width:760px;margin:0 auto;padding:24px 16px}
+  h1{font-family:var(--head);font-weight:900;text-transform:uppercase;font-size:clamp(1.6rem,6vw,2.6rem);line-height:1;border-top:6px solid var(--ink);border-bottom:2px solid var(--ink);padding:12px 0;text-align:center}
+  .small{font-family:var(--mono);font-size:.8rem;color:var(--ink-2)}
+  .panel{border:2px solid var(--ink);background:#fbf8f0;padding:16px;margin:18px 0}
+  input{width:100%;font:inherit;background:#fff;border:1px solid var(--ink);padding:9px 10px;margin:4px 0 10px}
+  button{font-family:var(--head);font-weight:900;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;background:var(--ink);color:var(--paper);border:2px solid var(--ink);padding:10px 16px;cursor:pointer}
+  .err{color:#b8432a;font-family:var(--mono);font-size:.82rem;margin-top:6px}
+  .hidden{display:none !important}
+  ol.how{margin:10px 0 0 20px;font-size:.95rem}
+  /* THE SHEETS — real sizes, so they print true */
+  #sheets{overflow-x:auto;padding:0 16px}
+  .sheet{background:#fff;width:7.5in;margin:18px auto;padding:0;position:relative;box-shadow:0 1px 0 rgba(0,0,0,.15)}
+  .cards{display:grid;grid-template-columns:3.6in 3.6in;grid-auto-rows:1.85in;gap:.1in .3in;padding:.1in 0}
+  .card{border:1px dashed #000;padding:.14in .16in;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;break-inside:avoid;page-break-inside:avoid}
+  .card .lab{font-family:var(--head);font-weight:900;font-size:8.5pt;letter-spacing:.2em;text-transform:uppercase}
+  .card .ans{font-family:var(--body);font-size:13pt;line-height:1.25}
+  .card .ans.long{font-size:10.5pt}
+  .card .foot{font-family:var(--mono);font-size:6.5pt;color:#333}
+  .card.cover{border-style:solid;border-width:2px;text-align:center;justify-content:center;gap:.08in}
+  .card.cover .big{font-family:var(--head);font-weight:900;font-size:16pt;line-height:1.02;text-transform:uppercase}
+  .boxes{padding:.15in 0;text-align:center}
+  .boxes svg{display:block;margin:.12in auto}
+  .legend{font-family:var(--mono);font-size:7pt;text-align:center;margin-top:.04in}
+  .sample{position:absolute;top:42%;left:0;right:0;text-align:center;font-family:var(--head);font-weight:900;font-size:64pt;letter-spacing:.2em;color:rgba(0,0,0,.08);transform:rotate(-18deg);pointer-events:none}
+  @page{size:letter;margin:.5in}
+  @media print{
+    body{background:#fff}
+    .screen{display:none}
+    #sheets{overflow:visible;padding:0}
+    .sheet{margin:0;box-shadow:none;page-break-after:always;break-after:page}
+    .sheet:last-child{page-break-after:auto;break-after:auto}
+  }
+</style>
+</head>
+<body>
+<div class="screen">
+  <h1>The Keepsake Box</h1>
+  <p class="small" style="text-align:center;margin-top:6px">The Keepsake desk · The Wonder Valley Catalog</p>
+
+  <section id="gate" class="panel">
+    <p>Your packed order, printed as cards, with a box to fold. Enter the name the valley keeps for you, and your word if you set one.</p>
+    <input id="gname" type="text" placeholder="your kept name" autocomplete="off">
+    <input id="gword" type="password" placeholder="your word, if you set one" autocomplete="off">
+    <button id="gbtn">Print my order</button>
+    <div id="gerr" class="err hidden"></div>
+    <p class="small" style="margin-top:10px">Haven't packed one yet? <a href="catalog.html">The Order Desk is in the Catalog.</a> Want to see one first? <a href="#sample" id="sampleLink">Look at a sample.</a></p>
+  </section>
+
+  <section id="ready" class="panel hidden">
+    <p id="readyText"></p>
+    <ol class="how">
+      <li>Print both pages on plain letter paper. Black and white is fine; heavier paper is better.</li>
+      <li>Cut along the dashed lines around each card, and the solid lines around each box.</li>
+      <li>Fold every dotted line inward. Glue or tape the four little tabs inside each tray.</li>
+      <li>Cards in the base, lid on top. Put it somewhere you'll find it in a year.</li>
+    </ol>
+    <p style="margin-top:12px"><button onclick="window.print()">Print</button></p>
+  </section>
+</div>
+
+<div id="sheets"></div>
+
+<script>
+(function(){
+  "use strict";
+  var VOL = "volume-002";
+  var $ = function(id){ return document.getElementById(id); };
+  function el(tag, text, cls){ var e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
+  function read(k){ try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }
+
+  var SAMPLE = {
+    lid: "WONDER VALLEY", note: "Print, cut, fold. Black and white is fine.", at: "2026-12-21T20:00:00Z", sample: true,
+    cards: [
+      { label: "NAME", answer: "Sampletown" },
+      { label: "FLAG", answer: "A blue field with one open door in the middle" },
+      { label: "MOTTO", answer: "Come as you are, leave a little better" },
+      { label: "ANTHEM", answer: "Whatever the coyotes are singing at 4 a.m." },
+      { label: "MASCOT", answer: "The roadrunner" },
+      { label: "DISH", answer: "Green chile stew, shared" },
+      { label: "RIGHTS", answer: "Shade. Water. A second chance." },
+      { label: "THE LAND", answer: "Creosote, one long table, and enough dark to see the stars" },
+      { label: "THE LAST BOOK", answer: "A field guide to the night sky" }
+    ]
+  };
+
+  // ── the box: two trays (base + a slightly larger lid), drawn to scale ──
+  // units are 1/100 inch; solid = cut, dashed = fold.
+  function tray(W, H, h, opts){
+    var x0 = h, x1 = h + W, y0 = h, y1 = h + H, a = 0.8 * h, t1 = 0.2 * h, t2 = 0.9 * h;
+    var cut = [
+      [x0,0],[x1,0],
+      [x1 + a, t1],[x1 + a, t2],[x1, y0],
+      [x1 + h, y0],[x1 + h, y1],[x1, y1],
+      [x1 + a, y1 + h - t2],[x1 + a, y1 + h - t1],[x1, y1 + h],
+      [x0, y1 + h],
+      [x0 - a, y1 + h - t1],[x0 - a, y1 + h - t2],[x0, y1],
+      [0, y1],[0, y0],[x0, y0],
+      [x0 - a, t2],[x0 - a, t1]
+    ].map(function(p){ return p[0].toFixed(1) + "," + p[1].toFixed(1); }).join(" ");
+    var folds = [[x0,y0,x1,y0],[x1,y0,x1,y1],[x1,y1,x0,y1],[x0,y1,x0,y0],[x0,0,x0,y0],[x1,0,x1,y0],[x0,y1,x0,y1+h],[x1,y1,x1,y1+h]];
+    // A margin inside the drawing: a cut line drawn exactly on the viewBox edge
+    // is half-clipped, and the October 2 test print lost the base's right edge
+    // that way. A box with a missing cut line can't be cut out.
+    var m = 6, w = W + 2 * h, hh = H + 2 * h;
+    var svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + ((w + 2*m)/100) + 'in" height="' + ((hh + 2*m)/100) + 'in" viewBox="' + (-m) + ' ' + (-m) + ' ' + (w + 2*m) + ' ' + (hh + 2*m) + '">';
+    svg += '<polygon points="' + cut + '" fill="#fff" stroke="#000" stroke-width="1.2"/>';
+    folds.forEach(function(f){ svg += '<line x1="' + f[0] + '" y1="' + f[1] + '" x2="' + f[2] + '" y2="' + f[3] + '" stroke="#000" stroke-width="0.9" stroke-dasharray="4 4"/>'; });
+    if (opts && opts.lid){
+      var cx = x0 + W / 2, cy = y0 + H / 2;
+      svg += '<text x="' + cx + '" y="' + (cy - 14) + '" text-anchor="middle" font-family="Helvetica Neue, Arial Black, Arial, sans-serif" font-weight="900" font-size="30" letter-spacing="1">WONDER</text>';
+      svg += '<text x="' + cx + '" y="' + (cy + 20) + '" text-anchor="middle" font-family="Helvetica Neue, Arial Black, Arial, sans-serif" font-weight="900" font-size="30" letter-spacing="1">VALLEY</text>';
+      if (opts.name) svg += '<text x="' + cx + '" y="' + (cy + 52) + '" text-anchor="middle" font-family="Georgia, Times New Roman, serif" font-style="italic" font-size="15">' + escapeXml(opts.name) + '</text>';
+      svg += '<text x="' + cx + '" y="' + (y1 - 8) + '" text-anchor="middle" font-family="Courier New, monospace" font-size="7">THE WONDER VALLEY CATALOG · VOLUME 002</text>';
+    } else {
+      svg += '<text x="' + (x0 + W / 2) + '" y="' + (y0 + H / 2 + 3) + '" text-anchor="middle" font-family="Courier New, monospace" font-size="8">BASE — the cards go in here</text>';
+    }
+    return svg + '</svg>';
+  }
+  function escapeXml(s){ return String(s).replace(/[<>&"']/g, function(c){ return { "<":"&lt;", ">":"&gt;", "&":"&amp;", '"':"&quot;", "'":"&apos;" }[c]; }); }
+
+  function render(k){
+    var sheets = $("sheets"); sheets.innerHTML = "";
+    var when = k.at ? new Date(k.at).toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" }) : "";
+    var nameCard = (k.cards || []).filter(function(c){ return c.label === "NAME"; })[0];
+
+    // page 1: the cover card + one card per line
+    var s1 = el("div", null, "sheet"); var grid = el("div", null, "cards");
+    var cover = el("div", null, "card cover");
+    cover.appendChild(el("div", k.lid || "WONDER VALLEY", "big"));
+    if (nameCard) cover.appendChild(el("div", nameCard.answer, "ans"));
+    cover.appendChild(el("div", "Ordered from the Wonder Valley Catalog, Volume 002" + (when ? " · packed " + when : ""), "foot"));
+    grid.appendChild(cover);
+    (k.cards || []).forEach(function(c){
+      var card = el("div", null, "card");
+      card.appendChild(el("div", c.label || "ALSO", "lab"));
+      card.appendChild(el("div", c.answer, "ans" + (c.answer.length > 70 ? " long" : "")));
+      card.appendChild(el("div", "Wonder Valley Catalog · Vol. 002", "foot"));
+      grid.appendChild(card);
+    });
+    s1.appendChild(grid);
+    if (k.sample) s1.appendChild(el("div", "SAMPLE", "sample"));
+    sheets.appendChild(s1);
+
+    // page 2: the two trays. Cards are 3.6 x 1.85 in; the base holds them flat.
+    var s2 = el("div", null, "sheet"); var boxes = el("div", null, "boxes");
+    boxes.innerHTML = tray(385, 210, 80, { lid: true, name: nameCard ? nameCard.answer : "" }) +
+      '<div class="legend">THE LID — solid lines: cut · dashed lines: fold inward · tabs tuck inside</div>' +
+      tray(375, 200, 90, { lid: false }) +
+      '<div class="legend">THE BASE — the lid is a little bigger, so it slides over</div>';
+    s2.appendChild(boxes);
+    if (k.sample) s2.appendChild(el("div", "SAMPLE", "sample"));
+    sheets.appendChild(s2);
+
+    $("readyText").textContent = k.sample
+      ? "This is a SAMPLE order, not anyone's. Yours will carry your own nine lines."
+      : "Your order" + (nameCard ? " for " + nameCard.answer : "") + (when ? ", packed " + when : "") + ". " + (k.note || "");
+    $("ready").classList.remove("hidden");
+  }
+  window.__keepsakeRender = render; // for local verification
+
+  function fetchMine(name, word){
+    $("gerr").classList.add("hidden");
+    fetch("/api/catalog/" + VOL + "/keepsake", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: name, word: word }) })
+      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ return { status: r.status, body: j }; }); })
+      .then(function(r){
+        if (r.status === 200){ $("gate").classList.add("hidden"); render(r.body); return; }
+        $("gerr").textContent = r.status === 403 ? "The valley doesn't have that name and word." : r.status === 404 ? "Nothing packed yet — the Order Desk is in the Catalog." : "The desk didn't answer just now. Try again in a moment.";
+        $("gerr").classList.remove("hidden");
+      })
+      .catch(function(){ $("gerr").textContent = "The desk didn't answer just now."; $("gerr").classList.remove("hidden"); });
+  }
+
+  $("gbtn").addEventListener("click", function(){ fetchMine($("gname").value, $("gword").value); });
+  function route(){ if (location.hash === "#sample"){ $("gate").classList.add("hidden"); render(SAMPLE); } }
+  addEventListener("hashchange", route);
+  if (location.hash === "#sample") route();
+  else { var sn = read("wv_name"); if (sn){ $("gname").value = sn; fetchMine(sn, read("wv_word")); } }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Last Pool Party — Host Kit — Wonder Valley, USA</title>
+<meta name="description" content="The print-at-home host kit for The Last Pool Party. For registered hosts. A party ships as low as a file.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="lpp/styles.css">
+<link rel="stylesheet" href="lpp/web.css">
+<style>
+  /* Kit-only: the print sheet. Black on paper first — this is the artifact that
+     has to survive a home printer and a photocopier. Cards are bordered paper:
+     3px ink rule, no radius, no blur. Nothing else. */
+  .kit-section{border-top:var(--stroke-poster) solid var(--rule);margin-top:var(--s-6);padding-top:var(--s-3);page-break-inside:avoid;break-inside:avoid}
+  .kit-section h2{font-family:var(--font-cond);font-size:var(--fs-label);letter-spacing:var(--ls-label);
+                  text-transform:uppercase;margin:0 0 var(--s-3);line-height:var(--lh-tight)}
+  .kit-section ol,.kit-section ul{margin:0 0 0 1.2rem;padding:0}
+  .kit-section li{margin:.4rem 0}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:var(--s-4);list-style:none;margin:0;padding:0}
+  .cards li{border:var(--stroke-poster) solid var(--ink);padding:var(--s-4);min-height:6rem;margin:0;
+            box-shadow:var(--shadow-hard-sm);page-break-inside:avoid;break-inside:avoid}
+  .cards li:nth-child(even){transform:rotate(var(--rot-nudge))}
+  .plain{color:var(--text-quiet)}
+  .printline{display:flex;gap:var(--s-4);align-items:center;flex-wrap:wrap;margin-top:var(--s-5)}
+  @media print{
+    .cards li{box-shadow:none;transform:none!important;border-width:2px}
+    .kit-section{border-top-width:2px}
+  }
+</style>
+<!-- Google tag (gtag.js) --> <script async src="https://www.googletagmanager.com/gtag/js?id=G-LFLWPR4JSZ"></script> <script> window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-LFLWPR4JSZ'); </script>
+</head>
+<body data-mode="announce">
+<div class="pole">
+
+  <div class="bar fx-vhs no-print"><span>Print it &middot; Staple it &middot; Throw it &middot; A party ships as low as a file &middot; Print it &middot; Staple it &middot; Throw it &middot; A party ships as low as a file &middot; </span></div>
+
+  <div class="wrap wrap--narrow">
+    <div class="sheet">
+      <span class="tape a no-print"></span><span class="tape b no-print"></span>
+
+      <div class="eyebrow no-print">
+        <a class="chip" href="/" style="text-decoration:none">Wonder Valley, USA</a>
+        <span class="chip chip--spot">Host kit</span>
+        <a class="chip chip--open" href="party.html" style="text-decoration:none">The season</a>
+      </div>
+
+
+      <h1 class="scream scream--sm">Host Kit</h1>
+      <div class="slab">Celebrate the End Times!</div>
+      <p class="lede">For registered hosts. Print it, hang it, throw it. A party ships as low as a file.</p>
+
+      <div id="gate" class="band gate no-print">
+        <h2>This kit is for registered hosts</h2>
+        <p class="lede">It unlocks when the season reaches PREPARE.</p>
+        <div class="field"><label for="gname">Your kept name</label><input id="gname" placeholder="the name the valley keeps"></div>
+        <div class="field"><label for="gword">Your word, if you set one</label><input id="gword" placeholder="optional"></div>
+        <div class="cta"><button class="btn" id="gbtn">Open the kit</button></div>
+        <p class="lede">Not a host yet? <a href="party.html">Register a backyard.</a></p>
+      </div>
+
+      <div id="kit" hidden>
+        <div class="printline no-print">
+          <button class="btn" onclick="window.print()">Print the kit</button>
+          <span class="label label--quiet">Then get off the screen.</span>
+        </div>
+        <div id="sections"></div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="credits">Free &middot; fair &middot; yours &middot; <a href="party.html">the season</a> &middot; A Wonder Valley Projects presentation</div>
+</div>
+
+<script>
+(function(){
+  var SEASON="dinosaur-zombies";
+  function esc(s){var d=document.createElement('div');d.textContent=s==null?'':String(s);return d.innerHTML;}
+  function sec(title,inner){return '<section class="kit-section"><h2>'+esc(title)+'</h2>'+inner+'</section>';}
+  function list(items,ordered){var t=ordered?'ol':'ul';return '<'+t+'>'+(items||[]).map(function(i){return '<li>'+esc(i)+'</li>';}).join('')+'</'+t+'>';}
+  function cards(items){return '<ul class="cards">'+(items||[]).map(function(i){return '<li>'+esc(i)+'</li>';}).join('')+'</ul>';}
+
+  function render(kit){
+    document.getElementById('gate').hidden=true;
+    document.getElementById('kit').hidden=false;
+    var h='';
+    if(kit.runbook) h+=sec(kit.runbook.title, list(kit.runbook.steps,true));
+    if(kit.invitations) h+=sec(kit.invitations.title, cards(kit.invitations.cards));
+    if(kit.decorations) h+=sec(kit.decorations.title, cards(kit.decorations.signage)+'<p class="plain" style="margin-top:.8rem">'+esc(kit.decorations.note)+'</p>');
+    if(kit.spatial_template) h+=sec(kit.spatial_template.title, '<p>'+esc(kit.spatial_template.body)+'</p>');
+    if(kit.accessibility) h+=sec(kit.accessibility.title, list(kit.accessibility.items,false));
+    if(kit.rain_or_shine) h+=sec(kit.rain_or_shine.title, '<p>'+esc(kit.rain_or_shine.body)+'</p>');
+    if(kit.toast) h+=sec(kit.toast.title, '<p class="toast">'+esc(kit.toast.body)+'</p><p class="plain" style="margin-top:.8rem">'+esc(kit.toast.note)+'</p>');
+    if(kit.lever_card) h+=sec(kit.lever_card.title, '<p>'+esc(kit.lever_card.body)+'</p><p class="plain" style="margin-top:.8rem">'+esc(kit.lever_card.record_instructions)+'</p>');
+    if(kit.license) h+=sec(kit.license.title, '<p>'+esc(kit.license.body)+'</p>');
+    if(kit.pledge) h+=sec(kit.pledge.title, '<p>'+esc(kit.pledge.body)+'</p>');
+    if(kit.channel) h+=sec(kit.channel.label, '<p>'+esc(kit.channel.note)+'</p><p class="no-print"><a href="'+esc(kit.channel.url)+'">Open the night page</a></p>');
+    document.getElementById('sections').innerHTML=h;
+  }
+
+  function open(name,word){
+    fetch('/api/season/'+SEASON+'/kit?name='+encodeURIComponent(name)+'&word='+encodeURIComponent(word)).then(function(r){
+      if(r.status===403){document.getElementById('gbtn').textContent='Not a host — register first';return null;}
+      if(r.status===409){return r.json().then(function(d){document.getElementById('gbtn').textContent=(d.message||'Not yet');return null;});}
+      return r.json();
+    }).then(function(d){
+      if(!d||!d.kit)return;
+      localStorage.setItem('wv_name',name);localStorage.setItem('wv_word',word);
+      render(d.kit);
+    }).catch(function(){});
+  }
+  document.getElementById('gbtn').addEventListener('click',function(){open(document.getElementById('gname').value,document.getElementById('gword').value);});
+  var sn=localStorage.getItem('wv_name');if(sn){document.getElementById('gname').value=sn;document.getElementById('gword').value=localStorage.getItem('wv_word')||'';}
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,75 @@
+/* THE LAST POOL PARTY — palettes.
+   Rule zero: every surface is designed in BLACK ON PAPER first. Color is a LAYER,
+   never load-bearing. Remove all color and the artifact must still work at the
+   photocopier. Print-at-home limit: ONE spot colour per surface + black. */
+:root{
+  /* ——— INK & PAPER (shared by both modes) ——— */
+  --ink:#0B0B0B;            /* photocopy black — the only true black */
+  --ink-80:#2B2B2B;         /* second pass toner */
+  --ink-50:#6F6F6F;         /* halftone mid */
+  --ink-20:#C9C6BC;         /* copier smudge */
+  --paper:#F4F1E8;          /* copier paper, warm */
+  --paper-2:#E8E4D6;        /* second-generation copy, dirtier */
+  --paper-cool:#FBFAF6;     /* fresh home-printer stock */
+  --paper-pink:#FBD3DC;     /* the original mark's pink stock */
+
+  /* ——— ANNOUNCE MODE: horror season, night inks ——— */
+  --scream-red:#E0301B;     /* Revenge-of-the-Dead display red */
+  --acid-yellow:#E9FF00;    /* banshee yellow, the loudest ink we own */
+  --morgue-purple:#6B2D8F;  /* drip-type purple */
+  --midnight:#10123A;       /* deep band blue-black */
+  --swamp-green:#3F6B4A;    /* painted-poster moss */
+  --toner-blue:#2B3A8F;     /* the globe-poster blue */
+
+  /* ——— THE NIGHT MODE: the party, daylight ——— */
+  --pool-blue:#1B8FD1;      /* the water */
+  --pool-deep:#0A5C8A;      /* the deep end */
+  --pool-cyan:#5ED8D6;      /* the shallow end */
+  --sun-pink:#FF4E9B;       /* warm pink, the good kind of screaming */
+  --blush:#FFC2D8;          /* float-inflatable pink */
+  --acid-green:#A8E10C;     /* chlorine / slime green */
+  --sun-yellow:#FFC61E;     /* sun */
+  --ring-orange:#E0663C;    /* the life ring itself */
+
+  /* ——— SEMANTIC (defaults = ANNOUNCE) ——— */
+  --surface:var(--paper);
+  --surface-2:var(--paper-2);
+  --surface-invert:var(--ink);
+  --text-body:var(--ink);
+  --text-invert:var(--paper);
+  --text-quiet:var(--ink-80);
+  --display-ink:var(--ink);
+  --spot:var(--scream-red);      /* the one permitted spot colour */
+  --spot-2:var(--acid-yellow);   /* second ink — DIGITAL/WEB ONLY */
+  --rule:var(--ink);
+  --link:var(--scream-red);
+  --link-hover:var(--ink);
+  --badge-bg:var(--ink);
+  --badge-fg:var(--paper);
+  --tape:var(--acid-yellow);
+  --tape-ink:var(--ink);
+}
+[data-mode="announce"]{
+  --surface:var(--paper);--surface-2:var(--paper-2);--surface-invert:var(--ink);
+  --text-body:var(--ink);--text-invert:var(--paper);--text-quiet:var(--ink-80);
+  --display-ink:var(--ink);--spot:var(--scream-red);--spot-2:var(--acid-yellow);
+  --rule:var(--ink);--link:var(--scream-red);--link-hover:var(--ink);
+  --badge-bg:var(--ink);--badge-fg:var(--paper);
+  --tape:var(--acid-yellow);--tape-ink:var(--ink);
+}
+[data-mode="night"]{
+  --surface:var(--paper-cool);--surface-2:var(--blush);--surface-invert:var(--pool-deep);
+  --text-body:var(--ink);--text-invert:var(--paper-cool);--text-quiet:var(--pool-deep);
+  --display-ink:var(--pool-deep);--spot:var(--sun-pink);--spot-2:var(--acid-green);
+  --rule:var(--ink);--link:var(--pool-deep);--link-hover:var(--sun-pink);
+  --badge-bg:var(--sun-pink);--badge-fg:var(--ink);
+  --tape:var(--pool-cyan);--tape-ink:var(--ink);
+}
+/* Photocopy-proof mode: kill every colour. Use to check a surface survives the copier. */
+[data-mode="copy"]{
+  --surface:#FFFFFF;--surface-2:#FFFFFF;--surface-invert:#000000;
+  --text-body:#000000;--text-invert:#FFFFFF;--text-quiet:#000000;
+  --display-ink:#000000;--spot:#000000;--spot-2:#FFFFFF;
+  --rule:#000000;--link:#000000;--link-hover:#000000;
+  --badge-bg:#000000;--badge-fg:#FFFFFF;--tape:#FFFFFF;--tape-ink:#000000;
+}

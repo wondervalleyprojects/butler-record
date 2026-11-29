@@ -1,0 +1,56 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://wondervalleyusa.com/schemas/doorways.schema.json",
+  "title": "The Doorway Registry",
+  "description": "The constellation map of doors into Wonder Valley (plan 07). Validated in the same commit that seeds it (netlify/functions/lib/doorways.test.mjs).",
+  "type": "object",
+  "required": ["version", "doorways"],
+  "additionalProperties": true,
+  "properties": {
+    "version": { "type": "integer", "minimum": 1 },
+    "note": { "type": "string" },
+    "doorways": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/doorway" }
+    }
+  },
+  "definitions": {
+    "doorway": {
+      "type": "object",
+      "required": ["id", "name", "covenant", "status", "meter"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*$",
+          "description": "The door's stable slug — also its provenance token (?door=<id>)."
+        },
+        "name": { "type": "string", "minLength": 1 },
+        "covenant": {
+          "type": "string",
+          "minLength": 1,
+          "description": "One line: what you give / what you get back."
+        },
+        "url": {
+          "type": "string",
+          "description": "Where the door lives. Absent for ideas (not yet built)."
+        },
+        "status": {
+          "type": "string",
+          "enum": ["live", "seed", "idea"],
+          "description": "live = reachable now; seed = built or deeded, not yet in a stranger's hands; idea = a seed in the ledger, promoted only by a founder response."
+        },
+        "meter": {
+          "type": "string",
+          "enum": ["google-free", "anthropic-capped", "none"],
+          "description": "Whose API pays: Gemini free tier / our capped $25 key / nothing (static or runs-on-your-machine)."
+        },
+        "passage": {
+          "type": "string",
+          "description": "The finale-only line, in the doorway's own voice, that opens into the valley. DRAFT until the founder's tone pass. Absent for the hub (the interview), for seed platform doors not yet public, and for ideas."
+        }
+      }
+    }
+  }
+}

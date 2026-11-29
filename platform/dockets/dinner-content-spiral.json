@@ -1,0 +1,84 @@
+{
+  "id": "dinner-content-spiral",
+  "slug": "dinner-content-spiral",
+  "title": "The Dinner Content Spiral",
+  "subtitle": "A table is not a production set",
+  "category": "Modern etiquette / vanity / friendship",
+  "premise": "At an anticipated dinner, one guest repeatedly rearranges plates, delays the meal, and turns the table into a content shoot.",
+  "coreQuestion": "At what point does documenting the meal become disrespecting the meal?",
+  "valuesInTension": [
+    "memory-making vs presence",
+    "aesthetics vs consideration"
+  ],
+  "tags": [
+    "etiquette",
+    "content",
+    "friendship"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "side": "prosecution",
+      "title": "Exhibit A",
+      "body": "Multiple relighting attempts happen before anyone can eat."
+    },
+    {
+      "id": "e2",
+      "side": "neutral",
+      "title": "Witness Statement",
+      "body": "A diner came for food, not production design."
+    },
+    {
+      "id": "e3",
+      "side": "defense",
+      "title": "Defense Filing",
+      "body": "The defendant says documenting beauty is part of the fun."
+    },
+    {
+      "id": "e4",
+      "side": "neutral",
+      "title": "Cross Examination",
+      "body": "The court accepts that principle and rejects it in excess."
+    },
+    {
+      "id": "e5",
+      "side": "neutral",
+      "title": "Public Reaction",
+      "body": "The photos are excellent. Morale is not."
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "unforced-theatrics",
+      "label": "Liable for Unforced Theatrics"
+    },
+    {
+      "id": "harmless-documentation",
+      "label": "Harmless Documentation"
+    },
+    {
+      "id": "group-overreaction",
+      "label": "Group Overreaction"
+    }
+  ],
+  "draftedArguments": {
+    "prosecutor": [
+      "You documented dinner until there was no dinner left.",
+      "Presence is also part of the aesthetic."
+    ],
+    "defense": [
+      "Shared memories matter and visuals are part of the culture.",
+      "No one was forced to participate in every shot."
+    ]
+  },
+  "spectatorReactions": [
+    "📱 The food is getting cold",
+    "🍝 Content should not delay carbs",
+    "⚖️ Great shots, bad vibes"
+  ],
+  "canonicalVerdictId": "unforced-theatrics",
+  "canonicalVerdictClass": "Liable for Unforced Theatrics",
+  "canonicalVerdictHeadline": "A table is not a soundstage.",
+  "canonicalVerdictRationale": "Aesthetic participation is fine; subordinating shared experience to personal output is not.",
+  "sentence": "Sentenced to one phone-stack dinner."
+}

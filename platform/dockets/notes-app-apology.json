@@ -1,0 +1,84 @@
+{
+  "id": "notes-app-apology",
+  "slug": "notes-app-apology",
+  "title": "The Notes App Apology",
+  "subtitle": "Accountability language, zero nouns",
+  "category": "Public image / social performance",
+  "premise": "After public bad behavior, a minor influencer posts a long Notes app apology with accountability language but no concrete specifics.",
+  "coreQuestion": "Was the apology sincere, or merely formatted to appear sincere?",
+  "valuesInTension": [
+    "accountability vs image repair",
+    "remorse vs PR instinct"
+  ],
+  "tags": [
+    "influencer",
+    "accountability",
+    "reputation"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "side": "prosecution",
+      "title": "Exhibit A",
+      "body": "The apology contains values language and almost no specifics."
+    },
+    {
+      "id": "e2",
+      "side": "prosecution",
+      "title": "Timeline",
+      "body": "It appears after reputational consequences begin."
+    },
+    {
+      "id": "e3",
+      "side": "neutral",
+      "title": "Witness Statement",
+      "body": "A harmed party learned about the apology from strangers."
+    },
+    {
+      "id": "e4",
+      "side": "defense",
+      "title": "Defense Filing",
+      "body": "The influencer says specificity could retraumatize people."
+    },
+    {
+      "id": "e5",
+      "side": "neutral",
+      "title": "Public Reaction",
+      "body": "Comments split between “growth” and “font-based evasion.”"
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "performative-innocence",
+      "label": "Convicted of Performative Innocence"
+    },
+    {
+      "id": "imperfect-but-sincere",
+      "label": "Imperfect but Sincere Attempt"
+    },
+    {
+      "id": "strategic-legal-caution",
+      "label": "Strategic Caution, Not Deception"
+    }
+  ],
+  "draftedArguments": {
+    "prosecutor": [
+      "This reads like risk management, not remorse.",
+      "If nothing is named, nothing is owned."
+    ],
+    "defense": [
+      "Precision can cause harm; careful language is sometimes responsible.",
+      "Public apologies are imperfect by design."
+    ]
+  },
+  "spectatorReactions": [
+    "📝 Accountability needs specifics",
+    "😬 This is PR-scented remorse",
+    "⚖️ Gesture noted, details missing"
+  ],
+  "canonicalVerdictId": "performative-innocence",
+  "canonicalVerdictClass": "Convicted of Performative Innocence",
+  "canonicalVerdictHeadline": "Accountability requires at least one noun.",
+  "canonicalVerdictRationale": "The gesture is noted, but remorse that stays abstract can function as weather, not accountability.",
+  "sentence": "Ordered to apologize like a person, not a media kit."
+}

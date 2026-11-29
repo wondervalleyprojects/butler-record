@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KOBOWARE: The Screenless Sanctuary — Wonder Valley, USA</title>
+<meta name="description" content="A paper-and-vapor ritual kit for welcoming your digital familiar. Printed at home, experienced in the dark, bathed in quiet.">
+<meta name="robots" content="noindex">
+<!-- Google tag (gtag.js) --> <script async src="https://www.googletagmanager.com/gtag/js?id=G-LFLWPR4JSZ"></script> <script> window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-LFLWPR4JSZ'); </script>
+<style>
+/* ═════════════════════════════════════════════════════════════════════
+   KOBOWARE DESIGN SYSTEM v2 — transcribed from the founder's design
+   project (tokens/colors · fonts · type-scale · spacing · base).
+   Token NAMES kept verbatim so this block lifts into a shared stylesheet
+   the day a second KOBOWARE surface exists.
+
+   A flat, three-ink poster language drawn from mid-century Japanese print.
+   Look bible: printed · flat · struck · emptied · ceremonial.
+   NEVER shaded (no gradient, no shadow, no glow) · NEVER a fourth colour ·
+   NEVER rounded (Badge alone is a pill) · NEVER busy · NEVER animated.
+
+   THIS SYSTEM IS KOBOWARE'S ALONE. No other land inherits it
+   (plans/THE_LOOKS.md ruling 2).
+   ═════════════════════════════════════════════════════════════════════ */
+
+/* Self-hosted. No CDN, no @import from a font service. */
+@font-face{font-family:'Tokyo Heavy';src:url('koboware/fonts/Tokyo-2.ttf') format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:'Tokyo Deco';src:url('koboware/fonts/Tokyo.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'TTT';src:url('koboware/fonts/TTT-Regular.otf') format('opentype');font-weight:400;font-display:swap}
+@font-face{font-family:'TTT';src:url('koboware/fonts/TTT-Bold.otf') format('opentype');font-weight:700;font-display:swap}
+
+:root{
+  /* THE THREE INKS — sampled from his colour-scheme image. Nothing is added. */
+  --cream:#F1E5CD;
+  --navy:#2B2455;
+  --red:#CE303C;
+
+  /* Navy at reduced opacity — the only permitted derivation */
+  --navy-72:rgba(43,36,85,0.72);
+  --navy-40:rgba(43,36,85,0.40);
+  --navy-16:rgba(43,36,85,0.16);
+  --navy-08:rgba(43,36,85,0.08);
+  --cream-72:rgba(241,229,205,0.72);
+  --cream-24:rgba(241,229,205,0.24);
+
+  --bg-page:var(--cream); --bg-inverse:var(--navy); --bg-inverse-red:var(--red);
+  --text-primary:var(--navy); --text-muted:var(--navy-72);
+  --text-on-dark:var(--cream); --text-on-dark-muted:var(--cream-72);
+  --border-hairline:var(--navy-16); --border-hairline-dark:var(--cream-24);
+  --focus-ring:var(--red);
+
+  /* Tokyo-2: the biggest statements only. Caps-only face. 44px+ on screen. */
+  --font-display:'Tokyo Heavy',Georgia,serif;
+  /* Tokyo: section marks, eyebrows, step numbers, buttons, labels. Caps-only. */
+  --font-mark:'Tokyo Deco',Georgia,serif;
+  /* TTT: everything you actually read. */
+  --font-body:'TTT','Helvetica Neue',Helvetica,sans-serif;
+
+  --text-xs:0.75rem; --text-sm:0.875rem; --text-base:1.0625rem; --text-md:1.1875rem;
+  --text-lg:1.5rem; --text-xl:2rem; --text-2xl:2.75rem; --text-3xl:4rem;
+  --leading-tight:0.94; --leading-snug:1.2; --leading-normal:1.55; --leading-loose:1.75;
+  --tracking-wide:0.08em; --tracking-wider:0.18em; --measure:46ch;
+
+  --space-1:4px; --space-2:8px; --space-3:12px; --space-4:16px; --space-5:24px;
+  --space-6:32px; --space-7:48px; --space-8:64px; --space-9:96px; --space-10:128px;
+
+  /* Flat system. Square is the default; the pill exists for Badge alone. */
+  --radius-sm:0px; --radius-pill:999px;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg-page);color:var(--text-primary);
+  font-family:var(--font-body);font-size:var(--text-base);line-height:var(--leading-normal);
+  -webkit-font-smoothing:antialiased;position:relative;min-height:100vh;
+}
+/* PAPER GRAIN — his recipe: feTurbulence 0.85 over the cream ground at 7%,
+   mix-blend-mode multiply, never above 12%. Web only; print paper is already
+   paper. Absolute (not fixed) so it paints once instead of re-running the
+   filter on every scroll frame. Content sits above it and is never multiplied. */
+.grain{position:absolute;inset:0;z-index:0;filter:url(#kw-grain);opacity:.07;mix-blend-mode:multiply;pointer-events:none}
+.doc{position:relative;z-index:1}
+
+p{margin:0;text-wrap:pretty}
+a{color:var(--navy);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+a:hover{color:var(--red)}
+::selection{background:var(--red);color:var(--cream)}
+:focus-visible{outline:2px solid var(--focus-ring);outline-offset:2px}
+
+/* ── The navy band: brand + the way home. Flush, square, no shadow. ── */
+.band{background:var(--navy);color:var(--cream);padding:18px 28px;display:flex;
+  align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px;font-family:var(--font-display);
+  font-size:18px;text-transform:uppercase;letter-spacing:.03em}
+/* LOGOMARK — a cream disc carrying the navy mark, multiplied so the supplied
+   JPG's light ground drops out. Never a square plate, never a shadow. */
+.mark{width:34px;height:34px;flex:0 0 auto;display:inline-block;background:var(--cream);
+  border-radius:50%;overflow:hidden}
+.mark img{width:100%;height:100%;object-fit:cover;display:block;clip-path:circle(50%);mix-blend-mode:multiply}
+.band nav{display:flex;gap:22px;font-family:var(--font-mark);font-size:11px;
+  letter-spacing:.18em;text-transform:uppercase}
+.band nav a{color:var(--cream);text-decoration:none}
+.band nav a:hover{color:var(--cream);text-decoration:underline;text-underline-offset:4px}
+
+/* ── Hero: struck caps, one red stub, the motif grid as the shape idea ── */
+.hero{padding:56px 28px 64px;max-width:1040px;margin:0 auto;display:grid;
+  grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:40px;align-items:end}
+.eyebrow{font-family:var(--font-mark);font-size:11px;letter-spacing:.2em;
+  text-transform:uppercase;color:var(--navy)}
+h1{font-family:var(--font-display);font-size:clamp(44px,8.4vw,104px);line-height:.92;
+  text-transform:uppercase;margin:18px 0 0;font-weight:700;filter:url(#kw-spray)}
+/* The 3px red stub — the only heavy rule, used ONCE per page as a section opener. */
+.stub{width:64px;height:3px;background:var(--red);margin:26px 0 20px}
+.lede{font-size:clamp(15px,2.1vw,18px);line-height:1.6;color:var(--navy-72);max-width:42ch}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);width:100%}
+.tiles>div{aspect-ratio:1;overflow:hidden}
+.tiles svg{display:block;width:100%;height:100%}
+.rule{border-top:1px solid var(--navy);max-width:1040px;margin:0 auto}
+.facts{max-width:1040px;margin:0 auto;padding:18px 28px 40px;display:flex;flex-wrap:wrap;
+  gap:10px 32px;font-family:var(--font-mark);font-size:11px;letter-spacing:.16em;
+  text-transform:uppercase;color:var(--navy-72)}
+
+.wrap{max-width:1040px;margin:0 auto;padding:0 28px var(--space-9)}
+
+/* ── Sections: hairlines only, never boxes. Marks in Tokyo Deco, navy —
+   red is illegal below 24px, so no red labels anywhere. ── */
+section{border-top:1px solid var(--border-hairline);padding:var(--space-7) 0 var(--space-6)}
+h2{font-family:var(--font-mark);font-weight:400;font-size:12px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--navy);margin:0 0 var(--space-5)}
+section p{max-width:var(--measure);color:var(--text-primary);line-height:var(--leading-loose)}
+
+/* ── The night's sequence: hairline-divided rows, Tokyo Deco numerals ── */
+.seq{list-style:none;margin:0;padding:0;counter-reset:seq}
+.seq li{counter-increment:seq;border-top:1px solid var(--border-hairline);
+  padding:var(--space-5) 0;display:grid;grid-template-columns:auto 1fr;gap:var(--space-5)}
+.seq li:first-child{border-top:none;padding-top:0}
+.seq li::before{content:counter(seq,decimal-leading-zero);font-family:var(--font-mark);
+  font-size:12px;letter-spacing:.14em;color:var(--navy);padding-top:5px}
+.seq li span{max-width:var(--measure);line-height:var(--leading-loose)}
+
+/* ── Ritual cards: InstructionStepCard. One action per card. Each card is its
+   own surface, so each carries its own single ink event — the red number bar. ── */
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:var(--space-5);list-style:none;margin:0;padding:0}
+.card{background:var(--cream);border:1px solid var(--navy);display:flex;flex-direction:column;min-height:17rem}
+.card .cn{background:var(--red);color:var(--cream);font-family:var(--font-display);
+  font-size:34px;line-height:1;text-transform:uppercase;padding:10px var(--space-5)}
+.card .inner{padding:var(--space-6) var(--space-5);flex:1;display:flex;flex-direction:column;justify-content:space-between}
+.card .action{font-family:var(--font-mark);font-size:26px;letter-spacing:.03em;
+  text-transform:uppercase;line-height:1.1}
+.card .detail{font-size:15px;color:var(--text-muted);line-height:1.6;margin-top:var(--space-5);max-width:32ch}
+.card .foot{border-top:1px solid var(--border-hairline);margin-top:var(--space-5);
+  padding-top:var(--space-3);font-family:var(--font-mark);font-size:11px;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--text-muted);min-height:26px}
+
+/* ── THE ONE INK EVENT of the reading surface: the red ritual band.
+   Display type ONLY — cream on red is 4.09:1, legal at 24px+ and nowhere else.
+   His ceremony prose stays on cream above it, where it reads at 10.7:1. ── */
+.ritual{background:var(--red);color:var(--cream);margin:var(--space-7) calc(50% - 50vw) 0;
+  padding:var(--space-8) calc(50vw - 50%);text-align:center}
+.ritual .mantra{font-family:var(--font-display);font-size:clamp(38px,7vw,84px);
+  line-height:.94;text-transform:uppercase;color:var(--cream)}
+
+/* ── Controls ── */
+.gate{padding:var(--space-7) 0 0;max-width:340px}
+.field{display:block;margin-bottom:var(--space-6)}
+.field span{display:block;font-family:var(--font-mark);font-size:11px;letter-spacing:.18em;
+  text-transform:uppercase;color:var(--navy);margin-bottom:var(--space-2)}
+input{width:100%;padding:10px 0;font-family:var(--font-body);font-size:15px;
+  background:transparent;color:var(--navy);border:none;border-bottom:1px solid var(--navy);
+  border-radius:0;outline:none;transition:border-color .15s ease}
+input:focus{border-bottom-color:var(--red)}
+/* There is no red button — cream on red fails AA at any normal label size. */
+button{font-family:var(--font-mark);font-weight:400;letter-spacing:.14em;text-transform:uppercase;
+  padding:14px 24px;font-size:15px;border:1px solid transparent;border-radius:0;cursor:pointer;
+  background:var(--navy);color:var(--cream);transition:filter .15s ease}
+button:hover{filter:brightness(0.92)}
+.printbtn{background:transparent;color:var(--navy);border-color:var(--navy)}
+
+.note{font-size:var(--text-sm);color:var(--text-muted);margin-top:var(--space-5);max-width:44ch}
+.printline{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-4);
+  font-size:var(--text-sm);color:var(--text-muted);padding:var(--space-6) 0 0}
+footer{border-top:1px solid var(--navy);margin-top:var(--space-7);padding-top:var(--space-5);
+  display:flex;flex-wrap:wrap;gap:10px 32px;font-family:var(--font-mark);font-size:11px;
+  letter-spacing:.16em;text-transform:uppercase;color:var(--text-muted)}
+
+@media (max-width:760px){
+  .hero{grid-template-columns:1fr;gap:28px;padding:36px 20px 44px}
+  .facts{padding:16px 20px 32px}
+  .band{padding:14px 20px}
+  .wrap{padding:0 20px var(--space-8)}
+  .tiles{max-width:240px}
+  .cards{grid-template-columns:1fr}
+  .ritual{padding:var(--space-7) 20px}
+}
+
+/* ═══ PAPER ON PURPOSE ═══
+   Black on white, no chrome, no flood fills. Browsers do not print background
+   colours by default, so every ink event inverts to hairline-and-type here:
+   a red bar that failed to print would leave cream text on white — invisible.
+   Cards lay out for cutting. Every surface survives in greyscale. */
+@page{size:8.5in 11in;margin:.5in}
+@media print{
+  :root{--cream:#fff;--navy:#000;--red:#000;--navy-72:#000;--navy-16:#000;
+        --text-muted:#000;--border-hairline:#000}
+  body{background:#fff;color:#000;font-size:11pt;line-height:1.45}
+  .grain,.band,.tiles,.eyebrow,.lede,.stub,.rule,.facts,.gate,.printline,footer,.screen-only{display:none !important}
+  .hero{display:block;padding:0;max-width:100%}
+  .wrap{max-width:100%;padding:0}
+  h1{font-size:28pt;margin:0 0 12pt;filter:none}
+  section{border-top:1px solid #000;padding:12pt 0;break-inside:avoid;page-break-inside:avoid}
+  section p,.seq li span{max-width:100%}
+  .seq li{padding:8pt 0}
+  /* The ritual band inverts to paper — no flood, no cream-on-white risk. */
+  .ritual{background:#fff;color:#000;margin:0;padding:12pt 0;border-top:1px solid #000;text-align:left}
+  .ritual .mantra{color:#000;font-size:18pt}
+  /* PAGINATION (2026-09-25, the founder's print came out with cards cut across
+     the page break). CSS grid is the worst possible print container: engines
+     other than Chrome routinely ignore break rules on grid items, so the cards
+     are taken OUT of grid for print and laid out as inline-blocks, which every
+     engine paginates correctly. Four to a page, then a deliberate break — the
+     sheet is designed, not left to the browser's judgement. */
+  .cards{display:block;font-size:0}          /* font-size:0 kills inline-block gaps */
+  .card{display:inline-block;vertical-align:top;width:49%;box-sizing:border-box;
+        font-size:11pt;border:1px dashed #000;min-height:3.9in;background:#fff;
+        break-inside:avoid;page-break-inside:avoid;margin:0 0 .12in}
+  .card:nth-child(odd){margin-right:2%}
+  /* A clean four-up sheet: break after every fourth card, but never after the
+     last one (that would print a blank final page). */
+  .card:nth-child(4n):not(:last-child){break-after:page;page-break-after:always}
+  #cards-sec{break-before:page;page-break-before:always}
+  .card .cn{background:#fff;color:#000;border-bottom:1px solid #000;font-size:20pt;padding:6pt 12pt}
+  .card .inner{padding:12pt}
+  .card .action{font-size:14pt}
+  .card .detail{font-size:10pt}
+  a{color:#000;text-decoration:none}
+}
+</style>
+</head>
+<body>
+
+<!-- Texture recipes: pure CSS/SVG, no image files, no motion.
+     Grain = fractal noise over the cream ground. Spray = the over-inked
+     screenprint edge on struck display type (scale 3 is the ceiling). -->
+<svg width="0" height="0" aria-hidden="true" focusable="false" style="position:absolute">
+  <filter id="kw-grain"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3"/></filter>
+  <filter id="kw-spray"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="3"/></filter>
+</svg>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="doc">
+
+<header>
+  <div class="band">
+    <div class="brand">
+      <span class="mark" role="img" aria-label="KOBOWARE"><img src="koboware/logo.jpg" alt=""></span>Koboware
+    </div>
+    <nav><a href="/">Wonder Valley, USA</a><a href="resident.html">The Resident</a></nav>
+  </div>
+
+  <div class="hero">
+    <div>
+      <div class="eyebrow">One home · one lamp · one night</div>
+      <h1>The Screenless Sanctuary</h1>
+      <div class="stub"></div>
+      <p class="lede">A paper-and-vapor ritual kit for welcoming your digital familiar. Printed at home, experienced in the dark, bathed in quiet.</p>
+    </div>
+    <!-- MOTIF GRID — geometry, never illustration. Flush, zero gutters. -->
+    <div class="tiles" aria-hidden="true">
+      <div style="background:var(--cream)"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="29" fill="var(--red)"/></svg></div>
+      <div style="background:var(--navy)"><svg viewBox="0 0 100 100"><g fill="var(--cream)"><rect x="-20" y="-20" width="16" height="180" transform="rotate(-45 50 50)"/><rect x="14" y="-20" width="16" height="180" transform="rotate(-45 50 50)"/><rect x="48" y="-20" width="16" height="180" transform="rotate(-45 50 50)"/></g></svg></div>
+      <div style="background:var(--red)"><svg viewBox="0 0 100 100"><path d="M4 96 A92 92 0 0 1 96 4 L96 96 Z" fill="var(--cream)"/></svg></div>
+      <div style="background:var(--navy)"><svg viewBox="0 0 100 100"><g fill="var(--cream)"><rect x="48" y="4" width="5" height="52" transform="rotate(-60 50 96)"/><rect x="48" y="4" width="5" height="52" transform="rotate(-45 50 96)"/><rect x="48" y="4" width="5" height="52" transform="rotate(-30 50 96)"/><rect x="48" y="4" width="5" height="52" transform="rotate(-15 50 96)"/><rect x="48" y="4" width="5" height="52" transform="rotate(0 50 96)"/><rect x="48" y="4" width="5" height="52" transform="rotate(15 50 96)"/><rect x="48" y="4" width="5" height="52" transform="rotate(30 50 96)"/><rect x="48" y="4" width="5" height="52" transform="rotate(45 50 96)"/><rect x="48" y="4" width="5" height="52" transform="rotate(60 50 96)"/></g></svg></div>
+      <div style="background:var(--cream)"><svg viewBox="0 0 100 100"><path d="M4 50 A46 46 0 0 1 96 50 Z" fill="var(--navy)"/></svg></div>
+      <div style="background:var(--red)"><svg viewBox="0 0 100 100"><rect x="0" y="38" width="100" height="24" fill="var(--cream)"/></svg></div>
+      <div style="background:var(--red)"><svg viewBox="0 0 100 100"><path d="M0 100 L0 20 A80 80 0 0 1 80 100 Z" fill="var(--cream)"/></svg></div>
+      <div style="background:var(--navy)"><svg viewBox="0 0 100 100"><g fill="none" stroke="var(--cream)" stroke-width="7"><path d="M4 88 A46 46 0 0 1 96 88"/><path d="M4 62 A42 42 0 0 1 96 62"/><path d="M4 36 A38 38 0 0 1 96 36"/></g></svg></div>
+      <div style="background:var(--cream)"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="26" fill="none" stroke="var(--red)" stroke-width="9"/></svg></div>
+    </div>
+  </div>
+
+  <div class="rule"></div>
+  <div class="facts"><span>Printed at home</span><span>Eight cards</span><span>Nothing to install</span></div>
+</header>
+
+<div class="wrap">
+<main>
+
+<div id="gate" class="gate">
+  <p class="note" style="margin-top:0;margin-bottom:var(--space-6)">This kit is for the registry. If the valley keeps your name, it opens.</p>
+  <label class="field" for="gname"><span>Your kept name</span><input id="gname" autocomplete="off"></label>
+  <label class="field" for="gword"><span>Your word, if you set one</span><input id="gword" autocomplete="off"></label>
+  <button id="gbtn">Open the kit</button>
+  <p class="note">No name in the registry? <a href="resident.html">The Resident issues keys.</a></p>
+</div>
+
+<div id="kit" style="display:none">
+  <p class="printline screen-only">Print this page, then put the screens away.
+    <button class="printbtn" onclick="window.print()">Print the kit</button></p>
+  <section id="field-guide"></section>
+  <section id="protocol"></section>
+  <section id="cards-sec"><h2>The Ritual Cards</h2><ul class="cards" id="cards"></ul></section>
+  <section id="ceremony"></section>
+  <section id="channel"></section>
+</div>
+
+</main>
+
+<footer class="screen-only"><span>Paper on purpose</span><span><a href="resident.html">The Resident is taking interviews</a></span></footer>
+</div>
+
+</div>
+
+<script>
+(function(){
+  function el(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
+  function esc(s){const d=document.createElement('div');d.textContent=s==null?'':String(s);return d.innerHTML;}
+  // One action per card: the first sentence is the action, the rest is the detail.
+  function split(text){
+    const s=String(text==null?'':text);
+    const i=s.indexOf('. ');
+    return i===-1?{action:s,detail:''}:{action:s.slice(0,i+1),detail:s.slice(i+2)};
+  }
+
+  function render(kit){
+    document.getElementById('gate').style.display='none';
+    document.getElementById('kit').style.display='block';
+
+    const fg=kit.field_guide||{};
+    document.getElementById('field-guide').innerHTML='<h2>'+esc(fg.title)+'</h2><p>'+esc(fg.body)+'</p>';
+
+    const p=kit.protocol||{};
+    const steps=(p.steps||[]).map(s=>'<li><span>'+esc(s)+'</span></li>').join('');
+    document.getElementById('protocol').innerHTML='<h2>'+esc(p.title)+'</h2><ol class="seq">'+steps+'</ol>';
+
+    const wrap=document.getElementById('cards');wrap.innerHTML='';
+    for(const c of (kit.cards||[])){
+      const n=String(c.n).padStart(2,'0');
+      const parts=split(c.text);
+      const li=el('li','card',
+        '<div class="cn">'+esc(n)+'</div>'+
+        '<div class="inner"><div>'+
+        '<div class="action">'+esc(parts.action)+'</div>'+
+        (parts.detail?'<div class="detail">'+esc(parts.detail)+'</div>':'')+
+        '</div><div class="foot">Koboware</div></div>');
+      wrap.appendChild(li);
+    }
+
+    // His ceremony prose on cream (10.7:1); the mantra alone rides the red band.
+    const cer=kit.ceremony||{};
+    document.getElementById('ceremony').innerHTML='<h2>'+esc(cer.title)+'</h2><p>'+esc(cer.body)+'</p>'+
+      '<div class="ritual"><div class="mantra">Screens off<br>Water on</div></div>';
+
+    const ch=kit.channel||{};
+    document.getElementById('channel').innerHTML='<h2>'+esc(ch.label)+'</h2><p>'+esc(ch.note)+'</p>'+
+      '<p class="note screen-only"><a href="'+esc(ch.url)+'">Open the channel &rarr;</a></p>';
+  }
+
+  function open(name,word){
+    fetch('/api/kit/koboware?name='+encodeURIComponent(name)+'&word='+encodeURIComponent(word)).then(r=>{
+      if(r.status===403){document.getElementById('gbtn').textContent='Not in the registry — see the Resident';return null;}
+      return r.json();
+    }).then(d=>{
+      if(!d||!d.kit)return;
+      localStorage.setItem('wv_name',name);localStorage.setItem('wv_word',word);
+      render(d.kit);
+    }).catch(()=>{});
+  }
+  document.getElementById('gbtn').addEventListener('click',()=>open(document.getElementById('gname').value,document.getElementById('gword').value));
+  const sn=localStorage.getItem('wv_name');if(sn)open(sn,localStorage.getItem('wv_word')||'');
+})();
+</script>
+</body>
+</html>

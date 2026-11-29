@@ -1,0 +1,9 @@
+{
+  "name": "butler-record",
+  "private": true,
+  "description": "Wonder Valley, USA — site and the Resident (Netlify functions)",
+  "dependencies": {
+    "@netlify/blobs": "^8",
+    "@netlify/functions": "^2"
+  }
+}

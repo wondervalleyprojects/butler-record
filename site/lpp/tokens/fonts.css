@@ -1,0 +1,8 @@
+/* THE LAST POOL PARTY — webfonts. All self-hosted; no CDNs, ever. */
+@font-face{font-family:"Horror Theater";src:url("../assets/fonts/HorrorTheater.ttf") format("truetype");font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:"Magical Horror";src:url("../assets/fonts/MagicalHorror-Regular.otf") format("opentype"),url("../assets/fonts/MagicalHorror-Regular.ttf") format("truetype");font-weight:400;font-style:normal;font-display:block}
+@font-face{font-family:"Coolvetica";src:url("../assets/fonts/Coolvetica-Rg.otf") format("opentype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Coolvetica";src:url("../assets/fonts/Coolvetica-Rg-It.otf") format("opentype");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"Coolvetica Cond";src:url("../assets/fonts/Coolvetica-Rg-Cond.otf") format("opentype");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Coolvetica Comp";src:url("../assets/fonts/Coolvetica-Hv-Comp.otf") format("opentype");font-weight:700;font-style:normal;font-display:block}
+@font-face{font-family:"Coolvetica Cram";src:url("../assets/fonts/Coolvetica-Rg-Cram.otf") format("opentype");font-weight:400;font-style:normal;font-display:swap}

@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Docket — one case the family tribunal hears (plan 03)",
+  "description": "The DOCKET FORMAT, lifted verbatim as data from the PopCourt MVP's `lib/types.ts` CaseData. The MVP app is not ported; only this shape and its three seeded cases are. THE ONE REFRAME (plan 03's design inversion): the `canonicalVerdict*` fields are NOT the answer — in the family ring they are read into the record as \"THE PUBLIC'S RULING,\" the thing the two members uphold or overturn with their own verdict. Verdict authority is the humans'; the docket only carries what the crowd decided, for them to argue with. A docket is pure content: adding a fourth requires zero edits outside platform/dockets/.",
+  "type": "object",
+  "required": [
+    "id", "slug", "title", "subtitle", "category", "premise", "coreQuestion",
+    "valuesInTension", "tags", "evidence", "outcomes", "draftedArguments",
+    "spectatorReactions", "canonicalVerdictId", "canonicalVerdictClass",
+    "canonicalVerdictHeadline", "canonicalVerdictRationale", "sentence"
+  ],
+  "properties": {
+    "id": { "type": "string" },
+    "slug": { "type": "string" },
+    "title": { "type": "string" },
+    "subtitle": { "type": "string" },
+    "category": { "type": "string" },
+    "premise": { "type": "string", "description": "the situation, stated once" },
+    "coreQuestion": { "type": "string", "description": "the question the room must answer" },
+    "valuesInTension": { "type": "array", "items": { "type": "string" } },
+    "tags": { "type": "array", "items": { "type": "string" } },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "side", "title", "body"],
+        "properties": {
+          "id": { "type": "string" },
+          "side": { "enum": ["prosecution", "defense", "neutral"] },
+          "title": { "type": "string" },
+          "body": { "type": "string" },
+          "punchline": { "type": "string" }
+        }
+      }
+    },
+    "outcomes": {
+      "type": "array",
+      "description": "the rulings the room may choose among (the first-listed / canonical one is the public's ruling)",
+      "items": {
+        "type": "object",
+        "required": ["id", "label"],
+        "properties": {
+          "id": { "type": "string" },
+          "label": { "type": "string" }
+        }
+      }
+    },
+    "draftedArguments": {
+      "type": "object",
+      "description": "scaffolding only — offered to the members as a starting point, their OWN words preferred and recorded",
+      "required": ["prosecutor", "defense"],
+      "properties": {
+        "prosecutor": { "type": "array", "items": { "type": "string" } },
+        "defense": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "spectatorReactions": { "type": "array", "items": { "type": "string" } },
+    "canonicalVerdictId": { "type": "string", "description": "THE PUBLIC'S RULING — an outcome id; what the crowd decided, for the family to uphold or overturn (NOT the app's answer)" },
+    "canonicalVerdictClass": { "type": "string" },
+    "canonicalVerdictHeadline": { "type": "string" },
+    "canonicalVerdictRationale": { "type": "string" },
+    "sentence": { "type": "string", "description": "the public ruling's playful sentence, for the family to adopt or adapt" }
+  }
+}

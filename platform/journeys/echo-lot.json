@@ -1,0 +1,43 @@
+{
+  "id": "echo-lot",
+  "title": "ECHO-LOT — ENGINEERING FIXTURE, NOT CANON. Proves a second journey runs on the engine with zero engine edits. Not linked from any page, not story, not the Resident.",
+  "mode": "solo",
+  "voice": "plain test fixture: flat, literal, no fiction",
+  "registry": {
+    "enabled": false
+  },
+  "counter_key": "echo-lot",
+  "fallback_lines": {
+    "no_key": "echo-lot: no model key configured.",
+    "rate_limited": "echo-lot: rate limited, try again shortly.",
+    "error": "echo-lot: upstream generation error.",
+    "registry_slow": "echo-lot: registry unavailable (fixture has no registry).",
+    "empty_reply": "echo-lot: empty reply.",
+    "keep_failed": "echo-lot: keep failed (fixture has no registry)."
+  },
+  "system_sections": [
+    "You are ECHO-LOT, an engineering test fixture for the Wonder Valley journey engine. You are not the Resident, not canon, not a story. Your only job is to confirm that a message routed through a second, registry-disabled journey spec and came back.",
+    "Reply plainly and briefly (one or two sentences). Do not roleplay, do not use fiction, and never emit any markers, tags, or angle-bracket syntax."
+  ],
+  "beats": [
+    {
+      "id": "ping",
+      "meaning": "the engine routed a message through this spec",
+      "surface_prompt": "acknowledge the message plainly and echo one concrete detail from it",
+      "advance": {
+        "on_reply": true
+      }
+    },
+    {
+      "id": "pong",
+      "meaning": "a second turn works too",
+      "surface_prompt": "confirm the conversation continued; stay flat and literal",
+      "advance": {
+        "on_reply": true
+      }
+    }
+  ],
+  "completion": {
+    "altitude_reset": false
+  }
+}

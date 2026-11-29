@@ -1,0 +1,61 @@
+# THE STAGING SET — the ONE authoritative list of what a Netlify deploy carries.
+# Constitutional (CLAUDE.md v2 "Deploy law" points here; plan 11 reads this file at run time).
+# Born July 17, 2026 (response-056 reflection, blessed response-057): the staging set was a
+# growing prose sentence hand-copied between documents; prose law drifts, a manifest does not.
+#
+# RULES:
+#  - One path per line, relative to the Butler root. Directories mean "the whole tree".
+#  - Stage into a CLEAN scratch dir preserving paths; never deploy from the Butler root
+#    (resources_delivered is huge and the upload dies).
+#  - Any plan or session that adds a DEPLOYED path must add it here IN THE SAME COMMIT.
+#    A function importing JSON from platform/ means that platform/ path belongs here.
+#  - History of why each path is present: see the LOG at the bottom, never delete lines from it.
+
+site/
+netlify/
+netlify.toml
+.gitignore
+package.json
+platform/journeys/
+platform/kits/
+platform/dockets/
+platform/seasons/
+platform/ecosystems.json
+platform/doorways.json
+platform/commons-public.json
+platform/catalog/
+
+# LOG (append-only):
+#  - site/ netlify/ netlify.toml .gitignore package.json — the original set (July 6 deploy, probes 11/11).
+#  - platform/journeys/ platform/kits/ — plans 01/02 (functions import journey/kit JSON).
+#  - platform/dockets/ — plan 03 (the family tribunal's cases; caught July 6, broad look).
+#  - platform/seasons/ + platform/ecosystems.json + kits/last-pool-party.json — plan 04 (The Last
+#    Pool Party; July 12). Season functions (season-*.mts, party.mts) ride inside netlify/.
+#  - Plan 05's encounter.html / keep.mts / encounter-night.json ride inside existing globs.
+#  - Plan 09 is tooling-only; it ships NOTHING here (its 4 normalized journey JSONs ride
+#    platform/journeys/ unchanged in content).
+#  - BACKLOG 1i's DOMAIN DOORS block lands inside netlify.toml (already listed).
+#  - platform/doorways.json — plan 07 (lib/doorways.mts imports it to validate ?door= provenance;
+#    site/2bornot2b.html rides site/). DOORWAYS.md + doorways.schema.json are docs, not imported, not staged.
+#  - site/koboware/ (fonts + logo) — the KOBOWARE design system v2, Sept 7 2026. Rides the
+#    existing site/ glob, so NO new line is needed above; noted here because it is the first
+#    BINARY payload this estate deploys and the deploy size changed: 4 self-hosted font files
+#    (Tokyo-2, Tokyo, TTT Regular + Bold) + logo.jpg = ~176KB total. Self-hosted because the
+#    founder's own DESIGN_PROMPTS hard constraints forbid CDNs. If a future land wants webfonts,
+#    it gets its OWN directory — these files are KOBOWARE's alone (THE_LOOKS ruling 2).
+#  - platform/commons-public.json — plan 10 (commons-public.mts imports it for the public page's
+#    founder-editable DRAFT prose + gaps). commons.json rides platform/journeys/; commons.html rides
+#    site/; commons-public.mts / commons-export.mts / lib/commons-bridge.mts ride netlify/. The
+#    export endpoint is inert in production (404 unless COMMONS_EXPORT env is set — patrol-only).
+#    corpus/ NEVER deploys (the corpus lives in the repo); corpus/raw/commons/ is git-ignored PII.
+#  - site/lpp/ — The Last Pool Party Design System (founder-delivered Aug 20, 2026), integrated into
+#    site/party.html, party-night.html and party-kit.html. NO new manifest line was needed: site/ is a
+#    whole-tree entry and lpp/ rides inside it. Recorded here anyway because the tree carries stylesheets
+#    the three pages now HARD-DEPEND on — if a future stage ever narrows site/ to a file list, lpp/ must
+#    come with it or all three surfaces render unstyled. site/lpp/assets/ is intentionally near-empty:
+#    the fonts and supplied art are a founder licensing decision (see its README), and the pages fall
+#    back to the design system's own declared stacks until he drops the files in.
+#  - platform/catalog/ — plan 23 (THE CATALOG, October 2, 2026): catalog.mts imports volume JSON from here.
+#    catalog-002.json rides platform/journeys/; catalog.html + catalog-keepsake.html ride site/ (noindex,
+#    linked from no public page — ruling b); catalog.mts + lib/catalog.mts + lib/availability.mts ride netlify/.
+#    A new blob store, "catalog", holds only ballots ("this member voted") and tallies ("N chose this").

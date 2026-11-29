@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PopCourt — Wonder Valley, USA</title>
+<meta name="robots" content="noindex,nofollow">
+<!--
+  DRAFT — founder co-design required. The family tribunal surface (plan 03, task 5).
+  Deliberately plain: two phones in one living room is the design target — no
+  realtime infra, no websockets, just POST-a-turn and poll-the-state. Not linked
+  from any public page. The fiction carries it, not the CSS.
+-->
+<style>
+  :root { --ink:#e8e4da; --dim:#9a948a; --faint:#56524a; --sky:#0a0806; --ember:#c8743a; --brass:#b9a06a; --line:#1c1a17; }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{background:var(--sky);color:var(--ink);font-family:Georgia,'Times New Roman',serif;line-height:1.6;min-height:100vh}
+  header{text-align:center;padding:2.8rem 1.5rem 1rem}
+  header a{color:var(--faint);text-decoration:none;font-size:.7rem;letter-spacing:.35em;text-transform:uppercase}
+  h1{font-weight:normal;font-size:1.15rem;letter-spacing:.4em;text-indent:.4em;color:var(--ember);text-transform:uppercase;margin:1rem 0 .3rem}
+  .sub{color:var(--dim);font-size:.88rem;max-width:30rem;margin:0 auto}
+  main{max-width:34rem;margin:0 auto;padding:1.5rem 1.5rem 5rem}
+  input,select,textarea,button{font-family:inherit}
+  input,select{background:none;border:none;border-bottom:1px solid #2a2c31;color:var(--ink);font-size:1rem;padding:.4rem;outline:none;margin:.3rem;text-align:center}
+  .btn{background:none;border:1px solid var(--ember);color:var(--ember);font-size:.72rem;letter-spacing:.25em;text-transform:uppercase;padding:.6rem 1.6rem;cursor:pointer;margin-top:1rem}
+  .btn:disabled{opacity:.4;cursor:default}
+  #gate,#room{text-align:center}
+  #room{display:none;text-align:left}
+  #beat{color:var(--brass);font-size:.7rem;letter-spacing:.34em;text-transform:uppercase;text-align:center;padding:1rem 0 .4rem}
+  #present{color:var(--faint);font-size:.78rem;text-align:center;margin-bottom:1rem;font-style:italic}
+  #log article{border-top:1px solid var(--line);padding:1.1rem 0;white-space:pre-wrap}
+  #log .who{color:var(--brass);font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;margin-bottom:.4rem}
+  #log .clerk .who{color:var(--ember)}
+  .composer{margin-top:1.4rem}
+  textarea{width:100%;background:#11100e;border:1px solid #2a2c31;color:var(--ink);font-size:1rem;padding:.7rem;outline:none;resize:vertical;min-height:3.4rem}
+  #verdict{border:1px solid var(--ember);padding:1.4rem;margin-top:2rem;white-space:pre-wrap}
+  #verdict .stamp{color:var(--ember);font-size:.66rem;letter-spacing:.3em;text-transform:uppercase;margin-bottom:.7rem;text-align:center}
+  footer{text-align:center;color:var(--faint);font-size:.72rem;letter-spacing:.14em;padding:2rem}
+  .note{color:var(--faint);font-size:.8rem;text-align:center;margin-top:1rem}
+</style>
+</head>
+<body>
+<header>
+  <a href="/">Wonder Valley, USA</a>
+  <h1>PopCourt</h1>
+  <p class="sub">A case, heard by your people. The verdict is yours — the court only keeps the record.</p>
+</header>
+<main>
+  <div id="gate">
+    <p class="sub" style="margin-bottom:1.2rem">The court is for the registry. Your kept name is the key; your space is the room.</p>
+    <input id="gname" placeholder="your kept name"><br>
+    <input id="gword" placeholder="your word, if you set one"><br>
+    <input id="gspace" placeholder="your space id"><br>
+    <select id="gdocket" title="the case to hear">
+      <option value="soft-launch-situation">The Soft Launch Situation</option>
+      <option value="birthday-dinner-disaster">The Birthday Dinner Disaster</option>
+      <option value="group-chat-exile">The Group Chat Exile</option>
+    </select><br>
+    <button id="enter" class="btn">Convene the court</button>
+    <p class="note" id="gatemsg"></p>
+    <p class="note">No name in the registry? <a href="resident.html" style="color:var(--ember)">The Resident issues keys.</a></p>
+  </div>
+
+  <div id="room">
+    <div id="beat">— court not yet convened —</div>
+    <div id="present"></div>
+    <div id="log"></div>
+    <div class="composer">
+      <textarea id="say" placeholder="speak to the court…"></textarea>
+      <div style="text-align:center"><button id="speak" class="btn">Address the court</button></div>
+    </div>
+    <div id="verdict" style="display:none"></div>
+  </div>
+</main>
+<footer>THE COURT IS IN SESSION · <a href="resident.html" style="color:var(--dim)">THE RESIDENT IS TAKING INTERVIEWS</a></footer>
+
+<script>
+(function(){
+  var JID = "popcourt-session";
+  var BEAT_LABEL = {
+    convening: "Convening", evidence: "The Evidence", arguments: "Arguments",
+    deliberation: "Deliberation", adjournment: "Adjournment"
+  };
+  var me = { name:"", word:"", space:"", docket:"" };
+  var poll = null, closed = false;
+
+  var $ = function(id){ return document.getElementById(id); };
+  function esc(s){ var d=document.createElement("div"); d.textContent=s==null?"":String(s); return d.innerHTML; }
+
+  function logLine(who, text, isClerk){
+    var a = document.createElement("article");
+    if(isClerk) a.className = "clerk";
+    a.innerHTML = '<div class="who">'+esc(who)+'</div>'+esc(text);
+    $("log").appendChild(a);
+    a.scrollIntoView({behavior:"smooth", block:"end"});
+  }
+
+  function apiPost(body){
+    return fetch("/api/journey/"+JID+"/advance", {
+      method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(body)
+    });
+  }
+  function apiState(){
+    var q = "?name="+encodeURIComponent(me.name)+"&word="+encodeURIComponent(me.word)+"&space="+encodeURIComponent(me.space);
+    return fetch("/api/journey/"+JID+"/state"+q).then(function(r){ return r.status===200 ? r.json() : null; });
+  }
+
+  function renderPresence(d){
+    if(!d || !d.state){ $("beat").textContent = "— convening —"; return; }
+    var beat = d.state.beat || "convening";
+    $("beat").textContent = BEAT_LABEL[beat] || beat;
+    var contribs = (d.state.contributions && d.state.contributions[beat]) || {};
+    var names = d.names || {};
+    var spoken = Object.keys(contribs).map(function(id){ return names[id]||"someone"; });
+    var everyone = Object.keys(names).map(function(id){ return names[id]; });
+    var waiting = everyone.filter(function(n){ return spoken.indexOf(n)<0; });
+    $("present").textContent = waiting.length
+      ? "spoken this round: " + (spoken.join(", ")||"—") + " · the court waits on: " + waiting.join(", ")
+      : "the whole room has spoken";
+    if(d.verdict) renderVerdict(d.verdict);
+  }
+
+  function renderVerdict(post){
+    if(closed) return;
+    closed = true;
+    if(poll){ clearInterval(poll); poll=null; }
+    $("say").disabled = true; $("speak").disabled = true;
+    var v = $("verdict");
+    v.style.display = "block";
+    v.innerHTML = '<div class="stamp">— entered into the record —</div>' + esc(post.body);
+    v.scrollIntoView({behavior:"smooth", block:"center"});
+  }
+
+  function speak(){
+    if(closed) return;
+    var text = $("say").value.trim();
+    $("speak").disabled = true;
+    if(text) logLine(me.name, text, false);
+    apiPost({ messages:[{role:"user", content:text || "(enters the court)"}], name:me.name, word:me.word, space:me.space, docket:me.docket })
+      .then(function(r){ return r.json().then(function(j){ return {ok:r.status===200, j:j}; }); })
+      .then(function(res){
+        if(!res.ok){ logLine("the court", (res.j && res.j.error) || "the doors are barred", true); return; }
+        logLine("the clerk", res.j.reply, true);
+        $("say").value = "";
+        apiState().then(renderPresence);
+      })
+      .catch(function(){ logLine("the court","the line dropped — try again",true); })
+      .finally(function(){ if(!closed) $("speak").disabled = false; });
+  }
+
+  function enter(){
+    me.name = $("gname").value.trim();
+    me.word = $("gword").value.trim();
+    me.space = $("gspace").value.trim();
+    me.docket = $("gdocket").value;
+    if(!me.name || !me.space){ $("gatemsg").textContent = "a kept name and a space id are both required."; return; }
+    $("enter").disabled = true; $("gatemsg").textContent = "knocking…";
+    // Validate the two locks via the read endpoint before opening the room.
+    apiState().then(function(d){
+      if(d===null){ $("gatemsg").textContent = "the court does not know you in that room. check your name, word, and space."; $("enter").disabled=false; return; }
+      try{ localStorage.setItem("wv_name",me.name); localStorage.setItem("wv_word",me.word); localStorage.setItem("wv_court_space",me.space); }catch(e){}
+      $("gate").style.display="none"; $("room").style.display="block";
+      renderPresence(d);
+      poll = setInterval(function(){ apiState().then(renderPresence); }, 5000);
+    }).catch(function(){ $("gatemsg").textContent = "the court could not be reached. try again in a moment."; $("enter").disabled=false; });
+  }
+
+  $("enter").addEventListener("click", enter);
+  $("speak").addEventListener("click", speak);
+  // convenience: prefill from a prior visit
+  try{
+    var n=localStorage.getItem("wv_name"); if(n) $("gname").value=n;
+    var w=localStorage.getItem("wv_word"); if(w) $("gword").value=w;
+    var s=localStorage.getItem("wv_court_space"); if(s) $("gspace").value=s;
+  }catch(e){}
+})();
+</script>
+</body>
+</html>

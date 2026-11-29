@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>The Wonder Valley Catalog</title>
+<!-- Unlisted by law (plan 23, ruling b): linked from no public page, absent from
+     any sitemap, and — unlike the rest of the site — carrying no analytics tag.
+     A catalog whose first law is "your data belongs to you" doesn't count its
+     readers. The volume's words arrive from /api/catalog only for members. -->
+<style>
+  :root{
+    --paper:#f2eee3; --paper-2:#e9e3d3; --ink:#161616; --ink-2:#4a4740; --rule:#161616;
+    --stamp:#b8432a; --faint:#8a8476;
+    --head:"Helvetica Neue","Arial Black",Arial,sans-serif;
+    --body:Georgia,"Times New Roman",serif;
+    --mono:"Courier New",Courier,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:760px;margin:0 auto;padding:28px 16px 64px}
+  .mast{border-top:6px solid var(--rule);border-bottom:2px solid var(--rule);padding:14px 0 10px;text-align:center}
+  .mast .kicker{font-family:var(--head);font-weight:700;font-size:.72rem;letter-spacing:.32em;text-transform:uppercase}
+  .mast h1{font-family:var(--head);font-weight:900;font-size:clamp(1.9rem,7vw,3.4rem);line-height:.95;letter-spacing:-.01em;text-transform:uppercase;margin:.25em 0 .15em}
+  .mast .tag{font-family:var(--head);font-weight:700;font-size:.8rem;letter-spacing:.42em;text-transform:uppercase}
+  .meta{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font-family:var(--mono);font-size:.8rem;border-bottom:1px solid var(--rule);padding:8px 0;margin-bottom:26px}
+  .stamp{display:inline-block;border:2px solid var(--stamp);color:var(--stamp);font-family:var(--head);font-weight:900;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;padding:4px 10px;transform:rotate(-2deg)}
+  h2{font-family:var(--head);font-weight:900;font-size:1.05rem;letter-spacing:.06em;text-transform:uppercase;border-bottom:1px solid var(--rule);padding-bottom:4px;margin:0 0 10px}
+  .item{margin:0 0 28px}
+  .item p{margin:0 0 .6em}
+  .access{font-family:var(--mono);font-size:.82rem;background:var(--paper-2);border-left:3px solid var(--rule);padding:8px 10px;margin-top:8px}
+  .access b{font-family:var(--head);letter-spacing:.14em;font-size:.72rem}
+  .access a{color:var(--ink)}
+  .access div+div{margin-top:4px}
+  .cols{column-gap:32px}
+  @media(min-width:720px){.cols{columns:2}.cols .item{break-inside:avoid}}
+  .panel{border:2px solid var(--rule);background:#fbf8f0;padding:16px;margin:8px 0 30px}
+  .panel h2{border:none;margin-bottom:6px}
+  label.small,.small{font-family:var(--mono);font-size:.78rem;color:var(--ink-2)}
+  input[type=text],input[type=password]{width:100%;font:inherit;font-size:1rem;background:#fff;border:1px solid var(--rule);padding:9px 10px;margin:4px 0 10px}
+  button{font-family:var(--head);font-weight:900;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;background:var(--ink);color:var(--paper);border:2px solid var(--ink);padding:10px 16px;cursor:pointer}
+  button:hover{background:var(--paper);color:var(--ink)}
+  button.ghost{background:transparent;color:var(--ink)}
+  button[disabled]{opacity:.5;cursor:default}
+  .chat{max-height:420px;overflow:auto;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:10px 0;margin:10px 0}
+  .msg{margin:8px 0;white-space:pre-wrap}
+  .msg.desk{font-family:var(--body)}
+  .msg.desk::before{content:"THE DESK — ";font-family:var(--head);font-weight:900;font-size:.7rem;letter-spacing:.14em}
+  .msg.you{font-family:var(--mono);font-size:.9rem;text-align:right;color:var(--ink-2)}
+  .row{display:flex;gap:8px}
+  .row input{margin:0}
+  .vote label{display:block;padding:8px 10px;border:1px solid var(--rule);margin:6px 0;background:#fff;cursor:pointer}
+  .vote input{margin-right:8px}
+  .tally div{font-family:var(--mono);font-size:.85rem;margin:4px 0}
+  .bar{display:inline-block;height:10px;background:var(--ink);vertical-align:middle;margin-left:6px}
+  .closing{border:3px double var(--rule);padding:18px;background:#fbf8f0}
+  footer{border-top:6px solid var(--rule);margin-top:40px;padding-top:10px;font-family:var(--mono);font-size:.75rem;color:var(--ink-2);text-align:center}
+  .hidden{display:none}
+  .err{color:var(--stamp);font-family:var(--mono);font-size:.82rem;margin-top:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="mast">
+    <div class="kicker">Wonder Valley, USA · Humanity's Last Resort</div>
+    <h1>The Wonder Valley Catalog</h1>
+    <div class="tag">Access to futures</div>
+  </header>
+  <div class="meta"><span id="vol">Volume 002</span><span id="season"></span><span id="clock" class="stamp">By invitation</span></div>
+
+  <!-- THE GATE -->
+  <section id="gate" class="panel">
+    <h2>Members, this way</h2>
+    <p class="small">The Catalog is for the valley's registry. Enter the name the valley keeps for you, and your word if you set one.</p>
+    <label class="small" for="gname">Your kept name</label>
+    <input id="gname" type="text" autocomplete="off">
+    <label class="small" for="gword">Your word (if you set one)</label>
+    <input id="gword" type="password" autocomplete="off">
+    <button id="gbtn">Open the catalog</button>
+    <div id="gerr" class="err hidden"></div>
+    <p class="small" style="margin-top:12px">Not in the registry yet? <a id="toResident" href="resident.html?door=catalog-002">The Resident is taking interviews.</a> Then come back to the same invitation.</p>
+  </section>
+
+  <!-- BEFORE IT OPENS -->
+  <section id="before" class="panel hidden">
+    <h2>Not open yet</h2>
+    <p id="beforeText"></p>
+  </section>
+
+  <!-- THE VOLUME -->
+  <main id="volume" class="hidden">
+    <div id="entries" class="cols"></div>
+
+    <section class="panel" id="orderPanel">
+      <h2>The Order Desk</h2>
+      <p class="small">Nine lines about the country you'd want to live in. Skip any line; stop anytime; nothing is kept unless you say "pack it."</p>
+      <div id="chat" class="chat hidden"></div>
+      <div id="ring"><button id="ringBtn">Ring the bell</button></div>
+      <div id="reply" class="row hidden"><input id="say" type="text" placeholder="your answer"><button id="sayBtn">Send</button></div>
+      <div id="cerr" class="err hidden"></div>
+    </section>
+
+    <section class="panel">
+      <h2>The Keepsake desk</h2>
+      <p>Once your order is packed: <a href="catalog-keepsake.html">print The Keepsake Box</a>. One card per line, and a box to fold.</p>
+    </section>
+
+    <section class="panel vote" id="votePanel">
+      <h2 id="voteQ">Where should Volume 003 go?</h2>
+      <div id="voteOpts"></div>
+      <button id="voteBtn">Cast my one vote</button>
+      <p class="small" style="margin-top:8px">One vote each, and it's final. Nobody, including us, can see who chose what. The tally appears here after the volume closes.</p>
+      <div id="vmsg" class="small" style="margin-top:6px"></div>
+    </section>
+
+    <section class="panel hidden" id="causePanel">
+      <h2>This volume's cause</h2>
+      <p id="causeWhy"></p>
+      <div class="access"><b>ACCESS</b><div><a id="causeLink" rel="noopener"></a></div></div>
+      <p class="small" style="margin-top:8px">A plain link. Nothing here handles money, ever.</p>
+    </section>
+  </main>
+
+  <!-- AFTER IT CLOSES -->
+  <section id="closed" class="hidden">
+    <div class="closing">
+      <h2 id="closingTitle"></h2>
+      <p id="closingBody"></p>
+    </div>
+    <div class="panel tally">
+      <h2 id="tallyQ">Where Volume 003 goes</h2>
+      <div id="tally"></div>
+    </div>
+  </section>
+
+  <footer>This catalog does not officially exist. Nothing in it is for sale. Borrow anything.</footer>
+</div>
+<script>
+(function(){
+  "use strict";
+  var VOL = "volume-002";
+  var $ = function(id){ return document.getElementById(id); };
+  var creds = { name: "", word: "" };
+  var view = null;
+  var history = [];
+
+  function store(k, v){ try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} }
+  function read(k){ try { return localStorage.getItem(k) || ""; } catch (e) { return ""; } }
+  function show(id, on){ $(id).classList.toggle("hidden", !on); }
+  function el(tag, text, cls){ var e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; }
+  function fmtDay(iso){ if (!iso) return ""; var d = new Date(iso + "T12:00:00Z"); return d.toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric", timeZone: "UTC" }); }
+
+  function post(path, body){
+    return fetch(path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+      .then(function(r){ return r.json().catch(function(){ return {}; }).then(function(j){ return { status: r.status, body: j }; }); });
+  }
+
+  // render(view) draws whatever the server says the date allows — nothing more.
+  function render(v){
+    view = v;
+    show("gate", false);
+    $("season").textContent = v.season || "";
+    $("vol").textContent = v.volume || "Volume 002";
+    if (v.state === "before"){
+      $("clock").textContent = "Opens " + fmtDay(v.opens);
+      $("beforeText").textContent = "Volume 002 opens by itself on " + fmtDay(v.opens) + ", and stays open for thirty days. Come back then — your invitation still works.";
+      show("before", true); return;
+    }
+    if (v.state === "closed"){
+      $("clock").textContent = "Closed";
+      $("closingTitle").textContent = v.closing.title;
+      $("closingBody").textContent = v.closing.body;
+      $("tallyQ").textContent = v.vote.question;
+      var total = 0, t = v.tally || {};
+      Object.keys(t).forEach(function(k){ total += t[k]; });
+      $("tally").innerHTML = "";
+      v.vote.options.forEach(function(o){
+        var n = t[o.id] || 0, row = el("div", o.label + " — " + n);
+        var bar = el("span", null, "bar"); bar.style.width = (total ? Math.round(160 * n / total) : 0) + "px";
+        row.appendChild(bar); $("tally").appendChild(row);
+      });
+      show("closed", true); return;
+    }
+    // open
+    $("clock").textContent = (v.days_left === 0 ? "Last day" : v.days_left + " days left") + " · closes " + fmtDay(v.closes);
+    var box = $("entries"); box.innerHTML = "";
+    (v.entries || []).forEach(function(e){
+      var it = el("article", null, "item");
+      it.appendChild(el("h2", e.title));
+      String(e.body || "").split(/\n\n+/).forEach(function(p){ it.appendChild(el("p", p)); });
+      if (e.access && e.access.length){
+        var a = el("div", null, "access"); a.appendChild(el("b", "ACCESS"));
+        e.access.forEach(function(x){ var d = el("div"); var l = el("a", x.label); l.href = x.url; l.rel = "noopener"; d.appendChild(l); a.appendChild(d); });
+        it.appendChild(a);
+      }
+      box.appendChild(it);
+    });
+    $("voteQ").textContent = v.vote.question;
+    var opts = $("voteOpts"); opts.innerHTML = "";
+    v.vote.options.forEach(function(o){
+      var lab = el("label"); var r = document.createElement("input"); r.type = "radio"; r.name = "v"; r.value = o.id;
+      lab.appendChild(r); lab.appendChild(document.createTextNode(o.label)); opts.appendChild(lab);
+    });
+    if (v.vote.voted){ $("voteBtn").disabled = true; $("vmsg").textContent = "Your vote is in. Thank you."; }
+    if (v.cause && v.cause.url){
+      $("causeWhy").textContent = v.cause.why || v.cause.name;
+      $("causeLink").textContent = v.cause.name; $("causeLink").href = v.cause.url;
+      show("causePanel", true);
+    }
+    show("volume", true);
+  }
+  window.__catalogRender = render; // for local verification with a stubbed view
+
+  function open(name, word){
+    creds = { name: name, word: word };
+    $("gerr").textContent = ""; show("gerr", false);
+    post("/api/catalog/" + VOL, creds).then(function(r){
+      if (r.status === 403){ $("gerr").textContent = "The valley doesn't have that name and word. Check them, or start with the Resident."; show("gerr", true); show("gate", true); return; }
+      if (r.status !== 200){ $("gerr").textContent = "The catalog didn't answer just now. Try again in a moment."; show("gerr", true); return; }
+      store("wv_name", name); store("wv_word", word);
+      render(r.body);
+    }).catch(function(){ $("gerr").textContent = "The catalog didn't answer just now. Try again in a moment."; show("gerr", true); });
+  }
+
+  function say(text){
+    if (!text) return;
+    history.push({ role: "user", content: text });
+    var chat = $("chat"); show("chat", true); show("ring", false); show("reply", true);
+    chat.appendChild(el("div", text, "msg you"));
+    $("sayBtn").disabled = true;
+    post("/api/journey/" + (view && view.questionnaire || "catalog-002") + "/advance", { messages: history, name: creds.name, word: creds.word })
+      .then(function(r){
+        $("sayBtn").disabled = false;
+        if (r.status !== 200 || !r.body.reply){ $("cerr").textContent = "The desk didn't answer. Try once more."; show("cerr", true); history.pop(); return; }
+        show("cerr", false);
+        history.push({ role: "assistant", content: r.body.reply });
+        chat.appendChild(el("div", r.body.reply, "msg desk"));
+        chat.scrollTop = chat.scrollHeight;
+      })
+      .catch(function(){ $("sayBtn").disabled = false; history.pop(); $("cerr").textContent = "The desk didn't answer. Try once more."; show("cerr", true); });
+  }
+
+  $("gbtn").addEventListener("click", function(){ open($("gname").value, $("gword").value); });
+  $("gword").addEventListener("keydown", function(e){ if (e.key === "Enter") open($("gname").value, $("gword").value); });
+  $("ringBtn").addEventListener("click", function(){ say("Hello — I'd like to place an order."); });
+  $("sayBtn").addEventListener("click", function(){ var v = $("say").value.trim(); $("say").value = ""; say(v); });
+  $("say").addEventListener("keydown", function(e){ if (e.key === "Enter"){ var v = $("say").value.trim(); $("say").value = ""; say(v); } });
+  $("voteBtn").addEventListener("click", function(){
+    var c = document.querySelector('input[name="v"]:checked');
+    if (!c){ $("vmsg").textContent = "Pick one first."; return; }
+    $("voteBtn").disabled = true;
+    post("/api/catalog/" + VOL + "/vote", { name: creds.name, word: creds.word, choice: c.value }).then(function(r){
+      var s = r.body && r.body.status;
+      $("vmsg").textContent = s === "counted" ? "Counted. Thank you." : s === "already-voted" ? "You've already voted — one each, and it's final." : "The vote didn't go through. Try again.";
+      if (s !== "counted" && s !== "already-voted") $("voteBtn").disabled = false;
+    });
+  });
+
+  var sn = read("wv_name");
+  if (sn){ $("gname").value = sn; open(sn, read("wv_word")); }
+})();
+</script>
+</body>
+</html>

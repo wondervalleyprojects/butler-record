@@ -1,0 +1,78 @@
+{
+  "note": "Ecosystems v1 — generated from platform/ECOSYSTEMS.md (the canon). A SoCal table now, a PLANETARY SHAPE forever: nothing in this format knows about California; planetary is reached by ADDING ROWS, never migrating. Each `fact` is DRAFT prose (founder's voice pass owed) but carries one CHECKABLE hydrological fact — the honest-alien trust-form applied to geography. `cities` are lowercased match keywords for the registration lookup; no gazetteer, no geolocation, no coordinates. The graceful-no counter (party.mts) is the growth signal: refusals by region earn next season's rows.",
+  "plain_question": "Where does your water come from?",
+  "table": [
+    {
+      "id": "la-river",
+      "anchor_name": "The LA River",
+      "blurb": "San Fernando Valley, downtown, Long Beach",
+      "macro": "South Coast",
+      "meso": "Los Angeles River Watershed",
+      "fact": "DRAFT: The LA River runs 51 miles from the mountains to Long Beach — an exorheic system: your water reaches the sea.",
+      "cities": ["los angeles", "san fernando", "sherman oaks", "van nuys", "glendale", "arroyo seco", "pasadena", "downtown", "long beach", "burbank", "north hollywood", "studio city", "silver lake", "echo park"]
+    },
+    {
+      "id": "san-gabriel-river",
+      "anchor_name": "The San Gabriel River",
+      "blurb": "Azusa, Covina, Whittier Narrows, Coyote Creek",
+      "macro": "South Coast",
+      "meso": "San Gabriel River Watershed",
+      "fact": "DRAFT: The San Gabriel drains the front range through the Whittier Narrows — the one gap where two watersheds nearly touch.",
+      "cities": ["azusa", "covina", "west covina", "whittier", "el monte", "baldwin park", "downey", "norwalk", "cerritos", "pico rivera", "glendora", "duarte"]
+    },
+    {
+      "id": "santa-monica-bay",
+      "anchor_name": "Santa Monica Bay",
+      "blurb": "Malibu, the Westside, Ballona Creek, the South Bay",
+      "macro": "South Coast",
+      "meso": "Santa Monica Bay / Ballona",
+      "fact": "DRAFT: Ballona Creek is now mostly storm drain — rain that once spread across a marsh runs to the bay in an afternoon.",
+      "cities": ["malibu", "santa monica", "west la", "westside", "culver city", "venice", "ballona", "el segundo", "manhattan beach", "redondo", "hermosa", "torrance", "south bay", "marina del rey", "playa"]
+    },
+    {
+      "id": "santa-ana-river",
+      "anchor_name": "The Santa Ana River",
+      "blurb": "the Inland Empire, Chino, Riverside, OC's coastal plain",
+      "macro": "South Coast",
+      "meso": "Santa Ana River Watershed",
+      "fact": "DRAFT: The Santa Ana is the largest river of coastal Southern California — most years it sinks into the ground to recharge the aquifer before reaching the sea.",
+      "cities": ["san bernardino", "riverside", "chino", "ontario", "fontana", "rialto", "corona", "anaheim", "santa ana", "orange", "inland empire", "redlands", "colton", "moreno valley", "irvine"]
+    },
+    {
+      "id": "morongo-basin",
+      "anchor_name": "The Morongo Basin",
+      "blurb": "Wonder Valley, Twentynine Palms, Joshua Tree, Yucca Valley",
+      "macro": "Mojave Desert",
+      "meso": "Morongo Basin (closed groundwater)",
+      "fact": "DRAFT: A closed desert aquifer — endorheic. What rain falls here has nowhere to run; it stays in the ground under your feet.",
+      "cities": ["wonder valley", "twentynine palms", "29 palms", "twenty nine palms", "joshua tree", "yucca valley", "morongo", "landers", "flamingo heights", "pioneertown"]
+    },
+    {
+      "id": "antelope-valley",
+      "anchor_name": "The Antelope Valley",
+      "blurb": "Lancaster, Palmdale, the western Mojave",
+      "macro": "Mojave Desert",
+      "meso": "Antelope Valley",
+      "fact": "DRAFT: Another closed basin — its water drains inward to dry lakebeds, not to any sea.",
+      "cities": ["lancaster", "palmdale", "antelope valley", "quartz hill", "rosamond", "littlerock", "acton", "lake los angeles"]
+    },
+    {
+      "id": "mountain-headwaters",
+      "anchor_name": "The Mountains",
+      "blurb": "San Gabriels, San Bernardinos, Big Bear, Arrowhead (the headwaters)",
+      "macro": "Transverse Ranges",
+      "meso": "San Gabriel / San Bernardino Mountains",
+      "fact": "DRAFT: You live at the headwaters — the snowmelt from your ridgelines is the same water the rivers below drink.",
+      "cities": ["big bear", "arrowhead", "lake arrowhead", "wrightwood", "crestline", "running springs", "mount baldy", "green valley lake", "blue jay"]
+    },
+    {
+      "id": "peninsular-ranges",
+      "anchor_name": "The Inland Ranges",
+      "blurb": "Idyllwild, the San Jacintos, the Santa Anas",
+      "macro": "Peninsular Ranges",
+      "meso": "San Jacinto / Santa Ana Mountains",
+      "fact": "DRAFT: These ranges wring rain from the coastal air, then cast a dry shadow east — the mountains decide who gets water.",
+      "cities": ["idyllwild", "san jacinto", "hemet", "anza", "mountain center", "pine cove", "aguanga"]
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+{
+  "id": "spoiler-emergency",
+  "slug": "spoiler-emergency",
+  "title": "The Spoiler Emergency",
+  "subtitle": "Your schedule is not universal law",
+  "category": "Fandom / modern etiquette",
+  "premise": "Someone posts a major finale spoiler less than a day after release and says anyone who cared should have watched immediately.",
+  "coreQuestion": "How long should spoiler protections last in the streaming era?",
+  "valuesInTension": [
+    "communal excitement vs courtesy",
+    "timeliness vs entitlement"
+  ],
+  "tags": [
+    "fandom",
+    "spoilers",
+    "etiquette"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "side": "prosecution",
+      "title": "Exhibit A",
+      "body": "The spoiler is explicit, unblurred, and unavoidable."
+    },
+    {
+      "id": "e2",
+      "side": "defense",
+      "title": "Defense Filing",
+      "body": "The poster says culture moves too fast for silence."
+    },
+    {
+      "id": "e3",
+      "side": "neutral",
+      "title": "Witness Statement",
+      "body": "A person with work obligations says they cared, but had a life."
+    },
+    {
+      "id": "e4",
+      "side": "neutral",
+      "title": "Cross Examination",
+      "body": "The court notes urgency is not a universal virtue."
+    },
+    {
+      "id": "e5",
+      "side": "neutral",
+      "title": "Public Reaction",
+      "body": "Comments become a war over schedule privilege."
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "premature-revelation",
+      "label": "Guilty of Premature Revelation"
+    },
+    {
+      "id": "acceptable-timing",
+      "label": "Acceptable Posting Window"
+    },
+    {
+      "id": "shared-fault-no-rules",
+      "label": "Shared Fault, No Common Rules"
+    }
+  ],
+  "draftedArguments": {
+    "prosecutor": [
+      "Courtesy lag is basic social hygiene.",
+      "A spoiler tag costs less than someone else’s finale."
+    ],
+    "defense": [
+      "Conversation has momentum; silence has limits.",
+      "Public culture cannot pause for every schedule."
+    ]
+  },
+  "spectatorReactions": [
+    "🚨 Tag your spoilers",
+    "📺 Not everyone watches at midnight",
+    "⚖️ Excitement needs manners"
+  ],
+  "canonicalVerdictId": "premature-revelation",
+  "canonicalVerdictClass": "Guilty of Premature Revelation",
+  "canonicalVerdictHeadline": "The finale aired. Civilization did not end.",
+  "canonicalVerdictRationale": "The defendant mistook personal immediacy for universal readiness.",
+  "sentence": "Sentenced to 30 days of spoiler tags."
+}

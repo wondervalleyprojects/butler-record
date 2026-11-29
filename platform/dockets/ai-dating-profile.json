@@ -1,0 +1,84 @@
+{
+  "id": "ai-dating-profile",
+  "slug": "ai-dating-profile",
+  "title": "The AI Dating Profile",
+  "subtitle": "Helpful tool or polished proxy?",
+  "category": "Tech / intimacy / ethics",
+  "premise": "Someone uses AI to heavily polish their dating bio and opening messages, then reveals this after matching.",
+  "coreQuestion": "Is AI-written dating copy efficient self-expression or romantic fraud?",
+  "valuesInTension": [
+    "self-presentation vs authenticity",
+    "polish vs deception"
+  ],
+  "tags": [
+    "ai",
+    "dating",
+    "ethics"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "side": "prosecution",
+      "title": "Exhibit A",
+      "body": "The profile is unusually elegant and emotionally articulate."
+    },
+    {
+      "id": "e2",
+      "side": "prosecution",
+      "title": "Timeline",
+      "body": "Real chat tone is notably less luminous."
+    },
+    {
+      "id": "e3",
+      "side": "defense",
+      "title": "Defense Filing",
+      "body": "The defendant says AI helped express what they truly meant."
+    },
+    {
+      "id": "e4",
+      "side": "neutral",
+      "title": "Witness Statement",
+      "body": "The match says they wanted a person, not a polished proxy."
+    },
+    {
+      "id": "e5",
+      "side": "neutral",
+      "title": "Public Reaction",
+      "body": "Debate breaks out between “everyone edits” and “soul catfishing.”"
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "publicly-wrong-privately-understandable",
+      "label": "Publicly Wrong, Privately Understandable"
+    },
+    {
+      "id": "harmless-assistive-editing",
+      "label": "Harmless Assistive Editing"
+    },
+    {
+      "id": "romantic-fraud",
+      "label": "Romantic Misrepresentation"
+    }
+  ],
+  "draftedArguments": {
+    "prosecutor": [
+      "Editing is fine; impersonation by polish is not.",
+      "If your bio is authored by another mind, disclose early."
+    ],
+    "defense": [
+      "AI can translate intention, not replace identity.",
+      "People have always used tools to present themselves better."
+    ]
+  },
+  "spectatorReactions": [
+    "🤖 Assistance yes, disguise no",
+    "💬 The tone gap is the tell",
+    "⚖️ Disclose early, stay human"
+  ],
+  "canonicalVerdictId": "publicly-wrong-privately-understandable",
+  "canonicalVerdictClass": "Publicly Wrong, Privately Understandable",
+  "canonicalVerdictHeadline": "Assisted writing is not the crime. Misrepresentation is.",
+  "canonicalVerdictRationale": "Tools are permitted, but if the profile can hold a better conversation than the person, the gap becomes material.",
+  "sentence": "Released under condition of immediate human revision."
+}

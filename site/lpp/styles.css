@@ -1,0 +1,12 @@
+/* THE LAST POOL PARTY — design system entry point.
+   Synced from the founder's Claude Design project "The Last Pool Party Design System"
+  , Aug 20 2026. Files under tokens/ are VERBATIM
+   from that project so an upstream re-sync is a clean diff. Page-level web translation
+   (the flyer-on-a-phone-pole surface) lives in web.css, which is ours, not upstream. */
+@import "tokens/fonts.css";
+@import "tokens/colors.css";
+@import "tokens/typography.css";
+@import "tokens/space.css";
+@import "tokens/collision.css";
+@import "tokens/textures.css";
+@import "tokens/base.css";

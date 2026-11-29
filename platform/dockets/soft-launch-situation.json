@@ -1,0 +1,84 @@
+{
+  "id": "soft-launch-situation",
+  "slug": "soft-launch-situation",
+  "title": "The Soft Launch Situation",
+  "subtitle": "Private boundary or curated ambiguity?",
+  "category": "Dating / internet culture",
+  "premise": "After three months of serious dating, someone posts cropped vacation photos with a mystery hand while still flirting publicly and saying they are “just private.”",
+  "coreQuestion": "Is a soft launch harmless boundary-setting, or strategic emotional misrepresentation?",
+  "valuesInTension": [
+    "privacy vs signaling",
+    "sincerity vs image control"
+  ],
+  "tags": [
+    "dating",
+    "internet-culture",
+    "ambiguity"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "side": "prosecution",
+      "title": "Exhibit A",
+      "body": "The mystery hand appears in multiple vacation photos framed to invite speculation."
+    },
+    {
+      "id": "e2",
+      "side": "neutral",
+      "title": "Timeline",
+      "body": "Friends know the partner exists, but the feed does not."
+    },
+    {
+      "id": "e3",
+      "side": "defense",
+      "title": "Witness Statement",
+      "body": "The partner says they do not need a hard launch, but would like to not feel fictional."
+    },
+    {
+      "id": "e4",
+      "side": "defense",
+      "title": "Defense Filing",
+      "body": "The defendant argues public visibility creates pressure and interference."
+    },
+    {
+      "id": "e5",
+      "side": "neutral",
+      "title": "Public Reaction",
+      "body": "Followers identify the partner almost immediately."
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "technically-innocent-socially-liable",
+      "label": "Technically Innocent, Socially Liable"
+    },
+    {
+      "id": "clean-privacy-boundary",
+      "label": "Legitimate Privacy Boundary"
+    },
+    {
+      "id": "intentional-misrepresentation",
+      "label": "Intentional Emotional Misrepresentation"
+    }
+  ],
+  "draftedArguments": {
+    "prosecutor": [
+      "This is privacy cosplay with plausible deniability.",
+      "You can be private without turning your partner into an Easter egg."
+    ],
+    "defense": [
+      "Boundaries are not crimes.",
+      "Privacy is not deception just because people gossip."
+    ]
+  },
+  "spectatorReactions": [
+    "🫣 Soft-launch theater",
+    "📸 This is brand strategy",
+    "⚖️ Ambiguity is still a message"
+  ],
+  "canonicalVerdictId": "technically-innocent-socially-liable",
+  "canonicalVerdictClass": "Technically Innocent, Socially Liable",
+  "canonicalVerdictHeadline": "Technically private. Socially suspicious.",
+  "canonicalVerdictRationale": "No one is obligated to post a relationship, but strategic ambiguity is still communication with consequences.",
+  "sentence": "Ordered to either stop breadcrumbing or admit this is branding."
+}

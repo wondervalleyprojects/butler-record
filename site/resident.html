@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>The Resident — Wonder Valley, USA</title>
+<meta name="description" content="Speak with the resident of Wonder Valley.">
+<meta name="robots" content="noindex">
+<!-- Google tag (gtag.js) --> <script async src="https://www.googletagmanager.com/gtag/js?id=G-LFLWPR4JSZ"></script> <script> window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-LFLWPR4JSZ'); </script>
+<link rel="stylesheet" href="valley/tokens.css">
+<link rel="stylesheet" href="valley/valley.css">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { height: 100%; }
+  body {
+    background: var(--sky);
+    color: var(--ink);
+    font-family: var(--font-land);
+    line-height: 1.7;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  #sky { position: fixed; inset: 0; z-index: 0; pointer-events: none; opacity: 0.55; }
+  header {
+    position: relative; z-index: 2;
+    text-align: center;
+    padding: 1.2rem 1rem 0.8rem;
+  }
+  header a {
+    color: var(--faint);
+    text-decoration: none;
+    font-size: 0.7rem;
+    letter-spacing: 0.35em;
+    text-indent: 0.35em;
+    text-transform: uppercase;
+  }
+  header a:hover { color: var(--dim); }
+  #scroll {
+    position: relative; z-index: 1;
+    flex: 1;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 1.5rem 1.2rem 2rem;
+  }
+  #feed {
+    max-width: 32rem;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.3rem;
+  }
+  .r, .v { font-size: 1.02rem; animation: rise 0.9s ease both; }
+  .r { color: var(--ink); }
+  .v { color: var(--dim); text-align: right; font-style: italic; }
+  .r::before {
+    content: "the resident";
+    display: block;
+    font-size: 0.62rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--ember);
+    margin-bottom: 0.25rem;
+    font-style: normal;
+  }
+  .thinking { color: var(--faint); letter-spacing: 0.4em; animation: pulse 1.6s ease-in-out infinite; }
+  @keyframes rise { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+  @keyframes pulse { 0%,100% { opacity: 0.25; } 50% { opacity: 0.9; } }
+  form {
+    position: relative; z-index: 2;
+    display: flex;
+    gap: 0.6rem;
+    max-width: 32rem;
+    width: calc(100% - 2.4rem);
+    margin: 0 auto;
+    padding: 0.8rem 0 calc(1rem + env(safe-area-inset-bottom));
+    border-top: 1px solid #16181c;
+  }
+  textarea {
+    flex: 1;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #2a2c31;
+    color: var(--ink);
+    font-family: inherit;
+    font-size: 1rem;
+    padding: 0.5rem 0.2rem;
+    outline: none;
+    resize: none;
+    overflow-y: hidden;
+    line-height: 1.5;
+  }
+  textarea:focus { border-bottom-color: var(--ember); }
+  textarea::placeholder { color: var(--faint); font-style: italic; }
+  .card {
+    position: relative; z-index: 2;
+    text-align: center;
+    color: var(--faint);
+    font-size: 0.68rem;
+    font-style: italic;
+    letter-spacing: 0.06em;
+    padding: 0 1rem calc(0.8rem + env(safe-area-inset-bottom));
+  }
+  button {
+    background: none;
+    border: 1px solid var(--faint);
+    color: var(--dim);
+    font-family: inherit;
+    font-size: 0.72rem;
+    letter-spacing: 0.25em;
+    text-indent: 0.25em;
+    text-transform: uppercase;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    transition: border-color 0.3s, color 0.3s;
+  }
+  button:hover:enabled { border-color: var(--ember); color: var(--ember); }
+  button:disabled { opacity: 0.35; cursor: default; }
+</style>
+</head>
+<body>
+<canvas id="sky"></canvas>
+<header><a href="/">Wonder Valley, USA</a></header>
+<div id="scroll"><div id="feed"></div></div>
+<form id="f" autocomplete="off">
+  <textarea id="i" maxlength="4000" rows="1" placeholder="say something" aria-label="Your message"></textarea>
+  <button id="b" type="submit">speak</button>
+</form>
+<div class="card">A fiction, performed by something real. Ask it sincerely and it will tell you the truth.</div>
+
+<script>
+(function () {
+  // sparse stars
+  const c = document.getElementById('sky'), x = c.getContext('2d');
+  let W, H, stars = [];
+  function build() {
+    W = c.width = innerWidth * devicePixelRatio;
+    H = c.height = innerHeight * devicePixelRatio;
+    c.style.width = innerWidth + 'px'; c.style.height = innerHeight + 'px';
+    stars = Array.from({ length: Math.floor(innerWidth * innerHeight / 9000) }, () => ({
+      x: Math.random() * W, y: Math.random() * H,
+      r: (Math.random() * 0.8 + 0.2) * devicePixelRatio,
+      p: Math.random() * 6.28, s: 0.3 + Math.random()
+    }));
+  }
+  function frame(t) {
+    x.clearRect(0, 0, W, H);
+    for (const s of stars) {
+      x.globalAlpha = (0.5 + 0.5 * Math.sin(s.p + t * 0.001 * s.s)) * 0.7;
+      x.fillStyle = '#cfd6e4';
+      x.beginPath(); x.arc(s.x, s.y, s.r, 0, 7); x.fill();
+    }
+    x.globalAlpha = 1;
+    requestAnimationFrame(frame);
+  }
+  addEventListener('resize', build);
+  build(); requestAnimationFrame(frame);
+
+  // conversation
+  const feed = document.getElementById('feed');
+  const scroll = document.getElementById('scroll');
+  const form = document.getElementById('f');
+  const input = document.getElementById('i');
+  const btn = document.getElementById('b');
+  const history = [];
+
+  // Doorway provenance (plan 07): if the visitor arrived through a door
+  // (?door=<id> on this page's URL), carry it to the API so the Resident can
+  // greet them through it. The server ignores any id it doesn't recognize; no
+  // cookie, no storage, nothing kept unless the visitor chooses to be remembered.
+  const doorParam = new URLSearchParams(location.search).get('door');
+  const endpoint = '/api/resident' + (doorParam ? '?door=' + encodeURIComponent(doorParam) : '');
+
+  function add(cls, text) {
+    const d = document.createElement('div');
+    d.className = cls;
+    d.textContent = text;
+    feed.appendChild(d);
+    scroll.scrollTop = scroll.scrollHeight;
+    return d;
+  }
+
+  // THE OPENING. Kept free of any season, month or year, on purpose: the old
+  // line said "we weren't expecting anyone until the fall" and quietly went
+  // wrong the moment fall arrived (the founder caught it, September 25, 2026 —
+  // "it is the fall, so that no longer works"). A first sentence is the one
+  // piece of prose every visitor reads, and it must not have an expiry date.
+  // The mystery does the work instead of the calendar: the file said someone
+  // would come; it never said when. (Butler's hand — his voice pass welcome;
+  // tracked in the voice-pass queue.)
+  const opening = "We weren't expecting anyone. The file only said someone would come — it never said when. Before we begin: how did you find this place?";
+  add('r', opening);
+  history.push({ role: 'assistant', content: opening });
+
+  function grow() {
+    input.style.height = 'auto';
+    input.style.height = Math.min(input.scrollHeight, 140) + 'px';
+    input.style.overflowY = input.scrollHeight > 140 ? 'auto' : 'hidden';
+  }
+  input.addEventListener('input', grow);
+  input.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      form.requestSubmit();
+    }
+  });
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const text = input.value.trim();
+    if (!text || btn.disabled) return;
+    input.value = '';
+    grow();
+    add('v', text);
+    history.push({ role: 'user', content: text });
+    btn.disabled = true; input.disabled = true;
+    const dots = add('r thinking', '· · ·');
+    try {
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ messages: history })
+      });
+      const data = await res.json();
+      dots.remove();
+      const reply = data.reply || '…';
+      add('r', reply);
+      history.push({ role: 'assistant', content: reply });
+    } catch {
+      dots.remove();
+      add('r', 'Something between us and the tower. Try again.');
+    } finally {
+      btn.disabled = false; input.disabled = false; input.focus();
+    }
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+/* Base — the smallest possible reset, plus link colours so nothing renders browser-blue. */
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--surface);color:var(--text-body);font-family:var(--font-body);font-size:var(--fs-body);line-height:var(--lh-body);text-wrap:pretty;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{margin:0;font-family:var(--font-poster);font-weight:700;line-height:var(--lh-shout);letter-spacing:var(--ls-poster);text-transform:uppercase}
+h1{font-size:var(--fs-scream-2)}h2{font-size:var(--fs-shout)}h3{font-size:var(--fs-bark)}h4{font-size:var(--fs-lead)}
+p{margin:0 0 var(--s-3)}
+a{color:var(--link);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:2px}
+a:hover{color:var(--link-hover);background:var(--spot-2);text-decoration:none}
+a:active{transform:translate(1px,1px)}
+a:focus-visible{outline:3px solid var(--spot);outline-offset:2px}
+img{max-width:100%}
+hr{border:0;border-top:var(--stroke-poster) solid var(--rule);margin:var(--s-4) 0}
+::selection{background:var(--spot);color:var(--paper)}
+@media print{
+  body{background:#fff}
+  .no-print{display:none!important}
+  .fx-vhs{animation:none!important}
+  .fx-vhs::after{display:none!important}
+}

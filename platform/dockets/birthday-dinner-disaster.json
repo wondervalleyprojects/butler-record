@@ -1,0 +1,84 @@
+{
+  "id": "birthday-dinner-disaster",
+  "slug": "birthday-dinner-disaster",
+  "title": "The Birthday Dinner Disaster",
+  "subtitle": "Low-key invite, high-key invoice",
+  "category": "Friendship / etiquette",
+  "premise": "A “low-key birthday dinner” becomes an expensive outing where the host orders freely and expects an even split, including their own portion.",
+  "coreQuestion": "Who was wrong when a casual birthday dinner became a luxury group expense trap?",
+  "valuesInTension": [
+    "celebration vs coercion",
+    "generosity vs entitlement"
+  ],
+  "tags": [
+    "friendship",
+    "money",
+    "etiquette"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "side": "prosecution",
+      "title": "Exhibit A",
+      "body": "The invite described the event as “nothing crazy, just vibes.”"
+    },
+    {
+      "id": "e2",
+      "side": "prosecution",
+      "title": "Receipts",
+      "body": "Shared items were ordered without table-wide consent."
+    },
+    {
+      "id": "e3",
+      "side": "neutral",
+      "title": "Witness Statement",
+      "body": "One guest had tea and still owed an absurd amount."
+    },
+    {
+      "id": "e4",
+      "side": "defense",
+      "title": "Defense Filing",
+      "body": "The birthday host says covering the birthday person is normal."
+    },
+    {
+      "id": "e5",
+      "side": "neutral",
+      "title": "Public Reaction",
+      "body": "The group chat survives, but with visible spiritual damage."
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "guilty-ambush-hospitality",
+      "label": "Guilty of Ambush Hospitality"
+    },
+    {
+      "id": "shared-miscommunication",
+      "label": "Mutual Planning Failure"
+    },
+    {
+      "id": "birthday-immunity",
+      "label": "Birthday Privilege Prevails"
+    }
+  ],
+  "draftedArguments": {
+    "prosecutor": [
+      "You cannot call it low-key then serve a financial ambush.",
+      "Consent applies to both emotions and appetizers."
+    ],
+    "defense": [
+      "Birthday customs vary; nobody was forced to come.",
+      "Celebration sometimes means generosity without spreadsheets."
+    ]
+  },
+  "spectatorReactions": [
+    "💸 Split checks, not friendships",
+    "🧾 Justice for tea-only guests",
+    "🎂 Birthday is not a tax bracket"
+  ],
+  "canonicalVerdictId": "guilty-ambush-hospitality",
+  "canonicalVerdictClass": "Guilty of Ambush Hospitality",
+  "canonicalVerdictHeadline": "The birthday crown does not suspend economic reality.",
+  "canonicalVerdictRationale": "Birthday privilege is real. Surprise-fee monarchy is not.",
+  "sentence": "Sentenced to one year of itemized transparency."
+}

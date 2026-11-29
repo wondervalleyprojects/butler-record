@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Last Pool Party — Wonder Valley, USA</title>
+<meta name="description" content="One real challenge, one fun apocalypse, one night the whole world parties together. Host a backyard.">
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="lpp/styles.css">
+<link rel="stylesheet" href="lpp/web.css">
+<!-- Google tag (gtag.js) --> <script async src="https://www.googletagmanager.com/gtag/js?id=G-LFLWPR4JSZ"></script> <script> window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-LFLWPR4JSZ'); </script>
+</head>
+<body data-mode="announce">
+<div class="pole">
+
+  <div class="bar fx-vhs"><span>One night only &middot; Celebrate the End Times! &middot; Every backyard, the same sunset &middot; Free, still free &middot; One night only &middot; Celebrate the End Times! &middot; Every backyard, the same sunset &middot; Free, still free &middot; </span></div>
+
+  <div class="wrap wrap--narrow">
+    <div class="sheet sheet--tilt">
+      <span class="tape a"></span><span class="tape b"></span>
+
+      <div class="eyebrow">
+        <a class="chip" href="/" style="text-decoration:none">Wonder Valley, USA</a>
+        <span class="chip chip--spot" id="beat-chip">Horror season</span>
+        <span class="chip chip--open">All ages</span>
+      </div>
+
+
+      <p class="stack"><b>First there was the asteroid.</b><b>Then there was the ice.</b><b>And now &mdash; the part where we swim.</b></p>
+      <h1 class="scream">The Last<br>Pool Party</h1>
+      <div class="slab">Celebrate the End Times!</div>
+      <p class="stack" id="season-title" style="margin-top:14px"></p>
+      <p class="lede" id="challenge">&nbsp;</p>
+      <p class="lede" id="apoc" style="margin-top:8px"></p>
+
+      <div class="band">
+        <h2>The Night</h2>
+        <div class="clock" id="countdown"></div>
+        <div class="meta"><span id="nightdate"></span></div>
+      </div>
+
+      <div class="band">
+        <h2>Backyards registered</h2>
+        <div class="tally"><b id="count">0</b><span>and counting</span></div>
+        <ul class="roll" id="cities"></ul>
+      </div>
+
+      <div class="band">
+        <h2>The Setlist <span class="label label--quiet" id="setlist-note" style="display:inline">&mdash; the seed. Members build the rest.</span></h2>
+        <ol class="setlist" id="tracks"></ol>
+      </div>
+
+      <div class="band" id="bulletins-sec" style="display:none">
+        <h2>Transmissions from the DJ</h2>
+        <div id="bulletins"></div>
+      </div>
+
+      <div class="band">
+        <h2>Host one</h2>
+        <div class="cta">
+          <button class="btn" id="hostbtn">Host a backyard</button>
+          <a class="btn btn--alt" href="party-night.html" style="text-decoration:none">The night</a>
+        </div>
+
+        <div id="form" hidden>
+          <p class="lede">A backyard is for the registry. If the valley keeps your name, you can host one.</p>
+
+          <div class="field"><label for="f-name">Your kept name</label><input id="f-name" placeholder="the name the valley keeps"></div>
+          <div class="field"><label for="f-word">Your word, if you set one</label><input id="f-word" placeholder="optional"></div>
+          <div class="field"><label for="f-loc">Where is your backyard? We will tell you your ecosystem</label><input id="f-loc" placeholder="a city &mdash; Joshua Tree, Berlin, wherever you are"></div>
+          <div class="field"><label for="f-party">Name your party</label><input id="f-party" placeholder="optional"></div>
+          <div class="check"><input type="checkbox" id="f-show"><label for="f-show">Show my city on the public roll</label></div>
+
+          <div class="cta"><button class="btn" id="regbtn">Register my backyard</button></div>
+          <div class="msg" id="msg"></div>
+          <p class="lede">No name in the registry yet? <a href="resident.html">The Resident issues keys.</a></p>
+        </div>
+
+        <div class="burst shape-burst" style="margin:32px auto 0"><b>Free</b><b>Bring ice</b></div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="credits">One night &middot; every backyard &middot; the same sunset &middot; A Wonder Valley Projects presentation</div>
+</div>
+
+<script>
+(function(){
+  var SEASON = "dinosaur-zombies";
+  function esc(s){var d=document.createElement('div');d.textContent=s==null?'':String(s);return d.innerHTML;}
+  function $(id){return document.getElementById(id);}
+
+  // The two-mode arc is STRUCTURAL, not decorative: horror season is announce ink,
+  // the party itself is daylight. The beat flips the whole page.
+  function setMode(beat){
+    var b=(beat||'').toUpperCase();
+    var night=(b.indexOf('NIGHT')>=0||b.indexOf('RECORD')>=0);
+    document.body.setAttribute('data-mode',night?'night':'announce');
+    var chip=$('beat-chip');
+    if(beat)chip.textContent=night?b:'Horror season';
+  }
+
+  function renderCountdown(nightDate){
+    var wrap=$('countdown');wrap.innerHTML='';
+    if(!nightDate){$('nightdate').textContent='';return;}
+    var target=new Date(nightDate+'T20:00:00');
+    var now=new Date();
+    var diff=target-now;
+    if(diff<=0){wrap.innerHTML='<div><b>Tonight</b><span>the sun is going down</span></div>';}
+    else{
+      var days=Math.floor(diff/86400000);
+      var hrs=Math.floor((diff%86400000)/3600000);
+      wrap.innerHTML='<div><b>'+days+'</b><span>days</span></div><div><b>'+hrs+'</b><span>hours</span></div>';
+    }
+    var d=new Date(nightDate+'T12:00:00');
+    $('nightdate').textContent='The night · '+d.toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric',year:'numeric'});
+  }
+
+  function render(d){
+    $('season-title').textContent=d.title||'';
+    $('challenge').textContent=d.challenge||'';
+    $('apoc').textContent=d.apocalypse||'';
+    setMode(d.beat);
+    renderCountdown(d.night_date);
+    $('count').textContent=d.party_count||0;
+
+    var cl=$('cities');cl.innerHTML='';
+    (d.cities||[]).forEach(function(c){var li=document.createElement('li');li.textContent=c;cl.appendChild(li);});
+    if(!(d.cities||[]).length){cl.innerHTML='<li>No backyards yet. Be the first fire.</li>';}
+
+    // seed tracks pre-close; full setlist appears in the record view
+    var full=d.setlist&&d.setlist.length;
+    var tracks=full?d.setlist:(d.seed_tracks||[]);
+    $('setlist-note').innerHTML=full?'&mdash; the finished setlist, every backyard playing it.':'&mdash; the seed. Members build the rest.';
+    var tl=$('tracks');tl.innerHTML='';
+    tracks.forEach(function(t){var li=document.createElement('li');li.innerHTML='<b>'+esc(t.title)+'</b> &mdash; '+esc(t.artist)+(t.link?' · <a href="'+esc(t.link)+'">Listen</a>':'');tl.appendChild(li);});
+
+    if((d.bulletins||[]).length){
+      $('bulletins-sec').style.display='block';
+      var bw=$('bulletins');bw.innerHTML='';
+      d.bulletins.slice().reverse().forEach(function(b){
+        var el=document.createElement('div');el.className='bulletin';
+        el.innerHTML='<span class="beat">'+esc(b.beat)+' · '+esc((b.at||'').slice(0,10))+'</span>'+esc(b.body);
+        bw.appendChild(el);
+      });
+    }
+  }
+
+  fetch('/api/season/'+SEASON+'/public').then(function(r){return r.json();}).then(render).catch(function(){
+    $('challenge').textContent='The season is quiet right now. Check back soon.';
+  });
+
+  // hosting
+  $('hostbtn').addEventListener('click',function(){
+    var f=$('form');f.hidden=!f.hidden;
+    var sn=localStorage.getItem('wv_name');if(sn){$('f-name').value=sn;$('f-word').value=localStorage.getItem('wv_word')||'';}
+  });
+  $('regbtn').addEventListener('click',function(){
+    var body={name:$('f-name').value,word:$('f-word').value,location:$('f-loc').value,party_name:$('f-party').value,show_city:$('f-show').checked};
+    var msg=$('msg');msg.className='msg ok';msg.textContent='Registering…';
+    fetch('/api/season/'+SEASON+'/party',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
+      .then(function(r){return r.json().then(function(d){return{status:r.status,d:d};});})
+      .then(function(o){
+        var d=o.d;
+        if(o.status===403){msg.className='msg no';msg.innerHTML='The valley does not keep that name yet. <a href="resident.html">Meet the Resident first.</a>';return;}
+        if(d.status==='not-enlisting'){msg.className='msg no';msg.textContent=d.message;return;}
+        if(d.status==='not-this-time'){msg.className='msg no';msg.textContent=d.message;return;}
+        if(d.status==='registered'||d.status==='already-registered'){
+          localStorage.setItem('wv_name',body.name);localStorage.setItem('wv_word',body.word);
+          var e=d.ecosystem||{};
+          msg.className='msg ok';
+          msg.innerHTML='<b>Your backyard is registered.</b><br>'+esc(e.anchor_name||'')+'<br>'+esc(e.fact||'')+'<br><br>'+
+            'Your kit and the setlist unlock when the season reaches PREPARE. <a href="party-kit.html">The kit</a> · <a href="party-night.html">The night</a>';
+          return;
+        }
+        msg.className='msg no';msg.textContent=d.message||d.error||'Something went sideways. Try again in a minute.';
+      }).catch(function(){msg.className='msg no';msg.textContent='Could not reach the valley. Try again in a minute.';});
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,84 @@
+{
+  "id": "networking-extraction",
+  "slug": "networking-extraction",
+  "title": "The Networking Extraction",
+  "subtitle": "Mentorship or boundary-blind taking?",
+  "category": "Work / ambition / boundaries",
+  "premise": "A junior creative repeatedly asks for “quick advice,” but each meeting becomes unpaid consulting and contact extraction.",
+  "coreQuestion": "Was this networking, or disguised labor theft?",
+  "valuesInTension": [
+    "mentorship vs extraction",
+    "ambition vs reciprocity"
+  ],
+  "tags": [
+    "work",
+    "networking",
+    "boundaries"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "side": "prosecution",
+      "title": "Timeline",
+      "body": "“Can I pick your brain?” appears repeatedly over months."
+    },
+    {
+      "id": "e2",
+      "side": "prosecution",
+      "title": "Exhibit A",
+      "body": "“Quick coffee” runs far longer than promised."
+    },
+    {
+      "id": "e3",
+      "side": "defense",
+      "title": "Defense Filing",
+      "body": "The defendant argues networking is how the industry works."
+    },
+    {
+      "id": "e4",
+      "side": "neutral",
+      "title": "Witness Statement",
+      "body": "The mentor says they wanted to help, not become unpaid infrastructure."
+    },
+    {
+      "id": "e5",
+      "side": "neutral",
+      "title": "Public Reaction",
+      "body": "Everyone agrees networking is strange; fewer agree where the line is."
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "professional-parasitism",
+      "label": "Guilty of Professional Parasitism"
+    },
+    {
+      "id": "awkward-but-normal-networking",
+      "label": "Awkward but Normal Networking"
+    },
+    {
+      "id": "mentor-boundary-failure",
+      "label": "Mentor Boundary Failure"
+    }
+  ],
+  "draftedArguments": {
+    "prosecutor": [
+      "Repeated “quick asks” became unpaid labor by pattern.",
+      "Reciprocity is the line between mentoring and mining."
+    ],
+    "defense": [
+      "Early-career people often lack script and access.",
+      "Awkward asking is not automatically exploitation."
+    ]
+  },
+  "spectatorReactions": [
+    "☕ Quick coffee is never quick",
+    "🧠 Stop picking brains like fruit",
+    "⚖️ Offer value, don’t just extract"
+  ],
+  "canonicalVerdictId": "professional-parasitism",
+  "canonicalVerdictClass": "Guilty of Professional Parasitism",
+  "canonicalVerdictHeadline": "Aspiration is lawful. Extraction is not.",
+  "canonicalVerdictRationale": "The court recognizes hustle but finds repeated boundary-blind taking masked as admiration.",
+  "sentence": "Ordered to ask less and offer more."
+}

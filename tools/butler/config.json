@@ -1,0 +1,62 @@
+{
+  "_comment": "The operator's founder-owned numbers and paths (plan 08, ruling b). Keyed October 2, 2026 on his word ('Does the operator get keyed? I think yeah... Go for it, bro.' — response-067), which delegated the cadence and the prices. The CAPS spend from the same $25/month promise that runs the Resident; they are his to change.",
+
+  "models": {
+    "_comment": "model-tag -> model id. Only these two tags are pickable; FABLE-ONLY, OPUS, JAPHY and anything untagged are NEVER picked (defer-rather-than-dilute, mechanized). Verified against the Claude API model table, October 2, 2026.",
+    "HAIKU-OK": "claude-haiku-4-5",
+    "SONNET": "claude-sonnet-5-5",
+    "FABLE-ONLY": null
+  },
+
+  "model_options": {
+    "_comment": "Extra request fields per model. Sonnet 5.5 thinks by default; effort 'medium' is the API's own advice for multistep tool use. Haiku 4.5 rejects effort, so it gets none.",
+    "claude-haiku-4-5": {},
+    "claude-sonnet-5-5": { "output_config": { "effort": "medium" } }
+  },
+
+  "prices_usd_per_mtok": {
+    "_comment": "Dollars per MILLION tokens — verified October 2, 2026 against the Claude API pricing table (cached 2026-09-25). Cache writes are the 5-minute TTL rate (1.25x input); cache reads are 0.1x input. claude-sonnet-5 is listed because the RESIDENT runs on it — the same promise, read the same way. Re-verify before changing.",
+    "claude-haiku-4-5": { "input": 1.0, "output": 5.0, "cache_write_5m": 1.25, "cache_read": 0.1 },
+    "claude-sonnet-5-5": { "input": 2.0, "output": 10.0, "cache_write_5m": 2.5, "cache_read": 0.2 },
+    "claude-sonnet-5": { "input": 2.0, "output": 10.0, "cache_write_5m": 2.5, "cache_read": 0.2 }
+  },
+
+  "caps": {
+    "_comment": "THE BREAKER. At either cap the operator DEFERS: a one-line 'deferred: budget' ledger entry, clean exit, no model call. Inside a run, the loop stops before any turn that could cross per_run_usd. It can never decide its budget is worth exceeding (ruling b).",
+    "per_run_usd": 0.5,
+    "monthly_usd": 5.0,
+    "budget_promise_usd": 25.0
+  },
+
+  "limits": {
+    "_comment": "One cycle, bounded (ruling d). No run spawns another run.",
+    "wall_clock_ms": 600000,
+    "max_turns": 30,
+    "max_tokens_per_turn": 8000
+  },
+
+  "key_sources": {
+    "_comment": "Where a run looks for the key, in order — into memory only, never a file, never echoed (tools/butler/key.mjs). 'netlify-vault' borrows the Resident's own key from the Netlify env vault through his logged-in CLI, so the key keeps living in exactly one place. Remove it from this list to make the operator wait for a key of its own.",
+    "order": ["env", "keychain", "netlify-vault"]
+  },
+
+  "cadence": {
+    "_comment": "Weekly, inside the Monday patrol (the slot the README recommended twice; he delegated the choice). The patrol runs `node tools/butler/operator.mjs` right after its snapshot, on a clean tree, then reads what the operator wrote. The operator never schedules itself.",
+    "where": "wonder-valley-patrol, step 0b",
+    "how_often": "weekly"
+  },
+
+  "paths": {
+    "ledger": "operations/BUTLER_LEDGER.md",
+    "ranger_log": "RANGER_LOG.md",
+    "bulletin": "operations/RESOURCES.md",
+    "ritual": "operations/CLOSING_RITUAL.md",
+    "backlog": "operations/BACKLOG.md",
+    "rounds": "tools/butler/ROUNDS.md",
+    "walks": "operations/walks",
+    "digest_index": "operations/offerings-digest/INDEX.md",
+    "plans_readme": "plans/README.md",
+    "goals": "plans/GOALS.md",
+    "constitution": "CLAUDE.md"
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "id": "prestige-movie-baby",
+  "slug": "prestige-movie-baby",
+  "title": "The Prestige Movie Baby",
+  "subtitle": "Shared space, shared consequences",
+  "category": "Public etiquette / absurd modern life",
+  "premise": "A couple brings a crying baby to a three-hour adult evening film and reacts defensively when others show frustration.",
+  "coreQuestion": "Is it acceptable to bring a crying baby to a serious adult evening film?",
+  "valuesInTension": [
+    "public inclusion vs shared experience",
+    "empathy vs disruption"
+  ],
+  "tags": [
+    "etiquette",
+    "public-space",
+    "parenting"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "side": "prosecution",
+      "title": "Exhibit A",
+      "body": "The runtime and showtime made the disruption risk obvious."
+    },
+    {
+      "id": "e2",
+      "side": "neutral",
+      "title": "Witness Statement",
+      "body": "A viewer missed a major plot turn during the crying."
+    },
+    {
+      "id": "e3",
+      "side": "defense",
+      "title": "Defense Filing",
+      "body": "The couple argues parents are unfairly excluded from public life."
+    },
+    {
+      "id": "e4",
+      "side": "neutral",
+      "title": "Cross Examination",
+      "body": "The court agrees in principle, but not in this circumstance."
+    },
+    {
+      "id": "e5",
+      "side": "neutral",
+      "title": "Public Reaction",
+      "body": "Theater discourse becomes a referendum on civilization."
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "reckless-communal-disregard",
+      "label": "Guilty of Reckless Communal Disregard"
+    },
+    {
+      "id": "shared-tolerance-required",
+      "label": "Shared Tolerance Required"
+    },
+    {
+      "id": "theater-overreaction",
+      "label": "Theater Overreaction"
+    }
+  ],
+  "draftedArguments": {
+    "prosecutor": [
+      "Inclusion is not license for foreseeable disruption.",
+      "Shared experiences require reciprocal consideration."
+    ],
+    "defense": [
+      "Parents should not be exiled from culture.",
+      "Public spaces include imperfect humans and imperfect moments."
+    ]
+  },
+  "spectatorReactions": [
+    "🎬 Not every screening is baby-compatible",
+    "🍼 Inclusion yes, mismatch no",
+    "⚖️ Empathy needs context"
+  ],
+  "canonicalVerdictId": "reckless-communal-disregard",
+  "canonicalVerdictClass": "Guilty of Reckless Communal Disregard",
+  "canonicalVerdictHeadline": "Parenthood is not a diplomatic immunity card.",
+  "canonicalVerdictRationale": "Family inclusion matters, but not at the cost of predictably ruining a collective experience.",
+  "sentence": "Sentenced to matinees and discernment."
+}

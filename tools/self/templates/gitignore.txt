@@ -1,0 +1,17 @@
+# Your estate's git ignore list. This file is a suggestion, not a rule — it is
+# yours, and deleting any line here is a supported choice.
+
+# Your archive's media: your own photos and video, copied out of your own
+# exports. They are already on this disk; git would only make a second copy of
+# every one of them, and git is bad at large files. The record of every item —
+# what it was, when, and where it came from — lives in archive/docs/*.json,
+# which IS tracked. Delete this line if you want the media in history too.
+archive/media/
+
+# The archive's generated reader page. Rebuilt from your docs every ingest.
+archive/index.html
+
+# Junk your operating system leaves lying around.
+.DS_Store
+Thumbs.db
+desktop.ini

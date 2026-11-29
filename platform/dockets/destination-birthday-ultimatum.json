@@ -1,0 +1,84 @@
+{
+  "id": "destination-birthday-ultimatum",
+  "slug": "destination-birthday-ultimatum",
+  "title": "The Destination Birthday Ultimatum",
+  "subtitle": "Optional in theory, mandatory in emotion",
+  "category": "Friendship / money / status",
+  "premise": "A birthday trip is framed as optional but includes flights, matching outfits, prepaid dinners, and fallout when friends decline.",
+  "coreQuestion": "When does a birthday trip become a soft-hostage situation?",
+  "valuesInTension": [
+    "celebration vs obligation",
+    "friendship vs budget reality"
+  ],
+  "tags": [
+    "friendship",
+    "travel",
+    "money"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "side": "prosecution",
+      "title": "Exhibit A",
+      "body": "“No pressure” is followed by a highly specific itinerary."
+    },
+    {
+      "id": "e2",
+      "side": "prosecution",
+      "title": "Timeline",
+      "body": "The trip is announced with limited lead time."
+    },
+    {
+      "id": "e3",
+      "side": "neutral",
+      "title": "Witness Statement",
+      "body": "One friend says love does not cancel rent."
+    },
+    {
+      "id": "e4",
+      "side": "defense",
+      "title": "Defense Filing",
+      "body": "The planner says real friends make effort."
+    },
+    {
+      "id": "e5",
+      "side": "neutral",
+      "title": "Public Reaction",
+      "body": "Everyone gets evasive to avoid being cast as the villain."
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "emotional-surge-pricing",
+      "label": "Guilty of Emotional Surge Pricing"
+    },
+    {
+      "id": "reasonable-group-expectation",
+      "label": "Reasonable Group Expectation"
+    },
+    {
+      "id": "collective-overreaction",
+      "label": "Collective Overreaction"
+    }
+  ],
+  "draftedArguments": {
+    "prosecutor": [
+      "Emotional leverage is still leverage.",
+      "“Optional” means no social penalty for no."
+    ],
+    "defense": [
+      "Big milestones reasonably ask for effort.",
+      "Expectation is not coercion by default."
+    ]
+  },
+  "spectatorReactions": [
+    "✈️ Optional should mean optional",
+    "💳 Love doesn’t cover airfare",
+    "⚖️ Celebration ≠ obligation"
+  ],
+  "canonicalVerdictId": "emotional-surge-pricing",
+  "canonicalVerdictClass": "Guilty of Emotional Surge Pricing",
+  "canonicalVerdictHeadline": "Chosen family is not a payment plan.",
+  "canonicalVerdictRationale": "Celebration is legitimate; moral pressure tied to financial refusal is not.",
+  "sentence": "Ordered to have one local birthday and reflect."
+}

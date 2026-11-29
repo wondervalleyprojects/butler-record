@@ -1,0 +1,36 @@
+[build]
+  publish = "site"
+
+# DOMAIN DOORS — each owned name opens on its land's page.
+# Inert until the domain is aliased to this site in Netlify settings AND its DNS
+# points here; the founder's alias flip is the per-land launch switch.
+# BACKLOG 1i.
+#
+# force = true IS LOAD-BEARING (found broken 2026-09-25, in production, by the
+# founder looking at a blank page). Netlify serves an existing static file in
+# preference to a rewrite that is not forced — and `/` always exists as
+# index.html — so without force every one of these doors silently served the
+# homepage instead of its land. The August rehearsal only ever checked that this
+# block was PRESENT in the file; presence is not firing. Never again: the test
+# is `curl --resolve <name>:443:<site-ip>` against production, asserting the
+# LAND's title comes back, and it lives in tools/probe/doors.mjs.
+[[redirects]]
+  from = "https://lastpoolparty.com/"
+  to = "/party.html"
+  status = 200
+  force = true
+[[redirects]]
+  from = "https://www.lastpoolparty.com/"
+  to = "/party.html"
+  status = 200
+  force = true
+[[redirects]]
+  from = "https://koboware.com/"
+  to = "/koboware.html"
+  status = 200
+  force = true
+[[redirects]]
+  from = "https://www.koboware.com/"
+  to = "/koboware.html"
+  status = 200
+  force = true

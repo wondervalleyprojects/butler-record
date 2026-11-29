@@ -1,0 +1,84 @@
+{
+  "id": "group-chat-exile",
+  "slug": "group-chat-exile",
+  "title": "The Group Chat Exile",
+  "subtitle": "Necessary boundary, messy execution",
+  "category": "Friendship / digital behavior",
+  "premise": "A chaotic friend is removed from the group chat without direct notice and discovers the exile through brunch photos.",
+  "coreQuestion": "Was removal accountability, avoidance, or cowardice?",
+  "valuesInTension": [
+    "peacekeeping vs exclusion",
+    "honesty vs convenience"
+  ],
+  "tags": [
+    "group-chat",
+    "conflict",
+    "boundaries"
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "side": "defense",
+      "title": "Timeline",
+      "body": "The removed friend repeatedly derailed plans and turned small issues into emotional trials."
+    },
+    {
+      "id": "e2",
+      "side": "prosecution",
+      "title": "Exhibit A",
+      "body": "Nobody informed them directly of the removal."
+    },
+    {
+      "id": "e3",
+      "side": "neutral",
+      "title": "Witness Statement",
+      "body": "One friend says they were exhausted, not malicious."
+    },
+    {
+      "id": "e4",
+      "side": "defense",
+      "title": "Defense Filing",
+      "body": "Another argues the exile was necessary for group survival."
+    },
+    {
+      "id": "e5",
+      "side": "neutral",
+      "title": "Public Reaction",
+      "body": "The removed friend begins posting about betrayal and closure."
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "mixed-responsibility",
+      "label": "Mixed Responsibility"
+    },
+    {
+      "id": "exile-fully-justified",
+      "label": "Exile Fully Justified"
+    },
+    {
+      "id": "cowardly-group-conduct",
+      "label": "Cowardly Group Conduct"
+    }
+  ],
+  "draftedArguments": {
+    "prosecutor": [
+      "You wanted peace but chose secrecy over honesty.",
+      "Accountability without direct communication is just theater."
+    ],
+    "defense": [
+      "Boundaries are valid even when imperfectly executed.",
+      "The group chose survival over another spiral."
+    ]
+  },
+  "spectatorReactions": [
+    "📵 Silent removal is still a message",
+    "🥴 Everyone needs mediation",
+    "⚖️ Necessary but messy"
+  ],
+  "canonicalVerdictId": "mixed-responsibility",
+  "canonicalVerdictClass": "Mixed Responsibility",
+  "canonicalVerdictHeadline": "The defendant was difficult. The method was worse.",
+  "canonicalVerdictRationale": "The boundary was understandable; the process was procedurally shabby.",
+  "sentence": "Remanded for one brutally honest but respectful conversation."
+}

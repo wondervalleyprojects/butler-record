@@ -1,0 +1,129 @@
+{
+  "id": "last-pool-party",
+  "title": "The Last Pool Party — Host Kit, Season One",
+  "draft": "DRAFT — founder co-design required. Every prose field is a scaffold in Butler's hand, written TO the filled canon (operations/for-japhy/POOL_PARTY_CANON.md): the Transdimensional DJ's voice, Dinosaur Zombies, Celebrate the End Times! Still open: the final lever text (co-design) and the toast edit. The kit is print-at-home — a party ships as low as a file. Unlocks at the PREPARE beat for registered hosts only. Do not link publicly until the founder's voice pass.",
+  "runbook": {
+    "title": "How to run the night (one page)",
+    "steps": [
+      "Days before — invite your people (the cards below). Tell them it's a pool party for the end of the world, and they should come anyway. No tickets. No cover. No sponsor's name on anything.",
+      "Pick the water. A pool, a kiddie pool, a hose, a bowl of ice and drinks. The pool is a wish, not a requirement.",
+      "Set the light. String one line of lights low. Leave the far corners dark — that's where the dinosaurs are.",
+      "Contribute your track to the global setlist before the night (one per backyard). On the night, everyone plays the same finished setlist — London and Tokyo hitting the same crescendo at their own local hour.",
+      "When the sun starts to go, gather everyone. Read the toast aloud. The last four words are shouted in every backyard on Earth as its own sun goes down.",
+      "Then talk about the real thing (the lever card). Decide, as a backyard, one thing your ecosystem can actually do. Write down what you decided — that's your testimony.",
+      "Party until the dinosaurs win or the sun comes back. Celebrate the End Times."
+    ]
+  },
+  "invitations": {
+    "title": "Fill-in invitation cards",
+    "cards": [
+      "You are invited to THE LAST POOL PARTY. The dead things under our feet are rising. We're throwing a party about it. ____ (your backyard), ____ (the date), sundown. Bring water and a good attitude.",
+      "The oil ran out of patience. The dinosaurs came back for it. Come celebrate the end times with us — ____, ____. Wear something you can swim in.",
+      "One night. Every backyard on Earth. The same setlist. The same toast at your own sunset. Ours is at ____. Be there."
+    ]
+  },
+  "decorations": {
+    "title": "Print-at-home decorations",
+    "signage": [
+      "THE LAST POOL PARTY (banner)",
+      "CELEBRATE THE END TIMES! (banner)",
+      "BEWARE OF ZOMBIE DINOSAURS (yard sign)",
+      "THIS WAY TO THE END OF THE WORLD → (arrow)",
+      "LIFEGUARD ON DUTY (THE DJ HAS SEEN EVERY ENDING) (poolside sign)"
+    ],
+    "note": "Text-first and print-friendly on any home printer, black on white — and designed to stay readable after a photocopier has had it."
+  },
+  "spatial_template": {
+    "title": "Lay out your backyard (from the event-design research)",
+    "body": "Three zones. THE WATER at the center (pool, kiddie pool, hose). THE LIGHT ring around it, kept low. THE DARK EDGE beyond — unlit, where the story lives. Keep a clear path from the door to the water so no one crosses a dim hazard in the dark. One quiet corner, away from the speakers, for anyone who needs it."
+  },
+  "accessibility": {
+    "title": "Access checklist (nobody left at the gate)",
+    "items": [
+      "A firm, level path from the street to the water — no lawn-only route in the dark.",
+      "Light every step, threshold, and cord run; flag anything a person could trip on.",
+      "A quiet zone away from the music for anyone who needs a break from the sound.",
+      "Say plainly on the invite what the space is like (stairs? gravel? seating?) so people can choose well.",
+      "Water and shade/warmth for people who aren't swimming."
+    ]
+  },
+  "rain_or_shine": {
+    "title": "The party never cancels — it moves inside",
+    "body": "Bad weather, no yard, cold snap? The Last Pool Party moves indoors and loses nothing. A bowl of water on the table is the pool. The setlist plays the same. The toast is read at your sunset whether you can see the sun or not. The whole point is that it happens — one night, everywhere, no matter what."
+  },
+  "toast": {
+    "title": "The sunset toast (read aloud when the sun goes)",
+    "body": "Raise whatever's in your hand. The sun is leaving us — it left Tokyo hours ago, it reaches the Mojave soon — and in every backyard it abandons, someone is saying these same words. We were told the world would end. It keeps not ending. The dead things under our feet rose up hungry tonight, and we answered with a pool party. So here's to the only timeline where we get it right — this one. To the backyard. To the neighbors. To the whole sublime, unfinished world: CELEBRATE THE END TIMES!",
+    "note": "The last four words synchronize the planet — every backyard shouting the slogan as its own sun goes down. Swap 'the dead things under our feet' each season; the rest is evergreen."
+  },
+  "lever_card": {
+    "title": "The lever — make changes in your own backyard",
+    "body": "Before the night ends, decide as a backyard: what is the most effective thing YOUR ecosystem can do to get off fossil fuels? You share a watershed with the other parties near you — the platform sorts you together. Talk it out. Pick one real, local thing (electrify a block, press a local utility, a neighborhood swap). Then record what you decided — that's your testimony, kept by consent in the season's record.",
+    "record_instructions": "Submit your testimony on the night page (party-night.html) once the season reaches THE RECORD. One entry per backyard. We never move money — only your words, only by consent."
+  },
+  "license": {
+    "title": "The anti-commercial license (plain language)",
+    "body": "You may throw The Last Pool Party, print all of this, and make it yours. You may NOT charge admission, sell tickets, put out a tip jar, or use the party's name or materials to sell products or promote a business. No sponsors on the signage. This is free, fair, and yours — and it stays that way. (Record Store Day got captured by exactly this; we won't.)"
+  },
+  "pledge": {
+    "title": "The de-commodification pledge (one checkbox at registration)",
+    "body": "I pledge my backyard is free to attend — no tickets, no tip jars, no sponsor signage, nothing for sale."
+  },
+  "channel": {
+    "label": "The setlist & the night",
+    "url": "party-night.html",
+    "note": "The full setlist and the sunset countdown live on the night page (party-night.html), open to registry members. The season page (party.html) is the public doorway — the seed tracks, the count, the roll."
+  },
+  "voice_pass": {
+    "pending": true,
+    "fields": [
+      "title",
+      "runbook.title",
+      "runbook.steps[0]",
+      "runbook.steps[1]",
+      "runbook.steps[2]",
+      "runbook.steps[3]",
+      "runbook.steps[4]",
+      "runbook.steps[5]",
+      "runbook.steps[6]",
+      "invitations.title",
+      "invitations.cards[0]",
+      "invitations.cards[1]",
+      "invitations.cards[2]",
+      "decorations.title",
+      "decorations.signage[0]",
+      "decorations.signage[1]",
+      "decorations.signage[2]",
+      "decorations.signage[3]",
+      "decorations.signage[4]",
+      "decorations.note",
+      "spatial_template.title",
+      "spatial_template.body",
+      "accessibility.title",
+      "accessibility.items[0]",
+      "accessibility.items[1]",
+      "accessibility.items[2]",
+      "accessibility.items[3]",
+      "accessibility.items[4]",
+      "rain_or_shine.title",
+      "rain_or_shine.body",
+      "toast.title",
+      "toast.note",
+      "lever_card.title",
+      "lever_card.body",
+      "lever_card.record_instructions",
+      "license.title",
+      "license.body",
+      "pledge.title",
+      "pledge.body",
+      "channel.label",
+      "channel.note"
+    ],
+    "from_his_canon": {
+      "fields": [
+        "toast.body"
+      ],
+      "note": "His own edit, Aug 4, 2026 ('sublime, unfinished world'). Never to be rewritten."
+    }
+  }
+}
